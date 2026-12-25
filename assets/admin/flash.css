@@ -1,0 +1,4 @@
+/* Highlight of the place a "Go" link leads to (Admin\Setup::flash()). */
+.bexp-flash { outline: 3px solid #b32d2e !important; outline-offset: 4px; animation: bexp-flash 1s ease-in-out 4; }
+@keyframes bexp-flash { 50% { box-shadow: 0 0 0 10px rgba(179, 45, 46, .3); } }
+@media (prefers-reduced-motion: reduce) { .bexp-flash { animation: none; } }

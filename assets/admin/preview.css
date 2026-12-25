@@ -1,0 +1,11 @@
+/* Page of the preview frames in Settings (Appearance::render_preview()). */
+html, body { margin: 0; padding: 0; background: #fff; }
+body { padding: 24px; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1d2327; box-sizing: border-box; }
+.bexp-preview__unit { max-width: 1100px; margin: 0 auto; }
+/* Unit card preview: no photo enlarging (gallery) – only the look of the card. */
+.bexp-preview__unit .bexp-unit__zoom { display: none; }
+.bexp-preview__unit .bexp-unit__stage-link { cursor: default; pointer-events: none; }
+/* Prices are hidden on the site (Settings › Prices): the preview shows them dimmed, only to style them. */
+.bexp-preview.is-prices-off .bexp-unit__price,
+.bexp-preview.is-prices-off .bexp-contact__facts [data-key="price"],
+.bexp-preview.is-prices-off .bexp-viewer__tip-table tr[data-key="price"] { opacity: 0.3; text-decoration: line-through; }

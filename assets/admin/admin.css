@@ -1,0 +1,5141 @@
+/* Building Explorer – admin */
+.bexp-fields .bexp-field {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f0f0f1;
+}
+.bexp-fields .bexp-field:last-child {
+  border-bottom: 0;
+}
+.bexp-fields .bexp-label {
+  flex: 0 0 180px;
+  font-weight: 600;
+  padding-top: 4px;
+}
+.bexp-fields .bexp-control {
+  flex: 1;
+}
+.bexp-fields .bexp-control .description {
+  margin-top: 4px;
+}
+.bexp-fields .bexp-number {
+  width: 14em;
+  max-width: 100%;
+}
+.bexp-fields select {
+  min-width: 14em;
+}
+.bexp-fields .bexp-suffix {
+  margin-left: 4px;
+  color: #646970;
+}
+.bexp-fields .bexp-check {
+  display: inline-block;
+  margin-right: 1rem;
+}
+@media (max-width: 782px) {
+  .bexp-fields .bexp-field {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .bexp-fields .bexp-label {
+    flex-basis: auto;
+  }
+}
+
+.bexp-media .bexp-media__preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.bexp-media .bexp-media__preview:empty {
+  display: none;
+}
+.bexp-media .bexp-media__item {
+  position: relative;
+  display: inline-block;
+}
+.bexp-media .bexp-media__item img {
+  display: block;
+  max-width: 300px;
+  height: auto;
+  border: 1px solid #dcdcde;
+}
+.bexp-media[data-kind="gallery"] .bexp-media__item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+.bexp-media[data-kind="file"] .bexp-media__item {
+  padding: 4px 28px 4px 8px;
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+}
+.bexp-media .bexp-media__remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  cursor: pointer;
+}
+.bexp-media .bexp-media__remove:hover,
+.bexp-media .bexp-media__remove:focus-visible {
+  background: #d63638;
+}
+
+/* Building › Floors: name (storey in grey only when different) · units · outline. */
+.bexp-storeys {
+  max-width: 560px;
+  margin: 4px 0 10px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+}
+.bexp-storeys li {
+  display: grid;
+  grid-template-columns: 1fr auto 7em;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 7px 12px;
+  border-top: 1px solid #f0f0f1;
+}
+.bexp-storeys li:first-child { border-top: 0; }
+.bexp-storeys__name a { font-weight: 600; text-decoration: none; }
+.bexp-storeys .bexp-storeys__level { margin-left: 6px; color: #646970; }
+.bexp-storeys__draft { margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: #f0f0f1; color: #50575e; font-size: 11px; }
+.bexp-storeys__units { color: #50575e; }
+.bexp-storeys__outline { text-align: right; }
+.bexp-storeys__outline .dashicons { color: #00a32a; }
+
+.bexp-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.bexp-warning {
+  color: #b32d2e;
+}
+.bexp-parent-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bexp-parent-row select {
+  flex: 1;
+  min-width: 0;
+}
+.bexp-parent-row .bexp-parent-open {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+}
+.bexp-parent-row .bexp-parent-open[hidden] {
+  display: none;
+}
+.bexp-parent-row .bexp-parent-open .dashicons {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 18px;
+}
+/* Availability box: one bar in the status colours, legend under it, total. */
+.bexp-avail-bar { display: flex; height: 12px; margin: 6px 0 10px; overflow: hidden; border-radius: 6px; background: #f0f0f1; }
+.bexp-avail-bar span { display: block; height: 100%; }
+.bexp-avail-bar span + span { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .7); }
+.bexp-avail-legend { margin: 0; }
+.bexp-avail-legend li { display: flex; align-items: center; gap: 6px; margin: 0 0 5px; }
+.bexp-avail-legend .bexp-dot { margin: 0; }
+.bexp-avail-legend__label { flex: 1; }
+.bexp-avail-legend__n { font-variant-numeric: tabular-nums; color: #50575e; }
+.bexp-avail-legend li.is-available { font-weight: 600; }
+.bexp-avail-legend li.is-available .bexp-avail-legend__n { color: #1d2327; }
+.bexp-avail-total { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid #f0f0f1; color: #646970; }
+.bexp-availability-empty { color: #646970; }
+.bexp-history td,
+.bexp-history th {
+  white-space: nowrap;
+}
+/* "Add an entry" under the price history (MetaBoxes::render_price_history) */
+.bexp-history-add {
+  margin-top: 12px;
+}
+.bexp-history-add summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.bexp-history-add__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+.bexp-history-add__fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.bexp-history-add__fields input[type="number"] {
+  width: 140px;
+}
+.bexp-history-add__msg {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+}
+.bexp-history-add__msg.is-error {
+  color: #b32d2e;
+}
+.bexp-settings .bexp-statuses {
+  max-width: 640px;
+}
+/* "Select all · Deselect all" below the boxes: small, quiet text links on the right. */
+.bexp-settings .bexp-settings-checks__all {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #8c8f94;
+}
+.wp-core-ui .bexp-settings .bexp-settings-checks__all .button-link {
+  font-size: 12px;
+  color: #646970;
+  text-decoration: underline;
+  text-decoration-color: #c3c4c7;
+  text-underline-offset: 2px;
+}
+.wp-core-ui .bexp-settings .bexp-settings-checks__all .button-link:hover,
+.wp-core-ui .bexp-settings .bexp-settings-checks__all .button-link:focus-visible {
+  color: #2271b1;
+  text-decoration-color: currentColor;
+}
+.bexp-settings .bexp-settings-checks__all[hidden] {
+  display: none;
+}
+
+/* Accessory units */
+.bexp-accessories-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 10px 0 0;
+}
+.bexp-accessories-search[hidden],
+.bexp-accessories li[hidden] {
+  display: none;
+}
+.bexp-accessories-search input[type="search"] {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+.bexp-accessories-search__count {
+  margin-left: auto;
+  color: #646970;
+  font-variant-numeric: tabular-nums;
+}
+.bexp-accessories__none {
+  margin: 0 0 12px;
+  color: #646970;
+  font-style: italic;
+}.bexp-accessories {
+  max-height: 320px;
+  margin: 8px 0 12px;
+  overflow: auto;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+.bexp-accessories li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border-bottom: 1px solid #f0f0f1;
+}
+.bexp-accessories li:last-child {
+  border-bottom: 0;
+}
+.bexp-accessories label {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.bexp-accessories label:hover {
+  background: #f6f7f7;
+}
+.bexp-accessories input[type="checkbox"] {
+  margin: 0;
+}
+.bexp-accessories__meta {
+  color: #646970;
+  font-size: 12px;
+}
+.bexp-accessories__price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bexp-accessories__edit {
+  padding: 8px 12px;
+  text-decoration: none;
+}
+.bexp-package {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  background: #f0f6fc;
+  border-left: 4px solid #2271b1;
+}
+.bexp-package__total {
+  font-size: 1.2em;
+  font-variant-numeric: tabular-nums;
+}
+.bexp-package__note[hidden] {
+  display: none;
+}
+
+/* Lista wielokrotnego wyboru (ekspozycja) */
+.bexp-multiselect {
+  position: relative;
+  max-width: 420px;
+}
+.bexp-multiselect__control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 4px 4px 8px;
+  border: 1px solid #8c8f94;
+  border-radius: 4px;
+  background: #fff;
+  color: #2c3338;
+  cursor: pointer;
+}
+.bexp-multiselect__control[hidden] {
+  display: none;
+}
+.bexp-multiselect__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.bexp-multiselect__control:focus-within,
+.bexp-multiselect.is-open .bexp-multiselect__control {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+  outline: none;
+}
+.bexp-multiselect__toggle .dashicons {
+  color: #646970;
+  transition: transform 0.15s;
+}
+.bexp-multiselect.is-open .bexp-multiselect__toggle .dashicons {
+  transform: rotate(180deg);
+}
+.bexp-multiselect__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bexp-multiselect__placeholder {
+  color: #646970;
+}
+.bexp-multiselect__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+  border-radius: 999px;
+  background: #f0f6fc;
+  border: 1px solid #c5d9ed;
+  color: #135e96;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.bexp-multiselect__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+}
+.bexp-multiselect__remove:hover,
+.bexp-multiselect__remove:focus {
+  background: #135e96;
+  color: #fff;
+  outline: none;
+}
+.bexp-multiselect.is-ready .bexp-multiselect__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.bexp-multiselect.is-ready .bexp-multiselect__panel[hidden] {
+  display: none;
+}
+.bexp-multiselect__option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bexp-multiselect__option:hover {
+  background: #f6f7f7;
+}
+.bexp-multiselect__option input {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bexp-multiselect__toggle .dashicons {
+    transition: none;
+  }
+}
+
+/* ---------- Import CSV ---------- */
+.bexp-import__intro {
+  max-width: 780px;
+  font-size: 14px;
+}
+
+.bexp-import__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+.bexp-import__step {
+  flex: 1 1 320px;
+  max-width: 480px;
+  padding: 4px 16px 8px;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+.bexp-import__step h2 span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #2271b1;
+  color: #fff;
+  font-size: 13px;
+}
+.bexp-import__step .button .dashicons {
+  margin-top: 4px;
+}
+.bexp-import__export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1em;
+}
+.bexp-import__export select {
+  max-width: 220px;
+}
+.bexp-import__columns {
+  max-width: 980px;
+}
+.bexp-import__columns td:first-child {
+  width: 160px;
+  white-space: nowrap;
+}
+.bexp-import__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 8px 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bexp-import__summary .is-create { color: #00a32a; }
+.bexp-import__summary .is-update { color: #2271b1; }
+.bexp-import__summary .is-error { color: #b32d2e; }
+.bexp-import__preview td {
+  vertical-align: top;
+}
+.bexp-import__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bexp-import__badge.is-create { background: #edfaef; color: #00701f; }
+.bexp-import__badge.is-update { background: #f0f6fc; color: #135e96; }
+.bexp-import__badge.is-error { background: #fcf0f1; color: #8a2424; }
+.bexp-import__preview tr.is-error td {
+  background: #fdf6f6;
+}
+.bexp-import__msg {
+  margin: 0 0 2px;
+}
+.bexp-import__msg.is-error { color: #b32d2e; }
+.bexp-import__msg.is-note { color: #996800; }
+.bexp-import__actions {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+.bexp-import__links {
+  columns: 3 220px;
+}
+
+/* Settings › Plan / Unit card: the preview card with its colors on top, below it the same cards as the other tabs
+ * (.bexp-cards / .bexp-card) – pairs of equal-height cards, the highlight table on a whole row. */
+.bexp-appearance .bexp-appearance__cards {
+  max-width: none;
+}
+.bexp-appearance .bexp-card__body > :first-child {
+  margin-top: 14px;
+}
+.bexp-appearance .bexp-card__body > :last-child {
+  margin-bottom: 0;
+}
+/* Preview: a full-width card under the settings. */
+.bexp-appearance .bexp-appearance__preview:not(.is-zoomed) {
+  margin: 0;
+  background: #fff;
+}
+.bexp-settings input[type="color"] {
+  width: 44px;
+  height: 30px;
+  padding: 2px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.bexp-settings .bexp-range input[type="range"] {
+  width: 180px;
+  vertical-align: middle;
+}
+.bexp-settings .bexp-appearance__value {
+  margin-left: 8px;
+  vertical-align: middle;
+  color: #50575e;
+  font-size: 12px;
+}
+
+.bexp-appearance__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+.bexp-appearance__bar-label {
+  margin-right: auto;
+  color: #646970;
+}
+.bexp-appearance__frame {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 480px;
+  border: 1px solid #c3c4c7;
+  background: #fff;
+}
+.bexp-appearance__empty {
+  padding: 24px;
+  border: 1px dashed #c3c4c7;
+  background: #fff;
+}
+
+/* Color templates: template cards with color swatches (choice = radio; another one – confirmation, appearance.js). */
+.bexp-templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.bexp-template {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #c3c4c7;
+  background: #fff;
+  cursor: pointer;
+}
+.bexp-template:hover {
+  border-color: #8c8f94;
+}
+.bexp-template.is-active,
+.bexp-template:has(input:checked) {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+}
+.bexp-template input[type="radio"] {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  margin: 0;
+}
+.bexp-template__swatches {
+  display: flex;
+  height: 26px;
+  border: 1px solid #dcdcde;
+}
+.bexp-template__swatches span {
+  flex: 1;
+}
+.bexp-template__name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* "↺" – restoring the template value at a changed field. */
+.bexp-settings .bexp-appearance__undo {
+  margin-left: 6px;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+}
+.bexp-import .nav-tab-wrapper {
+  margin-bottom: 16px;
+}
+.bexp-import__soon {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: #dcdcde;
+  color: #50575e;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 18px;
+  vertical-align: middle;
+}
+.bexp-import__placeholder {
+  max-width: 640px;
+  padding: 8px 16px;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+
+.bexp-run__progress {
+  margin: 12px 0 0;
+}
+
+.bexp-run__progress progress {
+  width: 100%;
+  max-width: 600px;
+  height: 18px;
+}
+
+.bexp-run__count {
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Settings: full-width bar above the cards */
+.bexp-settings > .bexp-import {
+  margin-top: 16px;
+}
+
+.bexp-codecopy {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 6px 0;
+}
+
+.bexp-codecopy code {
+  flex: 1;
+  padding: 6px 8px;
+  word-break: break-all;
+  font-size: 12px;
+}
+
+.bexp-codecopy .button {
+  flex: none;
+}
+
+/* "Ask AI" (Admin\AiHint) – deliberately unlike the other hints: purple, soft gradient, chat icon (the user chose it, 2026-12-08). */
+.bexp-ai-hint {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid #d9c8f5;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f7f2ff 0%, #eef4ff 100%);
+}
+.bexp-ai-hint__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b3fe4, #3858e9);
+  color: #fff;
+  font-size: 18px;
+  line-height: 32px;
+  text-align: center;
+}
+.bexp-ai-hint__body {
+  min-width: 0;
+}
+
+/* Folded variant: one purple line "Ask AI: <topic>", the question inside. */
+.bexp-ai-hint.is-folded {
+  display: block;
+  padding: 0;
+}
+.bexp-ai-hint__summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px;
+  color: #5b2bb5;
+  cursor: pointer;
+}
+.bexp-ai-hint.is-folded .bexp-ai-hint__icon {
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  line-height: 26px;
+}
+.bexp-ai-hint.is-folded .bexp-ai-hint__body {
+  padding: 0 16px 14px 50px;
+}
+.bexp-ai-hint__body p {
+  margin: 0 0 6px;
+}
+.bexp-ai-hint__title {
+  color: #5b2bb5;
+  font-weight: 600;
+}
+.bexp-ai-hint__text {
+  color: #50575e;
+  font-size: 12px;
+}
+.bexp-ai-hint .bexp-ai-hint__question {
+  margin: 8px 0 10px;
+  padding: 8px 12px;
+  border-left: 3px solid #7b3fe4;
+  border-radius: 4px;
+  background: #fff;
+  font-style: italic;
+}
+.wp-core-ui .bexp-ai-hint__copy {
+  border-color: #7b3fe4;
+  color: #5b2bb5;
+}
+.wp-core-ui .bexp-ai-hint__copy:hover,
+.wp-core-ui .bexp-ai-hint__copy:focus {
+  border-color: #5b2bb5;
+  background: #f7f2ff;
+  color: #4a1f9a;
+}
+
+/* Plan and Units list tabs: highlighted in blue with an icon (what visitors see). */
+.nav-tab.bexp-nav-main {
+  background: #eaf2fa;
+  border-color: #9ec2e6;
+  color: #135e96;
+}
+.nav-tab.bexp-nav-main:hover,
+.nav-tab.bexp-nav-main:focus {
+  background: #d9e8f6;
+  color: #0a4b78;
+}
+.nav-tab.bexp-nav-main.nav-tab-active {
+  background: #fff;
+  border-bottom-color: #fff;
+  box-shadow: inset 0 3px 0 #2271b1;
+  color: #0a4b78;
+}
+
+.nav-tab.bexp-nav-main .dashicons {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.bexp-source-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 3px;
+  background: #11804b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  vertical-align: middle;
+}
+
+@media (max-width: 782px) {
+  
+}
+
+.bexp-source-badge.is-off {
+  background: #f0f0f1;
+  color: #646970;
+}
+/* Flag of Poland next to a source name (drawn – emoji flags show as "PL" on Windows). */
+.bexp-flag-pl {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  margin-left: 4px;
+  vertical-align: -1px;
+  border: 1px solid #c3c4c7;
+  background: linear-gradient(#fff 50%, #dc143c 50%);
+}
+
+/* "WP page or custom URL" field (e.g. finish description page) */
+.bexp-link-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 8px;
+}
+.bexp-link-part[hidden] { display: none; }
+
+/* Completion field: mode + quarter + year in one row */
+.bexp-completion,
+.bexp-completion__date {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.bexp-completion__date .bexp-number { width: 6em; }
+.bexp-completion__date[hidden] { display: none; }
+
+/* Fields not used by the unit type (e.g. rooms of a garage) – admin.js toggles hidden */
+.bexp-fields .bexp-field[hidden] { display: none; }
+
+.bexp-color {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-right: 1px solid #dcdcde;
+  border-bottom: 1px solid #dcdcde;
+}
+.bexp-color input[type="color"] {
+  width: 34px;
+  height: 28px;
+  padding: 1px;
+  border: 1px solid #c3c4c7;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bexp-color__text { min-width: 0; line-height: 1.3; }
+.bexp-color__label { display: block; font-weight: 600; }
+.bexp-color__desc { display: block; color: #646970; font-size: 12px; }
+.bexp-color .bexp-appearance__value { font-size: 11px; background: #f6f7f7; }
+.bexp-color .bexp-appearance__undo { margin: 0; }
+.bexp-color.is-changed { background: #f0f6fc; }
+.bexp-color.is-changed .bexp-color__label::after { content: " •"; color: #2271b1; }
+/* Appearance: zoomed preview – the same frame as a layer above the screen (appearance.js, Esc / ✕ / backdrop closes). */
+.bexp-appearance__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.6);
+}
+.bexp-appearance__preview.is-zoomed {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  z-index: 100001;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 1800px;
+  padding: 12px 16px 16px;
+  background: #f0f0f1;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.bexp-appearance__preview.is-zoomed .bexp-appearance__frame {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+.bexp-appearance__preview.is-zoomed > .description { display: none; }
+body.bexp-preview-zoomed { overflow: hidden; }
+.bexp-look .bexp-card .bexp-templates { margin-top: 4px; }
+.bexp-appearance__options { margin: 0 0 6px; }
+.bexp-appearance__options + .description { margin: 0 0 14px; }
+.bexp-appearance__options label { display: block; margin: 0 0 6px; line-height: 1.4; }
+.bexp-appearance__options label input { margin-top: 0; }
+.bexp-appearance__legend { margin: 0 0 6px; padding: 0; font-weight: 600; }
+.bexp-appearance .bexp-card .description:last-child { margin-bottom: 0; }
+
+/* Sliders: name above the slider, value and "↺" next to it. */
+.bexp-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f1;
+}
+.bexp-range:last-child { border-bottom: 0; padding-bottom: 0; }
+.bexp-range__label { grid-column: 1 / -1; font-weight: 600; }
+.bexp-range input[type="range"] { width: 100%; margin: 0; }
+.bexp-range .bexp-appearance__value { min-width: 48px; text-align: right; }
+.bexp-range .bexp-appearance__undo { margin: 0; }
+.bexp-range .bexp-range__desc { grid-column: 1 / -1; margin: 2px 0 0; }
+.bexp-range.is-changed .bexp-range__label::after { content: " •"; color: #2271b1; }
+
+/* Zoom icon – centered in the button. */
+/* .wp-core-ui .button has higher specificity (inline-block, padding 0 16px) – hence .wp-core-ui in the selectors. */
+.wp-core-ui .button.bexp-appearance__zoom,
+.wp-core-ui .button.bexp-appearance__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.wp-core-ui .button.bexp-appearance__zoom { width: 40px; padding: 0; }
+/* inline-flex above would show buttons with the hidden attribute ("Close" next to the zoom icon when not zoomed). */
+.wp-core-ui .button.bexp-appearance__zoom[hidden],
+.wp-core-ui .button.bexp-appearance__close[hidden] { display: none; }
+/* Units list sketch: zoom bar on the right; zoomed – a layer above the screen like the frames, the sketch scrolls inside. */
+.bexp-lp-zoom > .bexp-appearance__bar { justify-content: flex-end; margin: 10px 0 0; }
+.bexp-lp-zoom.is-zoomed {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  z-index: 100001;
+  margin: 0 auto;
+  max-width: 1800px;
+  padding: 12px 16px 16px;
+  overflow: auto;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.bexp-lp-zoom.is-zoomed > .bexp-appearance__bar { position: sticky; top: -12px; z-index: 1; margin: -12px -16px 0; padding: 12px 16px 8px; background: #fff; }
+.bexp-lp-zoom.is-zoomed .bexp-lp { font-size: 1.15em; }
+.bexp-appearance__zoom-icon { display: block; flex: none; }
+
+/* Highlighting on the plan: one window per area type (buildings / floors / units) – a highlight layer dot.
+   Header, then groups (Fill / Outline / Color and tooltip) separated by a line; switches, sliders with a value badge. */
+.bexp-spot__pop.bexp-layer { width: 360px; padding: 0; }
+.bexp-layer__head { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 12px 16px 10px; border-bottom: 1px solid #f0f0f1; font-size: 14px; }
+.bexp-layer__head span { color: #646970; font-size: 12px; }
+.bexp-layer__group { padding: 12px 16px; }
+.bexp-layer__group + .bexp-layer__group { border-top: 1px solid #f0f0f1; }
+.bexp-layer__heading { margin: 0 0 8px; color: #646970; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+/* Switch: text on the left, the switch on the right. */
+.bexp-layer .bexp-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 4px 0; cursor: pointer; }
+.bexp-layer .bexp-toggle + .bexp-toggle { margin-top: 6px; }
+.bexp-toggle__text { display: flex; flex-direction: column; gap: 1px; color: #1d2327; font-size: 13px; line-height: 1.35; }
+.bexp-toggle__text small { color: #646970; font-size: 12px; }
+.bexp-layer input.bexp-toggle__input[type="checkbox"] { position: relative; flex: none; width: 34px; min-width: 34px; height: 20px; margin: 0; padding: 0; border: 0; border-radius: 10px; background: #c3c4c7; box-shadow: none; cursor: pointer; transition: background-color .15s; -webkit-appearance: none; appearance: none; }
+.bexp-layer input.bexp-toggle__input[type="checkbox"]::before,
+.bexp-layer input.bexp-toggle__input[type="checkbox"]:checked::before { content: ""; position: absolute; top: 2px; left: 2px; float: none; width: 16px; height: 16px; margin: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .15s; }
+.bexp-layer input.bexp-toggle__input[type="checkbox"]:checked { background: #2271b1; }
+.bexp-layer input.bexp-toggle__input[type="checkbox"]:checked::before { transform: translateX(14px); }
+.bexp-layer input.bexp-toggle__input[type="checkbox"]:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; box-shadow: none; }
+/* Slider row: name, slider, value badge. */
+.bexp-layer__slider { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 32px; margin-top: 4px; }
+.bexp-layer__slider label { color: #1d2327; font-size: 13px; }
+.bexp-highlight__fill { display: grid; grid-template-columns: minmax(60px, 1fr) 46px; align-items: center; gap: 10px; }
+.bexp-highlight__fill[hidden], .bexp-highlight__off[hidden] { display: none; }
+.bexp-highlight__fill input[type="range"] { width: 100%; margin: 0; accent-color: #2271b1; }
+.bexp-layer .bexp-highlight__fill .bexp-appearance__value { padding: 2px 0; border-radius: 10px; background: #f0f0f1; color: #1d2327; font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; }
+.bexp-highlight__off { color: #646970; font-size: 12px; font-style: italic; }
+.bexp-layer .bexp-segment { display: flex; }
+
+/* Settings: cards in a grid (General, Statuses, Prices, Units list, Advanced, import columns). */
+.bexp-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch; /* cards in a row of equal height (no gaps next to a taller one) */
+  gap: 16px;
+  max-width: 1200px;
+  margin: 16px 0 0;
+}
+.bexp-card {
+  min-width: 0;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+.bexp-card.is-wide {
+  grid-column: 1 / -1;
+}
+.bexp-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f1;
+}
+.bexp-card__head .dashicons {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #2271b1;
+  font-size: 20px;
+}
+.bexp-card__head h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.bexp-card__body {
+  padding: 2px 16px 16px;
+}
+.bexp-card__intro {
+  margin: 12px 0;
+  color: #50575e;
+}
+.bexp-card__body > .description {
+  margin: 12px 0 0;
+}
+.bexp-field {
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+.bexp-field__label {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  font-weight: 600;
+}
+.bexp-field > label {
+  display: block;
+  margin: 0 0 4px;
+}
+.bexp-field select {
+  max-width: 100%;
+}
+.bexp-field .description {
+  margin-top: 4px;
+}
+.bexp-field__url {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.bexp-field__url input {
+  flex: 1 1 140px;
+  width: auto;
+  min-width: 0;
+}
+.bexp-card .bexp-settings-checks {
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+/* Filters / columns of the list: boxes with a checkbox (ticked = blue frame); the "Storey" box has the format select. */
+.bexp-settings-checks__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+.bexp-settings-checks__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #fff;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.bexp-settings-checks__item:has(input:checked) {
+  border-color: #72aee6;
+  background: #f0f6fc;
+}
+.bexp-settings-checks__item.is-fixed {
+  border-style: dashed;
+  background: #f6f7f7;
+}
+.bexp-settings-checks__item label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  cursor: pointer;
+}
+.bexp-settings-checks__item label input {
+  margin: 0;
+}
+.bexp-settings-checks__item .bexp-settings-checks__option {
+  width: 100%;
+  max-width: none;
+  min-height: 28px;
+  font-size: 12px;
+  line-height: 26px;
+}
+.bexp-settings-checks__item:has(input:not(:checked)) .bexp-settings-checks__option {
+  opacity: 0.55;
+}
+.bexp-settings .bexp-card .bexp-statuses {
+  max-width: none;
+  margin-top: 12px;
+}
+.bexp-card .bexp-statuses input[type="text"] {
+  width: 100%;
+}
+.bexp-card .bexp-statuses .bexp-dot {
+  margin-right: 8px;
+}
+/* Saving settings: bar stuck to the bottom of the window. Above the layer of preview dots (.bexp-pins, 99) – dots
+   scrolled under the bar are hidden by it; below the dot windows and the zoomed preview (100000+). */
+.bexp-settings__save {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  max-width: 1200px;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid #dcdcde;
+  background: #fff;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.05);
+}
+/* Import: three steps one under another joined by arrows, columns in a full-width card */
+.bexp-import__steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+}
+.bexp-import__step {
+  max-width: none;
+  min-width: 0;
+  padding: 4px 16px 12px;
+}
+.bexp-import__columns-card {
+  max-width: 1200px;
+  margin: 0 0 16px;
+}
+.bexp-import__columns-card .bexp-import__columns {
+  max-width: none;
+  margin-top: 12px;
+}
+@media (max-width: 960px) {
+  .bexp-cards,
+  .bexp-import__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .bexp-settings-checks__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Statuses: names from other systems at the status */
+.bexp-status-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 6px;
+}
+.bexp-status-names[hidden] { display: none; }
+.bexp-status-names .bexp-source-badge {
+  margin-right: 2px;
+}
+.bexp-status-names__chip {
+  padding: 1px 8px;
+  border: 1px solid #9fd5b6;
+  border-radius: 10px;
+  background: #f1f9f4;
+  color: #0b6b3f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+/* Default button of the settings form (Enter = save) – invisible but rendered (Safari skips display:none) */
+.bexp-settings__enter {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+/* Statusy: kropka koloru i nazwa w jednej linii */
+.bexp-card .bexp-statuses td:first-child {
+  white-space: nowrap;
+}
+/* Statuses: custom names ("Custom" tags with ✕) and the "Add" field */
+.bexp-source-badge.is-own {
+  background: #2271b1;
+}
+.bexp-status-names__chip.is-own {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 2px;
+  border-color: #b8d3ea;
+  background: #f0f6fc;
+  color: #135e96;
+}
+.bexp-aliases__remove {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bexp-aliases__remove:hover,
+.bexp-aliases__remove:focus-visible {
+  background: #d63638;
+  color: #fff;
+}
+.bexp-aliases__add {
+  display: flex;
+  gap: 6px;
+}
+.bexp-card .bexp-statuses .bexp-aliases__input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+/* Settings › General › Unit enquiries: CF7 form choice, "Create form", templates to copy */
+.bexp-contact-form__pick {
+  min-width: 18em;
+  max-width: 100%;
+}
+.bexp-contact-form__custom {
+  margin-top: 10px;
+}
+.bexp-contact-form__custom[hidden],
+.bexp-contact-form__issues[hidden],
+.bexp-contact-form__nofield[hidden] {
+  display: none;
+}
+.bexp-contact-form__issues p {
+  margin: 6px 0 0;
+}
+.bexp-contact-form__create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 12px 0 0;
+}
+.bexp-contact-help {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid #dcdcde;
+  background: #f6f7f7;
+}
+.bexp-contact-help summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.bexp-contact-help[open] summary {
+  margin-bottom: 8px;
+}
+.bexp-contact-help ol {
+  margin: 0 0 8px 1.5em;
+}
+.bexp-copy {
+  margin-top: 10px;
+}
+.bexp-copy__text {
+  display: block;
+  margin: 4px 0 6px;
+  background: #fff;
+  font-size: 12px;
+}
+
+/* Osobne ustawienie w karcie – oddzielone od podpowiedzi pola nad nim */
+.bexp-field.bexp-field--separate {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f1;
+}
+
+/* ---------- Kreator „pierwsze uruchomienie” (Admin\Wizard, wizard.js) ---------- */
+/* Three paths: "Get started" screen, panel above the empty building list and step 0 of the window. */
+.bexp-start__lead {
+  max-width: 760px;
+  font-size: 14px;
+}
+.bexp-start--panel {
+  margin: 16px 0 8px;
+  padding: 18px 20px 20px;
+  border: 1px solid #c3c4c7;
+  border-left: 4px solid #11804b;
+  background: #fff;
+}
+.bexp-start--panel h2 {
+  margin: 0 0 4px;
+}
+.bexp-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin-top: 16px;
+}
+.bexp-path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 18px 20px;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+.bexp-path.is-main {
+  border-color: #11804b;
+  box-shadow: inset 0 3px 0 #11804b;
+}
+.bexp-path .dashicons {
+  width: 32px;
+  height: 32px;
+  color: #11804b;
+  font-size: 32px;
+}
+.bexp-path h3 {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+.bexp-path p {
+  flex: 1;
+  margin: 0 0 8px;
+  color: #50575e;
+}
+.bexp-path .bexp-path__note {
+  flex: none;
+  margin: 0;
+  color: #996800;
+  font-style: italic;
+}
+/* Window: dialog.show() (not modal – the WP media library must open above it, z-index 160000). */
+.bexp-wizard[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 0;
+  background: rgba(0, 0, 0, .6);
+}
+body.bexp-wizard-open {
+  overflow: hidden;
+}
+.bexp-wizard__form {
+  display: flex;
+  flex-direction: column;
+  width: min(920px, 100%);
+  max-height: 100%;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+}
+.bexp-wizard__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 14px 56px 14px 22px;
+  border-bottom: 1px solid #dcdcde;
+  position: relative;
+}
+.bexp-wizard__head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.bexp-wizard__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #50575e;
+  cursor: pointer;
+}
+.bexp-wizard__close:hover,
+.bexp-wizard__close:focus-visible {
+  color: #1d2327;
+}
+.bexp-wizard__close .dashicons {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+.bexp-wizard__progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  list-style: none;
+}
+.bexp-wizard__progress li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #8c8f94;
+}
+.bexp-wizard__progress .bexp-wizard__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #dcdcde;
+  color: #50575e;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bexp-wizard__progress li.is-done .bexp-wizard__num {
+  background: #e6f4ec;
+  color: #11804b;
+}
+.bexp-wizard__progress li.is-current {
+  color: #1d2327;
+  font-weight: 600;
+}
+.bexp-wizard__progress li.is-current .bexp-wizard__num {
+  background: #11804b;
+  color: #fff;
+}
+.bexp-wizard__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 22px 22px;
+}
+.bexp-wizard__step h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.bexp-wizard__step h3 .dashicons {
+  color: #11804b;
+}
+.bexp-wizard__step h4 {
+  margin: 22px 0 8px;
+}
+.bexp-wizard__step .bexp-paths {
+  margin-top: 8px;
+}
+.bexp-wizard__choices {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.bexp-wizard__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #dcdcde;
+  cursor: pointer;
+}
+.bexp-wizard__choice:has(input:checked) {
+  border-color: #11804b;
+  background: #f3faf6;
+}
+.bexp-wizard__choice input {
+  margin-top: 2px;
+}
+.bexp-wizard__choice strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.bexp-wizard__choice span {
+  color: #50575e;
+}
+.bexp-wizard__field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0 0 14px;
+}
+.bexp-wizard__field label {
+  font-weight: 600;
+}
+.bexp-wizard__field .regular-text {
+  width: min(28em, 100%);
+}
+.bexp-wizard__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 24px;
+}
+.bexp-wizard [aria-invalid="true"] {
+  border-color: #d63638;
+  box-shadow: 0 0 0 1px #d63638;
+}
+.bexp-wizard__floors {
+  max-width: 640px;
+  margin-top: 10px;
+}
+/* Checkbox on one line with the storey name and field (WP core gives .check-column its own paddings and top alignment). */
+.bexp-wizard .widefat.bexp-wizard__floors th,
+.bexp-wizard .widefat.bexp-wizard__floors td {
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+.bexp-wizard .widefat.bexp-wizard__floors .check-column {
+  width: 20px;
+  padding: 8px 0 8px 12px;
+  line-height: 1;
+}
+.bexp-wizard .widefat.bexp-wizard__floors .check-column input[type="checkbox"] {
+  display: block;
+  margin: 0;
+}
+.bexp-wizard__floors input[type="text"] {
+  width: 100%;
+}
+.bexp-wizard__images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.bexp-wizard__image {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px dashed #c3c4c7;
+  background: #f6f7f7;
+}
+.bexp-wizard__image.has-image {
+  border-style: solid;
+  background: #fff;
+}
+.bexp-wizard__image-label {
+  font-weight: 600;
+}
+.bexp-wizard__image-ui {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: auto;
+}
+.bexp-wizard__image-ui img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  background: #f0f0f1;
+}
+/* New estate: existing buildings without an estate to tick (join with storeys, units and outlines). */
+.bexp-wizard__attach {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.bexp-wizard__attach legend {
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bexp-wizard__attach-item {
+  display: block;
+  margin: 6px 0;
+}
+.bexp-wizard__attach-new {
+  margin: 20px 0 4px;
+  font-size: 14px;
+}
+/* "Buildings" step: a card per building (several with an estate, "Add another building"). */
+.bexp-wizard__bcard {
+  margin: 0 0 12px;
+  padding: 0;
+}
+.bexp-wizard__buildings .bexp-wizard__bcard + .bexp-wizard__bcard,
+.bexp-wizard__step:has([data-bexp-multi="1"]:not([hidden])) .bexp-wizard__bcard {
+  padding: 12px 16px 2px;
+  border: 1px solid #dcdcde;
+  border-left: 4px solid #11804b;
+}
+.bexp-wizard__bcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.bexp-wizard__bcard-head h4 {
+  margin: 0;
+  font-size: 14px;
+}
+.wp-core-ui .button[data-bexp-add-building] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wp-core-ui .button[data-bexp-add-building] .dashicons {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+/* Krok „Kondygnacje”: tabela na budynek. */
+.bexp-wizard__floor-group + .bexp-wizard__floor-group {
+  margin-top: 22px;
+}
+.bexp-wizard__floor-group h4 {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.bexp-wizard__building-images .bexp-wizard__level.is-nested + .bexp-wizard__level.is-nested::before {
+  top: -60px;
+  height: 81px;
+}
+/* Krok „Grafiki”: poziom osiedla i poziom budynku w osobnych ramkach. */
+.bexp-wizard__level {
+  margin-top: 16px;
+  padding: 14px 16px 16px;
+  border: 1px solid #dcdcde;
+  border-left: 4px solid #11804b;
+}
+.bexp-wizard__level.is-nested {
+  position: relative;
+  margin-left: 32px;
+}
+.bexp-wizard__level.is-nested::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: -22px;
+  width: 16px;
+  height: 38px;
+  border-bottom: 2px solid #c3c4c7;
+  border-left: 2px solid #c3c4c7;
+}
+.bexp-wizard__level h4 {
+  margin: 0;
+  font-size: 14px;
+}
+.bexp-wizard__level h5 {
+  margin: 18px 0 0;
+  font-size: 13px;
+}
+.bexp-wizard__tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 8px;
+  background: #11804b;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.bexp-wizard__existing {
+  padding: 10px 12px;
+  border-left: 4px solid #72aee6;
+  background: #f0f6fc;
+}
+.bexp-wizard__summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin: 14px 0 0;
+}
+.bexp-wizard__summary dt {
+  color: #50575e;
+}
+.bexp-wizard__summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+.bexp-wizard__next li {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* Wizard changes 2026-12-11 (user): welcome on the first run, drawings by the choices, summary details, draft badge,
+   page buttons in "What next", the publish note under its checkbox, enlarged example pictures. */
+.bexp-wizard__intro {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-left: 4px solid #2271b1;
+  background: #f0f6fc;
+}
+.bexp-wizard__intro p {
+  margin: 0;
+}
+.bexp-wizard__intro .bexp-wizard__intro-title {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1d2327;
+}
+.bexp-wizard__choice {
+  align-items: center;
+}
+.bexp-wizard__choice-icon {
+  flex: none;
+  color: #8c8f94;
+}
+.bexp-wizard__choice:has(input:checked) .bexp-wizard__choice-icon {
+  color: #11804b;
+}
+.bexp-wizard__choice-icon .is-new {
+  stroke-dasharray: 3 2.5;
+}
+.bexp-wizard__sum-sub {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: #50575e;
+}
+.bexp-wizard__badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #dcdcde;
+  color: #3c434a;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 1px;
+}
+.bexp-wizard__badge.is-published {
+  background: #d1e7dd;
+  color: #0a5132;
+}
+.bexp-wizard__next-name {
+  font-weight: 600;
+}
+.bexp-wizard__next-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.bexp-wizard__check .description {
+  display: block;
+  margin: 2px 0 0 24px;
+}
+.bexp-wizard__zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.75);
+  cursor: zoom-out;
+}
+.bexp-wizard__zoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.bexp-wizard__zoom-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.bexp-wizard__zoom-close .dashicons {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+.bexp-wizard__error {
+  margin: 16px 0 0;
+  padding: 8px 12px;
+}
+.bexp-wizard__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-top: 1px solid #dcdcde;
+  background: #f6f7f7;
+}
+.bexp-wizard__count {
+  margin-right: auto;
+  color: #50575e;
+}
+@media (max-width: 600px) {
+  .bexp-wizard[open] {
+    padding: 0;
+  }
+  .bexp-wizard__form {
+    height: 100%;
+  }
+  .bexp-wizard__progress .bexp-wizard__label {
+    display: none;
+  }
+  .bexp-wizard__progress li.is-current .bexp-wizard__label {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bexp-wizard__choice {
+    transition: border-color .15s, background-color .15s;
+  }
+}
+/* Window fields with display: flex / grid – the hidden attribute must win. */
+.bexp-wizard [hidden],
+.bexp-paths [hidden] {
+  display: none !important;
+}
+
+/* "What's new" (Admin\WhatsNew) */
+.bexp-whatsnew {
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 32px));
+  padding: 24px;
+  border: 0;
+}
+.bexp-whatsnew::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+.bexp-whatsnew h2 {
+  margin: 0 0 12px;
+}
+.bexp-whatsnew h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.bexp-whatsnew__date {
+  color: #646970;
+  font-size: 13px;
+  font-weight: 400;
+}
+/* "Version 0.1.0 · What's new" next to the Settings title */
+.bexp-settings .bexp-version {
+  margin-left: 10px;
+  color: #646970;
+  font-size: 13px;
+  vertical-align: 3px;
+}
+.bexp-settings .bexp-version .button-link {
+  font-size: inherit;
+  vertical-align: baseline;
+}
+.bexp-whatsnew ul {
+  padding-left: 18px;
+  list-style: disc;
+}
+.bexp-whatsnew__actions {
+  margin-bottom: 0;
+  text-align: right;
+}
+
+/* Settings › Units list: full-width sketch of the list with sample data (assets/admin/list-preview.js).
+ * Look and variables as on the site (viewer.css .bexp-units); colors from the Appearance tab come inline. */
+.bexp-lp-wrap {
+  margin: 16px 0 0;
+}
+.bexp-lp {
+  --bexp-accent: #1c1c1c;
+  --bexp-muted: #7c7c78;
+  --bexp-border: #e3e2de;
+  --bexp-line: #1c1c1c;
+  --bexp-surface: #fff;
+  --bexp-tint: #f1efea;
+  --bexp-radius: 0;
+  --bexp-text-strong: #1c1c1c;
+  
+  --bexp-soft: #f6f5f2;
+  --bexp-promo: #b5482b;
+  --bexp-label-size: 0.72em;
+  --bexp-label-spacing: 0.12em;
+  margin: 14px 0 4px;
+  padding: 24px;
+  border: 1px solid #f0f0f1;
+  background: #fff;
+  color: var(--bexp-text-strong);
+  font-size: 14px;
+}
+.bexp-lp [hidden] {
+  display: none !important;
+}
+/* Filters: a tinted panel, a row of equal fields – column count as on the site (list-preview.js sets --lp-cols:
+ * up to 7 fields in one row, more – two equal rows). */
+.bexp-lp .bexp-lp__filters {
+  display: grid;
+  grid-template-columns: repeat(var(--lp-cols, 6), minmax(0, 1fr));
+  gap: 1.5em 1.25em;
+  margin: 0 0 1.5em;
+  padding: 1.75em 1.75em 1.75em;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-filters-bg, var(--bexp-tint));
+}
+.bexp-lp .bexp-lp__filters:not(:has(> :not([hidden]))) {
+  display: none;
+}
+@media (max-width: 1400px) {
+  .bexp-lp .bexp-lp__filters {
+    grid-template-columns: repeat(var(--lp-cols-mid, 4), minmax(0, 1fr));
+  }
+}
+.bexp-lp .bexp-lp__field {
+  min-width: 0;
+  font-size: 0.9em;
+}
+.bexp-lp .bexp-lp__field > span,
+.bexp-lp .bexp-lp__sortby > span {
+  display: block;
+  margin: 0 0 0.6em;
+  overflow: hidden;
+  color: var(--bexp-list-label, var(--bexp-muted));
+  font-size: 0.78em;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bexp-lp .bexp-lp__select,
+.bexp-lp .bexp-lp__toggle {
+  display: block;
+  height: 2.9em;
+  padding: 0 2.4em 0 0.9em;
+  overflow: hidden;
+  border: 1px solid var(--bexp-list-field-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-field-bg, var(--bexp-surface)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c1c1c' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 0.95em center / 10px 6px;
+  box-sizing: border-box;
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  line-height: calc(2.9em - 2px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Toggle (promotions): icon + text in a frame, no arrow. */
+.bexp-lp .bexp-lp__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-right: 0.9em;
+  background-image: none;
+  line-height: 1.3;
+}
+.bexp-lp .bexp-lp__toggle svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.bexp-lp .bexp-lp__toggle em {
+  overflow: hidden;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Bar above the table: number of units on the left, "Sort by" on the right. */
+.bexp-lp .bexp-lp__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0 0 0.75em;
+}
+.bexp-lp .bexp-lp__count {
+  color: var(--bexp-list-count, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-lp .bexp-lp__sortby {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  font-size: 0.9em;
+}
+.bexp-lp .bexp-lp__sortby > span {
+  margin: 0;
+}
+.bexp-lp .bexp-lp__sortby .bexp-lp__select {
+  min-width: 13em;
+}
+/* Table: thin lines, uppercase headers, numbers in columns. */
+.bexp-lp .bexp-lp__scroll {
+  overflow-x: auto;
+}
+.bexp-lp .bexp-lp__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.bexp-lp .bexp-lp__table th,
+.bexp-lp .bexp-lp__table td {
+  padding: 1.05em 0.9em;
+  border: 0;
+  border-bottom: 1px solid var(--bexp-list-row-line, var(--bexp-border));
+  background: none;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.bexp-lp .bexp-lp__table th {
+  padding-top: 0.6em;
+  border-bottom-color: var(--bexp-list-th-line, var(--bexp-line));
+  color: var(--bexp-list-th, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-lp .bexp-lp__table td {
+  font-variant-numeric: tabular-nums;
+}
+.bexp-lp .bexp-lp__table .is-title {
+  font-weight: 600;
+}
+.bexp-lp .bexp-lp__table .is-level,
+.bexp-lp .bexp-lp__table .is-history,
+.bexp-lp .bexp-lp__table .is-status {
+  text-align: center;
+}
+
+/* States on hover – as on the site (the dots of these colors sit on the elements; pointing at them shows the color). */
+.bexp-lp .bexp-lp__select:hover,
+.bexp-lp .bexp-lp__toggle:hover {
+  border-color: var(--bexp-list-field-hover, var(--bexp-muted));
+}
+.bexp-lp .bexp-lp__page:not(.is-current):hover {
+  border-color: var(--bexp-list-btn-hover, var(--bexp-line));
+}
+
+.bexp-lp .bexp-lp__table tbody tr:hover td {
+  background: var(--bexp-list-row-hover, var(--bexp-soft));
+}
+/* Element colors as on the site (viewer.css) – each with its own variable (Settings › Units list, dots on the sketch). */
+.bexp-lp .bexp-lp__table td {
+  color: var(--bexp-list-value, var(--bexp-text-strong));
+}
+.bexp-lp .bexp-lp__table td.is-title {
+  color: var(--bexp-list-title, var(--bexp-list-value, var(--bexp-text-strong)));
+}
+.bexp-lp .bexp-lp__table td[data-bexp-pc="price"] {
+  color: var(--bexp-list-price, var(--bexp-list-value, var(--bexp-text-strong)));
+}
+
+.bexp-lp .bexp-lp__chip {
+  color: var(--bexp-list-chip-text, var(--bexp-text-strong));
+}
+.bexp-lp .bexp-lp__sortby > span {
+  color: var(--bexp-list-label, var(--bexp-muted));
+}
+
+.bexp-lp .bexp-lp__history {
+  display: inline-flex;
+  
+}
+
+.bexp-lp .bexp-lp__history {
+  color: var(--bexp-list-btn-text, var(--bexp-text-strong));
+}
+.bexp-lp .bexp-lp__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.78em;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-lp .bexp-lp__status::before {
+  content: "";
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: var(--bexp-radius);
+  background: var(--c);
+}
+
+
+.bexp-lp s {
+  color: var(--bexp-list-old, var(--bexp-muted));
+  font-size: 0.85em;
+}
+.bexp-lp .bexp-lp__promo {
+  display: inline-block;
+  padding: 0.2em 0.5em;
+  background: var(--bexp-promo, #b5482b);
+  color: var(--bexp-list-promo-text, #fff);
+  font-size: 0.68em;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.bexp-lp .bexp-lp__empty {
+  margin: 2em 0;
+  color: var(--bexp-list-count, var(--bexp-muted));
+  text-align: center;
+}
+
+/* Sketch: row of active filters below the fields (full width, thin line above) – chips + "Copy link" / "Clear filters". */
+.bexp-lp .bexp-lp__active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  grid-column: 1 / -1;
+  gap: 0.6em 1.25em;
+  padding-top: 1em;
+  border-top: 1px solid var(--bexp-list-chip-border, var(--bexp-border));
+}
+.bexp-lp .bexp-lp__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.bexp-lp .bexp-lp__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.5em 0.6em 0.5em 0.85em;
+  border: 1px solid var(--bexp-list-chip-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-chip-bg, var(--bexp-surface));
+  font-size: 0.8em;
+  line-height: 1.2;
+}
+.bexp-lp .bexp-lp__chip i {
+  color: var(--bexp-muted);
+  font-size: 1.25em;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1;
+}
+.bexp-lp .bexp-lp__link {
+  color: var(--bexp-list-link, var(--bexp-muted));
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+.bexp-lp .bexp-lp__active .bexp-lp__chips {
+  margin-right: auto; /* links on the right, also when "Copy link" is hidden */
+}
+
+/* ---------- Colors on the previews (Plan / Units list / Unit card – appearance.js) ---------- */
+/* Names with a swatch below the preview: each opens the small window with its color field (as the dot on the preview). */
+.bexp-spots {
+  margin-top: 14px;
+}
+.bexp-spots__intro {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+/* Highlight layers – a separate block below the colors. */
+.bexp-spots__intro.is-layers {
+  margin-top: 0;
+  padding-top: 24px;
+}
+.bexp-spots__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bexp-spot {
+  margin: 0;
+}
+.wp-core-ui .bexp-spot__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 3px 10px 3px 4px;
+  border: 1px solid #c3c4c7;
+  border-radius: 15px;
+  background: #fff;
+  color: #1d2327;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.wp-core-ui .bexp-spot__chip:hover,
+.wp-core-ui .bexp-spot__chip:focus-visible,
+.bexp-spot.is-open .bexp-spot__chip {
+  border-color: #2271b1;
+  color: #2271b1;
+}
+.wp-core-ui .bexp-spot__chip:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 1px;
+}
+.bexp-spot__swatch {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+}
+/* Highlight layer: stacked squares instead of a color. */
+.bexp-spot__swatch.is-layer,
+.bexp-pin.is-layer {
+  background: linear-gradient(135deg, transparent 30%, rgba(34, 113, 177, 0.35) 30% 70%, transparent 70%), #fff;
+}
+.bexp-spot__swatch.is-layer { border: 2px solid #2271b1; border-radius: 4px; }
+.bexp-pin.is-layer { border-radius: 4px; border-color: #2271b1; }
+.bexp-spot.is-changed .bexp-spot__name::after {
+  content: " •";
+  color: #2271b1;
+}
+/* Element not visible on the preview now – the name still works. */
+.bexp-spot.is-offstage .bexp-spot__chip {
+  border-style: dashed;
+}
+.bexp-spots__changes {
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  border-left: 4px solid #72aee6;
+  background: #f0f6fc;
+}
+.bexp-spots__changes[hidden] {
+  display: none;
+}
+/* The small window: fixed next to the dot / name, above the zoomed preview too. */
+.bexp-spot__pop {
+  position: fixed;
+  z-index: 100003;
+  width: 340px;
+  max-width: calc(100vw - 16px);
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.bexp-spot__pop[hidden] {
+  display: none;
+}
+.bexp-spot__pop .bexp-color {
+  border: 0;
+  padding: 10px 12px;
+}
+/* Dots on the elements of the preview: one fixed layer above the page; only the dots take clicks. */
+.bexp-pins {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+}
+.bexp-pins.is-above {
+  z-index: 100002;
+}
+.bexp-pins.is-loading .bexp-pin,
+.bexp-pins.is-loading .bexp-pin-tip {
+  visibility: hidden;
+}
+.wp-core-ui .bexp-pin,
+.bexp-pin {
+  /* Position = the translate property (appearance.js) – moving while scrolling without layout; the hover zoom = scale.
+     Not transform: the individual scale is applied before it and would scale the position too (the dot ran away). */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: scale 0.12s ease;
+  will-change: translate;
+}
+.bexp-pin[hidden] {
+  display: none;
+}
+/* "Highlight color" not used (areas colored by availability / status): dimmed dot and name, a note in its window. */
+.bexp-spot.is-inactive .bexp-spot__chip,
+.bexp-pin.is-inactive {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.bexp-spot__inactive {
+  display: none;
+  margin: 0;
+  padding: 0 12px 10px;
+  color: #8a6d00;
+  font-size: 12px;
+}
+.bexp-spot.is-inactive .bexp-spot__inactive {
+  display: block;
+}
+.bexp-spot.is-inactive .bexp-spot__pop .bexp-color {
+  opacity: 0.5;
+  pointer-events: none;
+}
+/* The dot of the open color window: larger, a thick ring, above the others; the other dots fade while it is open. */
+.bexp-pins.has-active .bexp-pin:not(.is-active):not(:hover) {
+  opacity: 0.45;
+}
+.wp-core-ui .bexp-pins .bexp-pin.is-active,
+.bexp-pins .bexp-pin.is-active {
+  z-index: 1;
+  scale: 1.35;
+  outline: 3px solid #2271b1;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #fff, 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+.bexp-pin:hover,
+.bexp-pin:focus-visible,
+.bexp-pin.is-hover {
+  scale: 1.25;
+  outline: 2px solid #2271b1;
+  outline-offset: 1px;
+}
+/* Tooltip of a dot (appearance.js showTip()): name, color swatch and its value; above the dot, below it at the top edge. */
+.bexp-pin-tip {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 280px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #1d2327;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.35;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.bexp-pin-tip[hidden] {
+  display: none;
+}
+.bexp-pin-tip__swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+.bexp-pin-tip__value {
+  flex: none;
+  color: #c3c4c7;
+  font-family: Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+/* Units list sketch: splitting the list – page numbers (current = accent) or "Show more", as on the site. */
+.bexp-lp .bexp-lp__pages {
+  display: flex;
+  justify-content: center;
+  gap: 0.3em;
+  margin: 1.25em 0 0;
+}
+.bexp-lp .bexp-lp__pages[hidden] {
+  display: none;
+}
+.bexp-lp .bexp-lp__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25em;
+  height: 2.25em;
+  padding: 0 0.5em;
+  font-size: 0.9em;
+  border: 1px solid var(--bexp-list-btn-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-btn-bg, var(--bexp-surface));
+  color: var(--bexp-list-btn-text, var(--bexp-text-strong));
+}
+.bexp-lp .bexp-lp__page.is-current {
+  border-color: var(--bexp-list-btn-active, var(--bexp-accent));
+  background: var(--bexp-list-btn-active, var(--bexp-accent));
+  color: var(--bexp-list-btn-active-text, #fff);
+}
+.bexp-lp .bexp-lp__more {
+  padding: 0.7em 1.6em;
+  border: 1px solid var(--bexp-list-btn-border, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-btn-bg, var(--bexp-surface));
+  color: var(--bexp-list-btn-text, var(--bexp-text-strong));
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+
+/* Units list sketch: elements of the color under the pointed dot / name (the frames get the same rule from appearance.js). */
+.bexp-lp .bexp-spot-target {
+  outline: 2px dashed #2271b1 !important;
+  outline-offset: 2px !important;
+}
+
+/* Information note in a settings card (e.g. the always shown "Unit" column): a WordPress info notice with an icon. */
+.bexp-settings .bexp-card .bexp-settings-note {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+}
+.bexp-settings .bexp-settings-note p {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.bexp-settings .bexp-settings-note .dashicons {
+  flex: none;
+  color: #72aee6;
+}
+
+/* Highlight layer windows: wider, so the row texts (e.g. the tooltip availability) stay on one line. */
+
+/* Loader over the preview frame while it reloads (appearance.js setLoading – position = the frame's box). */
+.bexp-appearance__preview { position: relative; }
+.bexp-appearance__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #1d2327;
+  font-size: 13px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s, visibility 0s 0.15s;
+}
+.bexp-appearance__loading.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.15s 0.1s, visibility 0s;
+}
+.bexp-appearance__loading .spinner { float: none; margin: 0; }
+
+/* Option windows (settings at a dot on the preview – Settings::render_options): a gear dot, a wider scrolling window. */
+.bexp-spot__swatch.is-option,
+.bexp-pin.is-option {
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23996800' d='M8.6 1h2.8l.5 2.4 1.5.7 2.1-1.3 2 2-1.3 2.1.6 1.5 2.4.5v2.8l-2.4.5-.6 1.5 1.3 2.1-2 2-2.1-1.3-1.5.6-.5 2.4H8.6l-.5-2.4-1.5-.6-2.1 1.3-2-2 1.3-2.1-.6-1.5L1 11.4V8.6l2.4-.5.6-1.5-1.3-2.1 2-2 2.1 1.3 1.5-.6zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+.bexp-spot__swatch.is-option { border: 2px solid #996800; border-radius: 50%; }
+.bexp-pin.is-option { border-color: #996800; border-radius: 50%; }
+.bexp-spot__pop.bexp-option {
+  width: 480px;
+  max-height: min(72vh, 620px);
+  overflow: auto;
+  padding: 12px 14px;
+}
+.bexp-option__title { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; }
+.bexp-option__title .dashicons { color: #646970; }
+.bexp-option .bexp-field { margin: 0 0 12px; }
+.bexp-option .bexp-field:last-child,
+.bexp-option > :last-child { margin-bottom: 0; }
+
+/* Floor navigation: two short choices – a narrow window. */
+
+/* "Hide the dots" button next to the zoom; the dot layer turned off. */
+.wp-core-ui .button.bexp-appearance__pins {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+}
+.wp-core-ui .button.bexp-appearance__pins[aria-pressed="true"] { background: #f0f6fc; border-color: #2271b1; color: #2271b1; }
+.bexp-appearance__pins svg[hidden] { display: none; }
+.bexp-pins.is-off { display: none; }
+/* Templates: note and facts line. */
+.bexp-templates {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.bexp-template__note {
+  color: #50575e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.bexp-template__facts {
+  margin-top: auto;
+  color: #646970;
+  font-size: 11px;
+}
+/* List preview while prices are hidden on the site (Settings › Prices): note above + price parts dimmed in the sketch. */
+.bexp-settings .bexp-lp-prices-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0 12px;
+  padding: 8px 12px;
+  border-left: 4px solid #dba617;
+  background: #fcf9e8;
+}
+.bexp-settings .bexp-lp-prices-note[hidden] {
+  display: none;
+}
+
+.bexp-lp.is-prices-off [data-bexp-pc="price"],
+.bexp-lp.is-prices-off [data-bexp-pc="history"],
+.bexp-lp.is-prices-off [data-bexp-pf="price"] {
+  opacity: 0.3;
+  text-decoration: line-through;
+}
+
+
+
+/* Template card + its actions. */
+.bexp-template-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bexp-template-item > .bexp-template {
+  flex: 1;
+}
+.bexp-template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 12px;
+}
+
+.bexp-template-actions .bexp-template-actions__link.is-delete {
+  color: #b32d2e;
+}
+
+/* Template picker in the preview bar (next to the eyes and the zoom). */
+.bexp-tplpick { position: relative; display: inline-flex; align-items: center; gap: 10px; }
+.bexp-tplpick__status { order: -1; color: #00a32a; font-size: 12px; white-space: nowrap; }
+.bexp-tplpick__status:empty { display: none; }
+.bexp-tplpick__status.is-error { color: #d63638; }
+.wp-core-ui .button.bexp-tplpick__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 0 10px 0 12px; line-height: normal; max-width: 260px; }
+.bexp-tplpick__caret { flex: none; display: block; margin-left: 2px; }
+.bexp-tplpick__btn[aria-expanded="true"] .bexp-tplpick__caret { transform: rotate(180deg); }
+.bexp-tplpick__sw { display: inline-flex; flex: none; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); }
+.bexp-tplpick__sw span { display: block; width: 8px; height: 16px; }
+.bexp-tplpick__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bexp-tplpick__list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 100000; min-width: 240px; max-height: 340px; margin: 0; padding: 4px; overflow: auto; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); list-style: none; }
+.bexp-tplpick__list[hidden] { display: none; }
+.bexp-tplpick__list li { display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 8px; border-radius: 3px; cursor: pointer; }
+.bexp-tplpick__list li:hover, .bexp-tplpick__list li:focus { background: #f0f6fc; outline: 0; }
+.bexp-tplpick__list li[aria-selected="true"] { background: #f0f6fc; font-weight: 600; box-shadow: inset 3px 0 0 #2271b1; }
+.bexp-tplpick__list li[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+/* Plan navigation windows (Plan preview): groups with a short heading, short choices in a row. */
+.bexp-appearance__options + .bexp-appearance__options { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f0f0f1; }
+/* Plan navigation windows: variants as pictures with a sketch, short choices as one segmented switch. */
+.bexp-spot[data-spot="nav_style"] .bexp-spot__pop.bexp-option,
+.bexp-spot[data-spot="floor_nav"] .bexp-spot__pop.bexp-option,
+.bexp-spot[data-spot="legend_align"] .bexp-spot__pop.bexp-option { width: 452px; }
+.bexp-option fieldset.bexp-field { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
+.bexp-option fieldset.bexp-field:last-child { margin-bottom: 0; }
+.bexp-option fieldset.bexp-field > legend.bexp-field__label { display: block; float: left; width: 100%; margin: 0 0 6px; padding: 0; }
+.bexp-option fieldset.bexp-field > legend + * { clear: both; }
+.bexp-option__row { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 14px; }
+.bexp-option__row:last-child { margin-bottom: 0; }
+.bexp-option .bexp-option__row > fieldset.bexp-field { margin: 0; }
+.bexp-looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.bexp-looks__item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 8px 4px 7px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; color: #2271b1; cursor: pointer; text-align: center; transition: border-color .15s, background-color .15s; }
+.bexp-looks__item:hover { border-color: #8c8f94; }
+.bexp-looks__item:has(input:checked) { border-color: #2271b1; background: #f0f6fc; box-shadow: 0 0 0 1px #2271b1; }
+.bexp-looks__item:has(input:focus-visible) { outline: 2px solid #2271b1; outline-offset: 2px; }
+.bexp-looks__sketch { display: block; line-height: 0; }
+.bexp-looks__sketch svg { display: block; width: 60px; height: 40px; }
+.bexp-looks__name { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; color: #1d2327; font-size: 12px; font-weight: 500; line-height: 1.3; }
+.bexp-segment { display: inline-flex; max-width: 100%; border: 1px solid #8c8f94; border-radius: 4px; background: #fff; overflow: hidden; }
+.bexp-segment label { position: relative; flex: 1 1 auto; margin: 0; }
+.bexp-segment label + label { border-left: 1px solid #c3c4c7; }
+/* Hidden radios (the picture / segment is the control) – also disabled ones: WP core gives input[type=radio]:disabled opacity .7. */
+.bexp-option .bexp-looks__item input[type="radio"],
+.bexp-option .bexp-looks__item input[type="radio"]:disabled,
+.bexp-option .bexp-segment input[type="radio"],
+.bexp-option .bexp-segment input[type="radio"]:disabled,
+.bexp-layer .bexp-segment input[type="radio"],
+.bexp-contact-mode .bexp-segment input[type="radio"],
+.bexp-segment-field .bexp-segment input[type="radio"] { position: absolute; top: 0; left: 0; width: 1px; height: 1px; min-width: 0; margin: 0; padding: 0; border: 0; opacity: 0; box-shadow: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.bexp-segment span { display: block; padding: 5px 12px; color: #1d2327; font-size: 13px; line-height: 20px; white-space: nowrap; cursor: pointer; }
+.bexp-segment label:hover span { background: #f6f7f7; }
+.bexp-segment input:checked + span { background: #2271b1; color: #fff; }
+.bexp-segment input:focus-visible + span { box-shadow: inset 0 0 0 2px #72aee6; }
+
+/* Unit enquiries: form or contact text (switch), the text editor. */
+.bexp-contact-mode { margin: 0 0 16px; padding: 0; border: 0; }
+.bexp-contact-mode > legend.bexp-field__label { margin-bottom: 6px; padding: 0; }
+.bexp-contact-text .wp-editor-wrap { margin: 4px 0 6px; }
+.bexp-option__toggle { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-weight: 500; }
+.bexp-option__toggle input[type="checkbox"] { margin: 0; }
+
+/* Start tab: the settings that are not about the look – a menu on the left (groups), the content on the right. */
+.nav-tab.bexp-nav-start .dashicons {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.bexp-start {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 16px;
+}
+.bexp-start__menu {
+  position: sticky;
+  top: 48px;
+  padding: 8px 0;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #fff;
+}
+.bexp-start__group {
+  margin: 10px 16px 4px;
+  color: #646970;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.bexp-start__group:first-child {
+  margin-top: 4px;
+}
+.bexp-start__menu ul {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.bexp-start__menu li {
+  margin: 0;
+}
+.bexp-start__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px 7px 13px;
+  border-left: 3px solid transparent;
+  color: #1d2327;
+  font-size: 13px;
+  text-decoration: none;
+}
+.bexp-start__item .dashicons {
+  flex: none;
+  color: #8c8f94;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+.bexp-start__item:hover,
+.bexp-start__item:focus {
+  background: #f6f7f7;
+  color: #135e96;
+  box-shadow: none;
+}
+.bexp-start__item:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: -2px;
+}
+.bexp-start__item.is-active {
+  border-left-color: #2271b1;
+  background: #f0f6fc;
+  color: #0a4b78;
+  font-weight: 600;
+}
+.bexp-start__item.is-active .dashicons {
+  color: #2271b1;
+}
+
+.bexp-start__body {
+  min-width: 0;
+}
+.bexp-start__body > .bexp-import,
+.bexp-start__body > form > .bexp-settings__tab:first-of-type {
+  margin-top: 0;
+}
+@media (max-width: 960px) {
+  .bexp-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bexp-start__menu {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 6px;
+  }
+  .bexp-start__group {
+    display: none;
+  }
+  .bexp-start__menu ul {
+    display: contents;
+  }
+  
+  .bexp-start__item {
+    padding: 6px 10px;
+    border-left: 0;
+    border-radius: 3px;
+  }
+}
+.bexp-start__body .bexp-settings__tab > .bexp-cards:first-child {
+  margin-top: 0;
+}
+
+/* Confirmation window before prices / price history go public (Consent) */
+.bexp-consent-deps:not([hidden]) { display: contents; }
+.bexp-consent-note { color: #b32d2e; font-weight: 600; }
+.bexp-consent { max-width: 460px; border: 0; border-radius: 10px; padding: 24px; box-shadow: 0 10px 40px rgba(0, 0, 0, .3); }
+.bexp-consent::backdrop { background: rgba(16, 24, 40, .55); }
+.bexp-consent__title { margin: 0 0 12px; font-size: 18px; }
+.bexp-consent__text { margin: 0 0 16px; line-height: 1.55; }
+.bexp-consent__check { display: block; margin-bottom: 18px; padding: 12px; background: #f6f7f7; border-radius: 6px; font-weight: 600; }
+.bexp-consent__buttons { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Settings › General: a slim "Quick start" banner, fields separated by lines, sub-sections inside a card. */
+.bexp-quickstart {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-left: 4px solid #2271b1;
+  background: #f6f9fc;
+}
+.bexp-quickstart > .dashicons {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: #2271b1;
+  font-size: 28px;
+}
+.bexp-quickstart__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.bexp-quickstart__text h2 {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+.bexp-quickstart__text p {
+  margin: 0;
+  color: #50575e;
+}
+.bexp-quickstart .button {
+  flex: none;
+}
+.bexp-cards--general .bexp-card__body > .bexp-field,
+.bexp-cards--general .bexp-number-format > .bexp-field {
+  margin-top: 0;
+  padding: 14px 0;
+  border-top: 1px solid #f0f0f1;
+}
+.bexp-cards--general .bexp-card__body > .bexp-field:first-child {
+  border-top: 0;
+}
+.bexp-cards--general .bexp-card__sub {
+  margin: 14px 0 0;
+  padding: 0 0 6px;
+  border-bottom: 2px solid #f0f0f1;
+  color: #50575e;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bexp-cards--general .bexp-card__sub ~ .bexp-card__sub {
+  margin-top: 22px;
+}
+.bexp-segment-field { margin: 0; }
+@media (max-width: 782px) {
+  .bexp-quickstart { flex-wrap: wrap; }
+}
+
+/* Save bar: the button is active only after a change; the label tells the state (settings.js initDirtyState). */
+.bexp-settings__save { display: flex; align-items: center; gap: 12px; }
+.bexp-settings__save .button-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+.bexp-settings__dirty { color: #646970; font-size: 13px; }
+.bexp-settings__dirty.is-dirty { color: #b32d2e; font-weight: 600; }
+
+/* Logo in place of the title of the settings (the text stays for screen readers). */
+.bexp-settings .bexp-settings__title {
+  display: inline-block;
+  padding: 10px 0 6px;
+  line-height: 1;
+  vertical-align: middle;
+}
+.bexp-settings .bexp-settings__logo {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+
+/* Header row of the settings: the logo and the version centred on one line. */
+.bexp-settings .bexp-settings__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bexp-settings .bexp-settings__head .bexp-settings__title {
+  display: block;
+  margin: 0;
+  padding: 10px 0 6px;
+}
+.bexp-settings .bexp-settings__head .bexp-version {
+  position: relative;
+  top: 3px; /* the version and the switch 3px lower than the logo */
+  color: #646970;
+  line-height: 1;
+}
+
+/* Settings › Statuses: a clean table – quiet header, fixed narrow columns for color / switches, the wide one for the names. */
+.bexp-settings .bexp-card .bexp-statuses {
+  box-shadow: none;
+}
+.bexp-settings .bexp-statuses thead th {
+  padding: 8px 12px;
+  border-bottom: 2px solid #dcdcde;
+  background: #f6f7f7;
+  color: #50575e;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bexp-settings .bexp-statuses td {
+  padding: 12px;
+  vertical-align: middle;
+}
+.bexp-settings .bexp-statuses.striped > tbody > :nth-child(odd) {
+  background: #fff;
+}
+.bexp-settings .bexp-statuses tbody tr {
+  border-bottom: 1px solid #f0f0f1;
+}
+.bexp-settings .bexp-statuses td:first-child {
+  font-weight: 600;
+}
+.bexp-settings .bexp-statuses th:nth-child(1) { width: 14%; }
+.bexp-settings .bexp-statuses th:nth-child(2) { width: 22%; }
+.bexp-settings .bexp-statuses th:nth-child(3),
+.bexp-settings .bexp-statuses th:nth-child(4),
+.bexp-settings .bexp-statuses th:nth-child(5) { width: 8%; text-align: center; }
+.bexp-settings .bexp-statuses td:nth-child(3),
+.bexp-settings .bexp-statuses td:nth-child(4),
+.bexp-settings .bexp-statuses td:nth-child(5) { text-align: center; }
+.bexp-settings .bexp-statuses input[type="color"] {
+  width: 38px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #8c8f94;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bexp-settings .bexp-statuses input[type="checkbox"] {
+  margin: 0;
+}
+
+/* Statuses: lines between the rows and the columns. */
+.bexp-settings .bexp-statuses {
+  border: 1px solid #c3c4c7;
+  border-collapse: collapse;
+}
+.bexp-settings .bexp-statuses thead th,
+.bexp-settings .bexp-statuses td {
+  border-right: 1px solid #dcdcde;
+}
+.bexp-settings .bexp-statuses thead th:last-child,
+.bexp-settings .bexp-statuses td:last-child {
+  border-right: 0;
+}
+.bexp-settings .bexp-statuses tbody tr {
+  border-bottom: 1px solid #c3c4c7;
+}
+.bexp-settings .bexp-statuses tbody tr:last-child {
+  border-bottom: 0;
+}
+
+
+
+/* Statuses: the explanations under the table in an info alert. */
+.bexp-settings .bexp-status-help {
+  margin: 16px 0 0;
+  padding: 4px 16px;
+}
+.bexp-settings .bexp-status-help p {
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.bexp-settings .bexp-status-help p + p {
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+
+
+/* Publishing an estate / building / floor: the tick in the Publish box + the confirmation window (publish-confirm.js). */
+.bexp-publish-confirm__lead { margin: 0 0 8px; color: #50575e; }
+.bexp-publish-confirm__lead .dashicons { color: #dba617; }
+.bexp-publish-confirm label { display: block; font-weight: 600; }
+.bexp-publish-note { color: #996800; }
+dialog.bexp-publish {
+  width: min(520px, calc(100vw - 32px));
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+dialog.bexp-publish::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.bexp-publish .bexp-publish__title { margin: 0 0 10px; font-size: 18px; }
+dialog.bexp-publish p { margin: 8px 0; }
+dialog.bexp-publish .bexp-publish__hidden { color: #996800; font-weight: 600; }
+dialog.bexp-publish .bexp-publish__warnings { margin: 12px 0; padding: 8px 12px; border-left: 4px solid #dba617; background: #fcf9e8; }
+dialog.bexp-publish .bexp-publish__warnings ul { margin: 6px 0 0 18px; list-style: disc; }
+dialog.bexp-publish .bexp-publish__confirm { display: block; margin: 16px 0 0; font-weight: 600; }
+dialog.bexp-publish .bexp-publish__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+
+.bexp-zoom { max-width: 92vw; max-height: 92vh; padding: 0; border: 0; border-radius: 6px; background: #1d2327; overflow: hidden; }
+.bexp-zoom::backdrop { background: rgba(0, 0, 0, .75); }
+.bexp-zoom img { display: block; max-width: 92vw; max-height: calc(92vh - 40px); object-fit: contain; }
+.bexp-zoom__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; color: #fff; font-size: 13px; }
+.bexp-zoom__bar button { border: 0; background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+
+
+/* Header of the settings: language flags at the right */
+.bexp-settings .bexp-settings__head .bexp-settings__tools { display: flex; align-items: center; gap: 14px; margin-left: auto; position: relative; top: 3px; }
+
+.bexp-langswitch { display: inline-flex; gap: 4px; }
+.bexp-langswitch .bexp-langswitch__flag { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 26px; border: 1px solid transparent; border-radius: 999px; font-size: 17px; line-height: 1; text-decoration: none; opacity: .55; filter: grayscale(.4); transition: opacity .15s, filter .15s; }
+.bexp-langswitch .bexp-langswitch__flag:hover, .bexp-langswitch .bexp-langswitch__flag:focus-visible { opacity: 1; filter: none; border-color: #c3c4c7; }
+.bexp-langswitch .bexp-langswitch__flag.is-active { opacity: 1; filter: none; border-color: #2271b1; background: #fff; }
+
+.nav-tab.bexp-nav-end { background: #f3edf9; border-color: #c4a8e0; color: #5b2f8a; }
+.nav-tab.bexp-nav-end:hover, .nav-tab.bexp-nav-end:focus { background: #e8dcf4; color: #43206a; }
+.nav-tab.bexp-nav-end.nav-tab-active { background: #fff; border-bottom-color: #fff; box-shadow: inset 0 3px 0 #7b3fb8; color: #43206a; }
+.nav-tab.bexp-nav-end .dashicons { font-size: 17px; line-height: 1.4; }
+
+
+/* Wizard: the "New investment" card is compact (it does not stretch over the whole width) */
+.bexp-paths { grid-template-columns: repeat(auto-fill, minmax(220px, 300px)); gap: 12px; }
+.bexp-path { padding: 12px 14px 14px; gap: 4px; }
+.bexp-path .dashicons { width: 24px; height: 24px; font-size: 24px; }
+.bexp-path h3 { margin: 2px 0 0; font-size: 14px; }
+.bexp-path p { margin: 0 0 6px; font-size: 12px; line-height: 1.4; }
+
+/* Switch (a checkbox shown as a switch, text next to it) – used outside the preview option windows */
+.bexp-switch { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; cursor: pointer; }
+.bexp-switch input.bexp-switch__input[type="checkbox"] { position: relative; flex: none; width: 34px; min-width: 34px; height: 20px; margin: 0; padding: 0; border: 0; border-radius: 10px; background: #c3c4c7; box-shadow: none; cursor: pointer; transition: background-color .15s; -webkit-appearance: none; appearance: none; }
+.bexp-switch input.bexp-switch__input[type="checkbox"]::before,
+.bexp-switch input.bexp-switch__input[type="checkbox"]:checked::before { content: ""; position: absolute; top: 2px; left: 2px; float: none; width: 16px; height: 16px; margin: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .15s; }
+.bexp-switch input.bexp-switch__input[type="checkbox"]:checked { background: #2271b1; }
+.bexp-switch input.bexp-switch__input[type="checkbox"]:checked::before { transform: translateX(14px); }
+.bexp-switch input.bexp-switch__input[type="checkbox"]:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.bexp-switch__text { color: #1d2327; font-size: 13px; }
+.bexp-field > .bexp-segment + .bexp-segment { margin-left: 8px; }
+
+/* Segments in a plain field: the radios stay hidden – the segment is the control */
+.bexp-field .bexp-segment input[type="radio"],
+.bexp-field .bexp-segment input[type="radio"]:disabled { position: absolute; top: 0; left: 0; width: 1px; height: 1px; min-width: 0; margin: 0; padding: 0; border: 0; opacity: 0; box-shadow: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.bexp-field .bexp-segment + .bexp-segment { margin-top: 8px; }
+.bexp-field > .bexp-segment + .bexp-segment { margin-left: 0; }
+.bexp-field .bexp-segment { display: flex; width: max-content; }
+
+
+/* General › Display: a card over the full width, its few options side by side */
+.bexp-cards--general .bexp-card.is-wide:has(.bexp-segment-field) .bexp-card__body { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; gap: 8px 40px; }
+.bexp-cards--general .bexp-card.is-wide:has(.bexp-segment-field) .bexp-card__body > .bexp-field { margin: 0; padding: 4px 0; border-top: 0; }
+
+
+
+/* Folded "More options": rarely changed settings. */
+.bexp-more { margin-top: 12px; }
+.bexp-more > summary { cursor: pointer; color: #2271b1; font-weight: 600; padding: 4px 0; }
+.bexp-more[hidden] { display: none; }
+.bexp-more[open] > summary { margin-bottom: 8px; }
+.bexp-layer > .bexp-more { margin: 0; padding: 8px 16px; border-top: 1px solid #f0f0f1; }
+.bexp-layer > .bexp-more .bexp-layer__group { padding-left: 0; padding-right: 0; }
+.bexp-spot__pop { max-height: calc(100vh - 16px); overflow-y: auto; }
+
+/* To do card, hidden prices note, image sketches in the wizard. */
+.bexp-todo { max-width: 1200px; margin: 16px 0 0; box-sizing: border-box; }
+.bexp-todo .bexp-todo__count { margin-left: auto; color: #50575e; }
+.bexp-todo__bar { width: 140px; height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: #f0f0f1; -webkit-appearance: none; appearance: none; }
+.bexp-todo__bar::-webkit-progress-bar { background: #f0f0f1; }
+.bexp-todo__bar::-webkit-progress-value { background: #00a32a; }
+.bexp-todo__bar::-moz-progress-bar { background: #00a32a; }
+.bexp-todo__heading { margin: 0; padding: 8px 16px; border-bottom: 1px solid #f0f0f1; background: #f6f7f7; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.bexp-todo__heading.is-open { color: #8a6100; background: #fcf9e8; }
+.bexp-todo__heading.is-done { color: #00701a; background: #edfaef; }
+.bexp-todo__list { margin: 0; }
+.bexp-todo__list li { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 16px; border-bottom: 1px solid #f0f0f1; }
+.bexp-todo__list .dashicons { flex: none; color: #dba617; }
+.bexp-todo__list.is-done .dashicons { color: #00a32a; }
+.bexp-todo__text { flex: 1; min-width: 0; font-size: 13px; }
+.bexp-todo__text small { display: block; margin-top: 4px; color: #646970; font-size: 12px; }
+.bexp-todo__state { display: block; margin-top: 2px; }
+.bexp-todo__places { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+.bexp-todo__optional { margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: #f0f0f1; color: #50575e; font-size: 11px; }
+.bexp-todo__list .button { flex: none; }
+.bexp-price-off { color: #8a6100; margin: 0; }
+.bexp-sketch { display: block; margin-bottom: 4px; }
+
+/* To do card: one line per missing place. */
+.bexp-todo__sketch { display: block; margin: 8px 0 0; }
+.bexp-todo .bexp-todo__places { display: block; margin: 8px 0 0; }
+.bexp-todo .bexp-todo__places li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 10px; border: 0; background: #f6f7f7; }
+.bexp-todo .bexp-todo__places li + li { margin-top: 4px; }
+
+/* To do card: a picture of every step on the left, its state in the corner. */
+.bexp-todo__art { position: relative; flex: none; line-height: 0; }
+.bexp-todo .bexp-todo__art .dashicons { position: absolute; right: -7px; bottom: -7px; border-radius: 50%; background: #fff; line-height: 20px; }
+.bexp-todo__list.is-done .bexp-todo__art svg { opacity: .65; }
+.bexp-todo__list > li { gap: 18px; }
+@media (max-width: 600px) { .bexp-todo__art svg { width: 56px; height: 38px; } }
+
+/* To do card: state dot left of the picture, all action buttons alike. */
+.bexp-todo__list > li > .dashicons { align-self: center; }
+.bexp-todo .bexp-todo__places .button { flex: none; min-width: 120px; text-align: center; }
+
+/* To do card: an open step says clearly that something is missing. */
+.bexp-todo__missing { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 3px; background: #b32d2e; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+/* To do card: red = required and missing, grey = optional, green = done. */
+.bexp-todo__heading.is-open { background: #fcf0f1; color: #b32d2e; }
+.bexp-todo__heading.is-optional { background: #f6f7f7; color: #50575e; }
+.bexp-todo__list.is-open > li > .dashicons { color: #b32d2e; }
+.bexp-todo__list.is-optional > li > .dashicons { color: #8c8f94; }
+
+/* To do card: a missing required thing stands out. */
+.bexp-todo__list.is-open > li { border-left: 4px solid #b32d2e; }
+.bexp-todo .bexp-todo__list.is-open .bexp-todo__places li { border: 1px solid #e8a5a6; background: #fcf0f1; color: #8a1f20; font-weight: 600; }
+
+/* To do card: red only on the dot and the "Missing" label – the rest stays neutral. */
+.bexp-todo__heading.is-open { background: #f6f7f7; color: #1d2327; }
+.bexp-todo__list.is-open > li { border-left: 0; }
+.bexp-todo .bexp-todo__list.is-open .bexp-todo__places li { border: 0; background: #fcf0f1; color: inherit; font-weight: 400; }
+.bexp-todo__missing { background: #f7dcdd; color: #8a1f20; font-weight: 600; }
+
+/* Example of a plan image (edit screens and the wizard): a small, faded, dashed box under the field – clearly not the user's picture. */
+.bexp-example { display: inline-flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 6px 10px 6px 6px; border: 1px dashed #a7aaad; border-radius: 4px; text-decoration: none; color: #646970; font-size: 12px; text-align: left; }
+.bexp-example img { display: block; width: 110px; height: auto; opacity: .55; filter: grayscale(1); }
+.bexp-example:hover img, .bexp-example:focus img { opacity: 1; filter: none; }
+.bexp-example b { display: block; color: #1d2327; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.bexp-field--image .bexp-control { display: flex; flex-direction: column; align-items: flex-start; }
+.bexp-field--image .bexp-example { order: 9; }
+
+/* The example is only a hint while there is no picture yet (also right after choosing / removing one, without reload). */
+.bexp-field--image .bexp-control:has(.bexp-media__preview > *) .bexp-example,
+.bexp-wizard__image.has-image .bexp-example,
+.bexp-wizard__level:has(.bexp-wizard__plans .has-image) > .bexp-example { display: none; }
+
+/* "On the site" drawing under an empty field. */
+.bexp-hint { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; color: #646970; font-size: 12px; max-width: 420px; text-align: left; }
+.bexp-hint[hidden] { display: none; }
+.bexp-hint svg { flex: none; }
+.bexp-hint b { display: block; color: #1d2327; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.bexp-field--image .bexp-hint { order: 9; }
+
+/* Hints under fields: the same framed box as the plan image example – the whole hint set apart from the field. */
+.bexp-hint { display: inline-flex; padding: 6px 10px 6px 6px; border: 1px dashed #a7aaad; border-radius: 4px; background: #fff; }
+.bexp-hint svg { opacity: .8; }
+
+
+
+/* Explanations (not warnings / errors / success): one look everywhere – the framed box of the field hints (unit edit). */
+
+.bexp-import__intro,
+.bexp-card__intro,
+.bexp-lp-prices-note,
+.bexp-consent-note,
+.bexp-package__note,
+.wp-core-ui .notice.notice-info.inline.bexp-settings-note,
+.wp-core-ui .notice.notice-info.inline.bexp-status-help {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 1px dashed #a7aaad;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: none;
+  color: #50575e;
+  font-size: 13px;
+}
+.wp-core-ui .notice.notice-info.inline.bexp-settings-note p,
+.wp-core-ui .notice.notice-info.inline.bexp-status-help p { margin: 0; padding: 0; }
+
+.bexp-consent-note[hidden],
+.bexp-lp-prices-note[hidden],
+.bexp-package__note[hidden] { display: none; }
+
+/* Templates tab: one template per row – radio, colors, name, description, list facts, actions on the right. */
+.bexp-templates { display: flex; flex-direction: column; gap: 6px; }
+.bexp-template-item { flex-direction: row; align-items: stretch; gap: 0; }
+.bexp-template-item > .bexp-template {
+  display: grid;
+  grid-template-columns: 18px 120px minmax(140px, 200px) 1fr;
+  grid-template-areas: "radio sw name note" "radio sw name facts";
+  align-items: center;
+  gap: 2px 14px;
+  padding: 8px 12px;
+}
+.bexp-template-item .bexp-template input[type="radio"] { position: static; grid-area: radio; }
+.bexp-template-item .bexp-template__swatches { grid-area: sw; height: 22px; }
+.bexp-template-item .bexp-template__name { grid-area: name; }
+
+.bexp-template-item .bexp-template__note { grid-area: note; }
+.bexp-template-item .bexp-template__facts { grid-area: facts; margin: 0; }
+.bexp-template-item .bexp-template__facts + .bexp-template__facts { grid-area: auto; grid-column: 4; }
+.bexp-template-item .bexp-template-actions { flex: none; flex-wrap: nowrap; width: 260px; padding: 0 0 0 12px; }
+
+@media (max-width: 960px) {
+  .bexp-template-item { flex-direction: column; }
+  .bexp-template-item > .bexp-template { grid-template-columns: 18px 90px 1fr; grid-template-areas: "radio sw name" "radio note note" "radio facts facts"; }
+  .bexp-template-item .bexp-template-item .bexp-template__facts + .bexp-template__facts { grid-column: 3; }
+  .bexp-template-item .bexp-template-actions { width: auto; padding: 4px 0 0 32px; }
+}
+
+/* Templates: the name field sits in the name column; Duplicate = icon button with a tooltip. */
+.bexp-template-item .bexp-template__title { grid-area: name; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+
+.bexp-template-item .bexp-template-actions { width: auto; min-width: 150px; gap: 10px; justify-content: flex-start; }
+
+[data-bexp-tip] { position: relative; }
+[data-bexp-tip]::after {
+  content: attr(data-bexp-tip);
+  position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 20;
+  transform: translateX(-50%); padding: 3px 8px; border-radius: 3px;
+  background: #1d2327; color: #fff; font-size: 12px; line-height: 1.5; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .12s;
+}
+[data-bexp-tip]:hover::after, [data-bexp-tip]:focus-visible::after { opacity: 1; }
+
+/* Templates tab: the rows use the full width of the screen (no 1200 px limit of the cards). */
+.bexp-cards:has(.bexp-templates) { max-width: none; }
+.bexp-templates { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.bexp-template-item { width: 100%; }
+
+/* Templates tab: the frame goes around the whole row (template + its actions), not only the template. */
+.bexp-template-item { box-sizing: border-box; border: 1px solid #c3c4c7; background: #fff; align-items: center; }
+.bexp-template-item:hover { border-color: #8c8f94; }
+.bexp-template-item:has(.bexp-template input[type="radio"]:checked) { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.bexp-template-item > .bexp-template,
+.bexp-template-item > .bexp-template:hover,
+.bexp-template-item > .bexp-template.is-active,
+.bexp-template-item > .bexp-template:has(input:checked) { border: 0; box-shadow: none; background: transparent; }
+.bexp-template-item .bexp-template-actions { padding: 0 12px; }
+@media (max-width: 960px) {
+  .bexp-template-item { align-items: stretch; }
+  .bexp-template-item .bexp-template-actions { padding: 0 12px 8px 42px; }
+}
+/* Notes under the templates: the common explanation box. */
+.bexp-templates__notes {
+  box-sizing: border-box;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px dashed #a7aaad;
+  border-radius: 4px;
+  background: #fff;
+  color: #50575e;
+  font-size: 13px;
+}
+.bexp-templates__notes p.description { margin: 0; color: inherit; font-size: inherit; font-style: normal; }
+.bexp-templates__notes p.description + p.description { margin-top: 6px; }
+/* Duplicate = the last thing in the row (after Reset / Delete), at the right edge. */
+.bexp-template-item .bexp-template-actions { justify-content: flex-end; }
+
+/* Actions column just as wide as "Reset/Delete + copy icon" – the description column gets the rest. */
+.bexp-template-item .bexp-template-actions { flex: none; width: 112px; min-width: 0; padding: 0 10px 0 0; gap: 8px; }
+@media (max-width: 960px) {
+  .bexp-template-item .bexp-template-actions { width: auto; padding: 0 12px 8px 42px; justify-content: flex-start; }
+}
+/* Templates notes: "How it works" – numbered steps. */
+.bexp-templates__notes > b { display: block; margin: 0 0 4px; color: #1d2327; }
+.bexp-templates__notes ol { margin: 0 0 6px 20px; padding: 0; }
+.bexp-templates__notes li { margin: 0 0 4px; }
+.bexp-templates__notes p { margin: 0; }
+.bexp-templates__notes .dashicons { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 20px; border: 1px solid #c3c4c7; border-radius: 3px; background: #f6f7f7; color: #2271b1; font-size: 14px; line-height: 20px; vertical-align: middle; }
+[data-bexp-if-floor-nav][hidden] { display: none; }
+
+/* Previews: main colors on top (bigger swatches), colors of single elements in "More options". */
+.bexp-spots__list.is-main .bexp-spot__swatch { width: 18px; height: 18px; }
+.bexp-spots__list.is-main .bexp-spot__name { font-weight: 600; }
+.bexp-spots__more { margin-top: 10px; }
+.bexp-spots__more > .bexp-spots__intro:first-of-type { margin-top: 8px; }
+/* "Element colors" on the preview bar: pressed = the colors of single elements (and their dots) are shown. */
+.wp-core-ui .button.bexp-appearance__more { display: inline-flex; align-items: center; gap: 4px; }
+.wp-core-ui .button.bexp-appearance__more .dashicons { font-size: 16px; width: 16px; height: 16px; }
+.wp-core-ui .button.bexp-appearance__more[aria-pressed="true"] { background: #f0f6fc; border-color: #2271b1; color: #2271b1; }
+.wp-core-ui .button.bexp-appearance__more .dashicons { display: block; margin: 0; padding: 0; line-height: 16px; vertical-align: middle; }
+
+/* Preview bar: one look for every button (template, dot switches, zoom, close) – the same height, icons centered;
+   the dot switches joined into one group; pressed = blue; dimmed while the eye hides all dots. */
+.wp-core-ui .bexp-appearance__bar .button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  background: #fff;
+  color: #1d2327;
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: none;
+}
+.wp-core-ui .bexp-appearance__bar .button:hover { border-color: #8c8f94; background: #f6f7f7; color: #1d2327; }
+.wp-core-ui .bexp-appearance__bar .button:focus-visible { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; outline: 0; position: relative; z-index: 2; }
+.wp-core-ui .bexp-appearance__bar .button[aria-pressed="true"] { border-color: #2271b1; background: #f0f6fc; color: #2271b1; position: relative; z-index: 1; }
+.wp-core-ui .bexp-appearance__bar .button:disabled,
+.wp-core-ui .bexp-appearance__bar .button:disabled[aria-pressed="true"] { border-color: #dcdcde; background: #f6f7f7 !important; color: #a7aaad !important; cursor: not-allowed; z-index: 0; }
+.wp-core-ui .bexp-appearance__bar .button .dashicons { display: block; width: 16px; height: 16px; margin: 0; padding: 0; font-size: 16px; line-height: 16px; }
+.wp-core-ui .bexp-appearance__bar .button.bexp-appearance__pins,
+.wp-core-ui .bexp-appearance__bar .button.bexp-appearance__zoom { width: 34px; padding: 0; }
+.wp-core-ui .bexp-appearance__bar .button[hidden] { display: none; }
+.wp-core-ui .bexp-appearance__bar .button.bexp-tplpick__btn { padding: 0 10px 0 12px; }
+/* Dot switches: one joined group. */
+.bexp-appearance__toggles { display: inline-flex; align-items: center; }
+.wp-core-ui .bexp-appearance__toggles .button { border-radius: 0; }
+.wp-core-ui .bexp-appearance__toggles .button + .button { margin-left: -1px; }
+.wp-core-ui .bexp-appearance__toggles .button:first-child { border-radius: 4px 0 0 4px; }
+.wp-core-ui .bexp-appearance__toggles .button:last-child { border-radius: 0 4px 4px 0; }
+/* "Close" of the enlarged preview: the same button, the ✕ a little bigger. */
+.wp-core-ui .bexp-appearance__bar .button.bexp-appearance__close > span[aria-hidden] { font-size: 15px; }
+/* "Options" off: no dots of the setting windows / highlight layers. */
+.bexp-pins.no-options .bexp-pin.is-option,
+.bexp-pins.no-options .bexp-pin.is-layer { display: none; }
+/* Contact text: where the e-mail of the sample text comes from – the common explanation box. */
+.bexp-contact-sample { box-sizing: border-box; max-width: 1200px; margin: 8px 0; padding: 8px 12px; border: 1px dashed #a7aaad; border-radius: 4px; background: #fff; color: #50575e; font-size: 13px; }
+
+/* Edit screens: parts of a box with a heading (unit: basic data, price and promotion…), rarely needed fields in "More options". */
+.bexp-fields__part[hidden] { display: none; }
+.bexp-fields__part + .bexp-fields__part { margin-top: 14px; }
+.bexp-fields__heading { margin: 0; padding: 6px 0; border-bottom: 1px solid #dcdcde; color: #1d2327; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.bexp-fields__more { margin-top: 14px; padding-top: 8px; border-top: 1px solid #dcdcde; }
+.bexp-fields__more > .bexp-fields__part:first-of-type { margin-top: 0; }
+
+/* Unit edit, under the title: readiness for the plan (MetaBoxes::render_ready) – required = red, optional = grey. */
+.bexp-ready { box-sizing: border-box; margin: 12px 0 4px; padding: 10px 14px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+.bexp-ready__title { margin: 0 0 8px; font-weight: 600; }
+.bexp-ready__list { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
+.bexp-ready__item { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 8px 5px 10px; border-radius: 4px; background: #f6f7f7; }
+.bexp-ready__item.is-missing { background: #fcf0f1; }
+.bexp-ready__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #00a32a; }
+.bexp-ready__item.is-missing .bexp-ready__dot { background: #d63638; }
+.bexp-ready__item.is-optional .bexp-ready__dot { background: #a7aaad; }
+.bexp-ready__item.is-done .bexp-ready__label { color: #50575e; }
+.bexp-ready__missing { padding: 0 7px; border-radius: 999px; background: #f7dcdd; color: #8a1f20; font-size: 10px; font-weight: 600; letter-spacing: .04em; line-height: 18px; text-transform: uppercase; }
+.bexp-ready__opt { color: #646970; font-size: 12px; }
+.wp-core-ui .bexp-ready__item .button-small { min-height: 26px; line-height: 24px; }
+.bexp-ready.is-ok { display: flex; align-items: center; gap: 6px; padding: 8px 12px; color: #00712a; font-weight: 600; }
+.bexp-ready.is-ok .dashicons { color: #00a32a; }
+
+/* Edit screens of the plugin types: what is being edited (type) and where (path) – above the title. */
+.bexp-typebar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 12px; }
+.bexp-typebar__type { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 8px; border: 1px solid #c5d9ed; border-radius: 999px; background: #f0f6fc; color: #1d2327; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.bexp-typebar__type .dashicons { width: 18px; height: 18px; font-size: 18px; color: #2271b1; }
+.bexp-typebar__path { color: #50575e; }
+.bexp-typebar__path a { text-decoration: none; }
+.bexp-typebar__path a:hover { text-decoration: underline; }
+
+/* Wizard, floor plans: "Use this plan for the other floors" – a full-width link under the buttons of the box. */
+.wp-core-ui .button-link.bexp-wizard__same-plan {
+  flex-basis: 100%;
+  text-align: left;
+  text-decoration: underline;
+}
+/* Floor edit: "Add several units" at the right end of the type bar (until 2026-12-08 at the top of the plan box). */
+.bexp-typebar__actions { margin-left: auto; }
+.wp-core-ui .bexp-typebar__actions .button { display: inline-flex; align-items: center; gap: 4px; }
+.wp-core-ui .bexp-typebar__actions .button .dashicons { width: 16px; height: 16px; font-size: 16px; }
+/* Consent window: "Confirm" without the tick – dimmed, but clickable and answers with a message (2026-12-08). */
+.wp-core-ui .bexp-consent .button-primary[aria-disabled="true"] { opacity: .55; }
+.bexp-consent__error { margin: 10px 0 0; color: #b32d2e; font-weight: 600; }
+.bexp-consent__error:empty { display: none; }
+/* Example picture link: wraps in a narrow card instead of pushing "EXAMPLE" out of its frame (2026-12-08). */
+.bexp-example { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+.bexp-example > span { min-width: 0; flex: 1 1 8em; }
+.bexp-example b, .bexp-example > span { overflow-wrap: anywhere; }
+/* Units list: price and header words do not break in the middle (narrow columns split "Lokale przynależ-ne", prices) – 2026-12-08. */
+.post-type-bexp_unit .wp-list-table .column-bexp_price,
+.post-type-bexp_unit .wp-list-table .column-bexp_area { white-space: nowrap; }
+.post-type-bexp_unit .wp-list-table th.column-bexp_belongs,
+.post-type-bexp_unit .wp-list-table td.column-bexp_belongs { min-width: 9em; word-break: normal; overflow-wrap: normal; hyphens: manual; }
+/* Wizard: storey tables of all buildings with the same columns (width came from the names, so A and B differed) – 2026-12-08. */
+.bexp-wizard .widefat.bexp-wizard__floors { table-layout: fixed; width: 100%; }
+.bexp-wizard .widefat.bexp-wizard__floors thead th:nth-child(2) { width: 11em; }
+.bexp-wizard .widefat.bexp-wizard__floors .check-column { width: 20px; }
+
+
+.bexp-suspicious {
+  color: #b32d2e;
+}
+
+/* Import: drawing of the file, folded column list, links to draw outlines */
+.bexp-import__drawing-wrap {
+  overflow-x: auto;
+}
+.bexp-import__drawing {
+  width: 100%;
+  margin: 0 0 10px;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 13px;
+}
+.bexp-import__drawing th,
+.bexp-import__drawing td {
+  padding: 4px 10px;
+  border: 1px solid #c3c4c7;
+  text-align: left;
+}
+.bexp-import__drawing th {
+  background: #e6f4ec;
+}
+details.bexp-import__columns-card > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details.bexp-import__columns-card > summary::-webkit-details-marker {
+  display: none;
+}
+details.bexp-import__columns-card > summary h2::after {
+  content: " ▾";
+  color: #2271b1;
+}
+details.bexp-import__columns-card[open] > summary h2::after {
+  content: " ▴";
+}
+.bexp-import__draw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bexp-import__draw .dashicons {
+  vertical-align: text-bottom;
+}
+/* Import: "or as CSV" next to the download buttons */
+/* Import start screen: arrow between the steps, two choices in step 1, "Download" menu with the format. */
+.bexp-import__step {
+  position: relative;
+}
+.bexp-import__step + .bexp-import__step::before {
+  content: "\f346"; /* dashicons-arrow-down-alt */
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 20px/1 dashicons;
+  color: #8c8f94;
+}
+.bexp-import__pick {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+/* The two choices one under the other (the second one has building / floor / column filters – it needs the width). */
+.bexp-import__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.bexp-import__choice {
+  flex: 1 1 0;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+}
+/* "or" between the choices: a line with the word in the middle */
+.bexp-import__or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #646970;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.bexp-import__or::before,
+.bexp-import__or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #dcdcde;
+}
+.bexp-import__choice > .dashicons {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f0f6fc;
+  color: #2271b1;
+  font-size: 18px;
+}
+.bexp-import__choice p {
+  margin: 2px 0 8px;
+  color: #646970;
+}
+.bexp-import__choice.bexp-import__export {
+  flex-wrap: nowrap;
+}
+.bexp-import__choice select {
+  display: block;
+  margin: 0 0 8px;
+}
+.bexp-import__download {
+  position: relative;
+  display: inline-block;
+}
+.wp-core-ui .bexp-import__download > summary.button { /* stronger than .wp-core-ui .button (inline-block) */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+/* Both icons (download, arrow) the same box, centred on the text line. */
+.wp-core-ui .bexp-import__download > summary .dashicons {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 18px;
+}
+.bexp-import__download > summary::-webkit-details-marker {
+  display: none;
+}
+.bexp-import__formats {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 280px;
+  padding: 4px;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.bexp-import__formats a,
+.bexp-import__formats button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #1d2327;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.bexp-import__formats a:hover,
+.bexp-import__formats a:focus,
+.bexp-import__formats button:hover,
+.bexp-import__formats button:focus {
+  background: #f0f6fc;
+  color: #1d2327;
+}
+.bexp-import__formats strong,
+.bexp-import__formats span {
+  display: block;
+}
+.bexp-import__formats span {
+  color: #646970;
+  font-size: 12px;
+}
+.bexp-import__formats em {
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e6f4ec;
+  color: #1a7f37;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+.bexp-import__rules {
+  margin: 8px 0 0;
+}
+.bexp-import__rules li {
+  position: relative;
+  margin: 0 0 4px;
+  padding-left: 22px;
+  color: #50575e;
+}
+.bexp-import__rules li::before {
+  content: "\f147"; /* dashicons-yes */
+  position: absolute;
+  left: 0;
+  font: 18px/1 dashicons;
+  color: #2271b1;
+}
+/* Import: what to download – building / floor / columns as chips with the number of units (empty ones cannot be chosen). */
+.bexp-import__filters {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.bexp-import__filter {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.bexp-import__filter[hidden] {
+  display: none;
+}
+.bexp-import__filter legend {
+  float: left; /* a legend cannot be a grid item otherwise */
+  padding: 5px 0 0;
+  color: #50575e;
+  font-weight: 600;
+}
+.bexp-import__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bexp-import__filter .description {
+  grid-column: 2;
+  margin: 2px 0 0;
+}
+.bexp-import__cols {
+  grid-column: 2;
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 4px 12px;
+  padding: 8px 10px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+}
+.bexp-import__filter:has(input[name="columns"][value="custom"]:checked) .bexp-import__cols {
+  display: grid;
+}
+.bexp-import__cols-empty {
+  grid-column: 2;
+  margin: 4px 0 0;
+  color: #b32d2e;
+}
+.wp-core-ui .bexp-import__download.is-blocked > summary.button {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.bexp-import__building {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border: 1px solid #c3c4c7;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+.bexp-import__building.has-count {
+  padding-right: 4px; /* the round badge sits close to the edge */
+}
+/* The radio itself is hidden (the chip shows the choice) – also when disabled: WordPress gives disabled radios opacity .7. */
+.bexp-import__building input[type="radio"],
+.bexp-import__building input[type="radio"]:disabled {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.bexp-import__building:has(input:checked) {
+  border-color: #2271b1;
+  background: #f0f6fc;
+  color: #135e96;
+  font-weight: 600;
+}
+.bexp-import__building:has(input:focus-visible) {
+  box-shadow: 0 0 0 2px #2271b1;
+}
+.bexp-import__building.is-empty {
+  color: #8c8f94;
+  cursor: not-allowed;
+}
+.bexp-import__count {
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #2271b1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.bexp-import__building.is-empty .bexp-import__count {
+  background: #dcdcde;
+  color: #646970;
+}
+/* Import preview: the wrong value from the file, next to the error message. */
+.bexp-import__invalid mark {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #fcf0f1;
+  color: #b32d2e;
+  font-weight: 600;
+  text-decoration: underline wavy #d63638;
+  text-underline-offset: 3px;
+}
+/* Change "old → new" (import preview): the old value red and struck through, the new one green. */
+.bexp-change {
+  margin: 0 0 3px;
+  line-height: 1.9;
+}
+.bexp-change del,
+.bexp-change strong {
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.bexp-change del {
+  background: #fcf0f1;
+  color: #8a2424;
+  text-decoration-color: rgba(138, 36, 36, 0.6);
+}
+.bexp-change strong {
+  background: #e6f4ec;
+  color: #14632d;
+}
+.bexp-change__arrow {
+  margin: 0 2px;
+  color: #8c8f94;
+}
+
+.bexp-change.bexp-suspicious strong {
+  background: #fcf3e6;
+  color: #8a4b00;
+  box-shadow: inset 0 0 0 1px #dba617;
+}
+
+/* Import preview: one list per kind (errors / changes / new) with a heading and a count. */
+.bexp-import__group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 8px;
+  font-size: 15px;
+}
+.bexp-import__group.is-error { color: #b32d2e; }
+.bexp-import__group.is-error .bexp-import__count { background: #d63638; }
+.bexp-import__group.is-create .bexp-import__count { background: #00a32a; }
+
+/* Contact form: how the enquiry button works (blue info box with a short list) */
+.bexp-contact-form__how {
+  display: flex;
+  gap: 10px;
+  max-width: 720px;
+  box-sizing: border-box;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 4px solid #2271b1;
+  background: #f0f6fc;
+  font-size: 13px;
+}
+.bexp-contact-form__how > .dashicons {
+  flex: none;
+  color: #2271b1;
+}
+.bexp-contact-form__how .bexp-contact-form__how-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.bexp-contact-form__how ul {
+  margin: 0 0 0 18px;
+  list-style: disc;
+}
+.bexp-contact-form__how li {
+  margin: 0 0 2px;
+}
+
+/* Start › First steps: the wizard banner and the plan, nothing else */
+.bexp-first-steps {
+  max-width: 1200px;
+}
+.bexp-first-steps__done {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  border-left: 4px solid #00a32a;
+  background: #edfaef;
+}
+.bexp-first-steps__done .dashicons {
+  color: #00a32a;
+}
+
+/* Contact form: tip when Contact Form 7 is not active (yellow, with a bulb) */
+.bexp-contact-form__tip {
+  display: flex;
+  gap: 10px;
+  max-width: 720px;
+  box-sizing: border-box;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 4px solid #dba617;
+  background: #fcf9e8;
+  font-size: 13px;
+}
+.bexp-contact-form__tip > .dashicons {
+  flex: none;
+  color: #996800;
+}
+.bexp-contact-form__tip p {
+  margin: 0;
+}
+
+/* Contact form: "Reserved units" right under the mode – a plain field, the description close to the checkbox */
+.bexp-contact-reserved .description {
+  margin-top: 4px;
+}
+
+/* Contact text: the {unit} / {link} tags as a short list */
+.bexp-contact-text__tags {
+  max-width: 720px;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid #c3c4c7;
+  background: #f6f7f7;
+  color: #50575e;
+  font-size: 13px;
+}
+.bexp-contact-text__tags p {
+  margin: 0;
+}
+.bexp-contact-text__tags ul {
+  margin: 2px 0 4px 18px;
+  list-style: disc;
+}
+.bexp-contact-text__tags li {
+  margin: 0;
+}
+
+/* Enquiries: the form / contact text switch with its parts in one frame */
+.bexp-contact-box {
+  max-width: 760px;
+  box-sizing: border-box;
+  margin: 16px 0 0;
+  padding: 14px 16px 6px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  background: #fff;
+}
+.bexp-contact-box > :last-child {
+  margin-bottom: 8px;
+}
+
+
+
+/* Tab "Pro version" (Admin\ProInfo) */
+.bexp-pro-info {
+  max-width: 900px;
+  box-sizing: border-box;
+  padding: 26px 28px;
+  border: 1px solid #c4a8e0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #faf6ff 0%, #fff 60%);
+  box-shadow: 0 6px 24px rgba(60, 20, 100, .08);
+}
+.bexp-pro-info__head h2 {
+  margin: 10px 0 6px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.bexp-pro-info__head p {
+  max-width: 680px;
+  margin: 0 0 18px;
+  color: #50575e;
+  font-size: 14px;
+}
+.bexp-pro-info__perks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.bexp-pro-info__perks li {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.bexp-pro-info__perks .dashicons {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f1e8fb;
+  color: #7b3fb8;
+  font-size: 18px;
+  line-height: 30px;
+  text-align: center;
+}
+.bexp-pro-info__perks strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.bexp-pro-info__perks li span:not(.dashicons) {
+  color: #646970;
+  font-size: 13px;
+}
+.bexp-pro-info__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.wp-core-ui .bexp-pro-info__cta .button-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #7b3fb8;
+  border-color: #6a32a3;
+}
+.wp-core-ui .bexp-pro-info__cta .button-hero:hover {
+  background: #6a32a3;
+}
+@media (max-width: 782px) {
+  .bexp-pro-info__perks {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Button: the star centred with the text (dashicons sit too high in a hero button by default) */
+.wp-core-ui .bexp-pro-info__cta .button-hero .dashicons {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+  vertical-align: middle;
+}
+
+/* General › Display: the embedded services as a list in a blue info box */
+.bexp-embed-info {
+  display: flex;
+  gap: 10px;
+  max-width: 720px;
+  box-sizing: border-box;
+  margin: 8px 0 14px;
+  padding: 10px 14px;
+  border-left: 4px solid #2271b1;
+  background: #f0f6fc;
+  font-size: 13px;
+}
+.bexp-embed-info > .dashicons {
+  flex: none;
+  color: #2271b1;
+}
+.bexp-embed-info p {
+  margin: 0 0 6px;
+}
+.bexp-embed-info p:last-child {
+  margin-bottom: 0;
+  color: #50575e;
+}
+.bexp-embed-info .bexp-embed-info__title {
+  font-weight: 600;
+}
+.bexp-embed-info ul {
+  margin: 0 0 8px 18px;
+  list-style: disc;
+}
+.bexp-embed-info li {
+  margin: 0 0 2px;
+}
+.bexp-embed-info code {
+  font-size: 12px;
+}
+
+/* "Support the plugin": a thank-you note while the box is ticked (instead of the plain note) */
+.bexp-credit__thanks {
+  display: none;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 560px;
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 1px solid #f5c2cf;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #fff0f4 0%, #fff 100%);
+  color: #50575e;
+  font-size: 13px;
+}
+.bexp-credit__thanks .dashicons {
+  flex: none;
+  color: #d63864;
+}
+.bexp-credit__thanks strong {
+  color: #b3264f;
+}
+.bexp-credit:has(input:checked) .bexp-credit__thanks {
+  display: flex;
+}
+.bexp-credit:has(input:checked) .bexp-credit__ask {
+  display: none;
+}
+
+/* "Support the plugin": the note before ticking as a small blue info box */
+.bexp-credit__ask {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 560px;
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid #2271b1;
+  background: #f0f6fc;
+  color: #50575e;
+  font-size: 13px;
+}
+.bexp-credit__ask .dashicons {
+  flex: none;
+  color: #2271b1;
+}
+
+
+
+/* Start › First steps: how to put the plan on a page – two ways side by side, the codes to copy below */
+.bexp-embed-card {
+  max-width: 1200px;
+  margin-top: 16px;
+  box-sizing: border-box;
+}
+.bexp-embed-card__ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 12px;
+}
+.bexp-embed-card__way {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 2px 10px;
+  padding: 12px 14px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  background: #f6f7f7;
+}
+.bexp-embed-card__way > .dashicons {
+  grid-row: 1 / span 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #e5f0fa;
+  color: #2271b1;
+  font-size: 18px;
+  line-height: 28px;
+  text-align: center;
+}
+.bexp-embed-card__way h3 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bexp-embed-card__way p {
+  margin: 0;
+  color: #50575e;
+}
+.wp-core-ui .bexp-embed-card__codes,
+.bexp-embed-card__codes {
+  max-width: 100%;
+  border-color: #dcdcde;
+}
+.bexp-embed-card__codes td {
+  padding: 8px 12px;
+  vertical-align: middle;
+}
+.bexp-embed-card__codes td:first-child {
+  width: 40%;
+  font-weight: 600;
+}
+
+.bexp-embed-card__codes .bexp-codecopy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bexp-embed-card__type {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+
+/* A setting reached from a link (#bexp-focus-…): a short yellow glow */
+.bexp-flash {
+  border-radius: 6px;
+  animation: bexp-flash 2.6s ease-out;
+}
+@keyframes bexp-flash {
+  0%, 35% { background-color: #fff8c5; box-shadow: 0 0 0 4px #f0c33c; }
+  100% { background-color: transparent; box-shadow: 0 0 0 4px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bexp-flash { animation: none; box-shadow: 0 0 0 3px #f0c33c; }
+}
+
+/* Finish option: "Ask AI" under the editor */
+.bexp-standard-ai {
+  margin: 12px 0 20px;
+}
+
+/* Settings › Statuses: what the columns mean (term – one sentence) */
+.bexp-embed-info.bexp-status-explain {
+  max-width: none;
+  margin: 14px 0 0;
+}
+.bexp-embed-info .bexp-status-explain__list {
+  margin: 6px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.bexp-status-explain__list li {
+  margin: 0 0 4px;
+  color: #3c434a;
+}
+.bexp-status-explain__list strong {
+  color: #1d2327;
+}
+.bexp-embed-info p.bexp-status-explain__note {
+  color: #50575e;
+  font-size: 12px;
+}
+
+/* "Ask AI": one line under the button – what to do with the answer */
+.bexp-ai-hint .bexp-ai-hint__after {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px dashed #d9c8f5;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .6);
+  color: #3c434a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bexp-ai-hint__after strong {
+  color: #5b2bb5;
+}
+.bexp-ai-hint__after .dashicons {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #7b3fe4;
+  color: #fff;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+}
+
+
+
+/* "Still being developed": a round icon in the bottom-left corner of plugin screens (next to the admin menu), a bubble above it */
+.bexp-feedback {
+  position: fixed;
+  bottom: 20px;
+  left: 180px;
+  z-index: 9990;
+}
+.folded .bexp-feedback {
+  left: 56px;
+}
+@media (max-width: 960px) {
+  .auto-fold .bexp-feedback {
+    left: 56px;
+  }
+}
+@media (max-width: 782px) {
+  .bexp-feedback,
+  .auto-fold .bexp-feedback {
+    bottom: 12px;
+    left: 12px;
+  }
+}
+.bexp-feedback__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1d2327;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  cursor: pointer;
+  opacity: .8;
+  transition: opacity .15s, transform .15s;
+}
+.bexp-feedback__toggle:hover,
+.bexp-feedback__toggle:focus-visible,
+.bexp-feedback.is-open .bexp-feedback__toggle {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.bexp-feedback__toggle:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+.bexp-feedback__toggle .dashicons {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+.bexp-feedback__panel {
+  position: absolute;
+  bottom: 52px;
+  left: 0;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 24px));
+  padding: 16px 18px 14px;
+  border: 1px solid #dcdcde;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.bexp-feedback__panel[hidden] {
+  display: none;
+}
+.bexp-feedback__panel::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 14px;
+  width: 12px;
+  height: 12px;
+  border-right: 1px solid #dcdcde;
+  border-bottom: 1px solid #dcdcde;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.bexp-feedback__panel p {
+  margin: 0 0 8px;
+  color: #3c434a;
+}
+.bexp-feedback__panel .bexp-feedback__title {
+  padding-right: 20px;
+  color: #1d2327;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bexp-feedback__close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+  color: #787c82;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bexp-feedback__close:hover {
+  color: #1d2327;
+}
+.wp-core-ui .button.bexp-feedback__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 8px;
+}
+.bexp-feedback__cta .dashicons {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+.bexp-feedback__panel p.bexp-feedback__version {
+  margin: 0;
+  color: #8c8f94;
+  font-size: 11px;
+}
+
+/* Plugin lists: empty value, salesperson photo and contact */
+/* Info icon in a list column heading: the note in a bubble below it, shown at once on hover / keyboard focus. */
+.bexp-list-info { position: relative; display: inline-block; vertical-align: -3px; color: #2271b1; cursor: help; border-radius: 50%; }
+.bexp-list-info .dashicons { font-size: 16px; width: 16px; height: 16px; }
+.bexp-list-info:focus-visible { outline: 2px solid #2271b1; outline-offset: 1px; }
+.bexp-list-info::after {
+  content: attr(data-bexp-hint);
+  position: absolute; top: calc(100% + 8px); right: -10px; z-index: 30; width: 300px;
+  padding: 10px 12px; border-radius: 4px; background: #1d2327; color: #fff;
+  font: 400 12px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: left; white-space: normal;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18); opacity: 0; visibility: hidden; transition: opacity .12s;
+}
+.bexp-list-info:hover::after, .bexp-list-info:focus::after { opacity: 1; visibility: visible; }
+.bexp-list-missing { color: #b32d2e; font-weight: 600; }
+.bexp-list-ext { font-size: 14px; width: 14px; height: 14px; margin-left: 3px; vertical-align: -2px; opacity: .6; }
+.bexp-list-none {
+  color: #a7aaad;
+}
+.wp-list-table .column-bexp_photo {
+  width: 44px;
+}
+.bexp-list-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f0f0f1;
+  vertical-align: middle;
+}
+.bexp-list-avatar.is-empty {
+  color: #a7aaad;
+  font-size: 22px;
+}
+.bexp-list-contact .dashicons {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  color: #787c82;
+  font-size: 16px;
+  vertical-align: text-bottom;
+}
+
+
+
+/* Advanced › Uninstall: state + its own button (with a question) */
+.bexp-uninstall .notice {
+  margin: 0 0 10px;
+}
+.bexp-uninstall__state {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0 0 6px;
+  padding: 10px 12px;
+  border-left: 4px solid #00a32a;
+  background: #edfaef;
+}
+.bexp-uninstall__state > .dashicons {
+  flex: none;
+  color: #00a32a;
+}
+.bexp-uninstall__state.is-on {
+  border-left-color: #d63638;
+  background: #fcf0f1;
+}
+.bexp-uninstall__state.is-on > .dashicons {
+  color: #d63638;
+}
+.bexp-uninstall .bexp-uninstall__info {
+  max-width: none;
+  margin: 0 0 12px;
+}
+.bexp-uninstall__info a {
+  font-weight: 600;
+}
+.wp-core-ui .button.bexp-uninstall__danger {
+  border-color: #d63638;
+  color: #b32d2e;
+}
+.wp-core-ui .button.bexp-uninstall__danger:hover,
+.wp-core-ui .button.bexp-uninstall__danger:focus {
+  border-color: #b32d2e;
+  background: #fcf0f1;
+  color: #8a2424;
+}
+
+/* Advanced › URLs: what the ending of the plan address means; speed-up plugins box */
+.bexp-url-hash-info,
+.bexp-cache-info {
+  margin-top: 10px;
+}
+.bexp-embed-info p.bexp-url-hash-info__example {
+  color: inherit;
+}
+.bexp-url-hash-info__example code strong {
+  color: #135e96;
+}
+.bexp-cache-info {
+  border-left-color: #dba617;
+  background: #fcf9e8;
+}
+.bexp-cache-info > .dashicons {
+  color: #996800;
+}
+.bexp-embed-card__code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 3px 0;
+}
+.bexp-embed-card__label {
+  flex: none;
+  width: 90px;
+  color: #50575e;
+  font-size: 12px;
+}
+.bexp-embed-card__info {
+  max-width: none;
+  margin: 12px 0;
+}
+.bexp-embed-card__info ul {
+  margin-bottom: 0;
+}
+.bexp-embed-info code.bexp-embed-card__param {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #72aee6;
+  color: #135e96;
+  font-weight: 600;
+}
+@media (max-width: 782px) {
+  .bexp-embed-card__ways {
+    grid-template-columns: 1fr;
+  }
+  .bexp-embed-card__codes td:first-child {
+    width: auto;
+  }
+}
+
+/* Location box: where the item is marked (MetaBoxes::render_outline_status). */
+.bexp-outline-status { margin-top: 12px; padding: 10px 12px; border-radius: 4px; border-left: 4px solid #00a32a; background: #f0f6f0; }
+.bexp-outline-status.is-missing { border-left-color: #dba617; background: #fcf9e8; }
+.bexp-outline-status p { display: flex; gap: 6px; margin: 0 0 8px; }
+.bexp-outline-status .dashicons { flex: none; color: #00a32a; }
+.bexp-outline-status.is-missing .dashicons { color: #dba617; }
+
+/* "This page is not published yet" under the chosen page – a warning notice (walkthrough 2026-12-11). A <span> inside
+   the field, so WP's common.js does not move it to the top of the screen. */
+.bexp-page-note.notice {
+  display: block;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+}
+.bexp-page-note.notice a {
+  margin-left: 4px;
+}
+.bexp-empty-options.notice {
+  margin: 0;
+}
+
+/* "Your plan, step by step" (walkthrough 2026-12-11): the bar shows done (green) against still required (red);
+   each group has a vertical stripe in its colour along the heading and the list – required red, done green. */
+.bexp-todo__bar,
+.bexp-todo__bar::-webkit-progress-bar { background: #d63638; }
+.bexp-todo__bar::-webkit-progress-value { background: #00a32a; }
+.bexp-todo__bar::-moz-progress-bar { background: #00a32a; }
+.bexp-todo__heading,
+.bexp-todo__list { border-left: 4px solid transparent; }
+.bexp-todo__heading.is-open,
+.bexp-todo__list.is-open { border-left-color: #d63638; }
+.bexp-todo__heading.is-done,
+.bexp-todo__list.is-done { border-left-color: #00a32a; }
+.bexp-todo__heading.is-optional,
+.bexp-todo__list.is-optional { border-left-color: #c3c4c7; }
+.bexp-todo__heading.is-open { background: #fcf0f1; color: #b32d2e; }
+/* The items of a required step (e.g. "unit … is not published") – neutral, the red is already on the heading and stripe. */
+.bexp-todo .bexp-todo__list.is-open .bexp-todo__places li { background: #f6f7f7; color: inherit; }
+
+/* Enquiries › "Reserved units": a frame with the setting on the left and two mini unit cards on the right
+   (walkthrough 2026-12-11). The reserved card shows the button only when the box is ticked; the sold one never. */
+.bexp-contact-reserved {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 760px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  background: #fff;
+}
+.bexp-contact-reserved__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.bexp-contact-reserved__art {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+}
+.bexp-unit-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 118px;
+  padding: 10px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  background: #f6f7f7;
+  font-size: 11px;
+}
+.bexp-unit-mini__status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bexp-unit-mini__status i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.bexp-unit-mini__line {
+  height: 6px;
+  border-radius: 3px;
+  background: #dcdcde;
+}
+.bexp-unit-mini__line.is-short {
+  width: 60%;
+}
+.bexp-unit-mini__btn {
+  margin-top: 2px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #2271b1;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity .2s;
+}
+/* Off: no button – an empty dashed place where it would be. */
+.bexp-unit-mini.is-off .bexp-unit-mini__btn {
+  border: 1px dashed #c3c4c7;
+  background: none;
+  color: transparent;
+}
+.bexp-unit-mini {
+  position: relative;
+  margin: 10px 0 0;
+  opacity: .55;
+  transition: opacity .2s, border-color .2s, box-shadow .2s;
+}
+.bexp-unit-mini figcaption {
+  position: absolute;
+  top: -9px;
+  left: 8px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #fff;
+  color: #50575e;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+/* The current choice: full colour + blue frame. */
+.bexp-contact-reserved:not(:has(input:checked)) .bexp-unit-mini.is-off,
+.bexp-contact-reserved:has(input:checked) .bexp-unit-mini.is-on {
+  opacity: 1;
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+}
+.bexp-contact-reserved:not(:has(input:checked)) .bexp-unit-mini.is-off figcaption,
+.bexp-contact-reserved:has(input:checked) .bexp-unit-mini.is-on figcaption {
+  color: #2271b1;
+}
+@media (max-width: 782px) {
+  .bexp-contact-reserved {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* The general card rules (.bexp-card__body > .bexp-field: padding 14px 0, top border only) would undo the frame. */
+.bexp-cards--general .bexp-card .bexp-card__body > .bexp-field.bexp-contact-reserved {
+  margin: 4px 0 0;
+  padding: 16px 20px;
+  border: 1px solid #dcdcde;
+}
+
+
+@media (max-width: 782px) {
+  
+}
+
+
+
+/* General › Display › "Unit details": pictures of a modal window and of a separate page (walkthrough 2026-12-11). */
+.bexp-dispart {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.bexp-dispart__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .2s;
+}
+.bexp-dispart__item:hover {
+  opacity: .85;
+}
+.bexp-dispart__screen {
+  position: relative;
+  display: block;
+  width: 140px;
+  height: 92px;
+  overflow: hidden;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.bexp-dispart__bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+  padding: 0 6px;
+  background: #f0f0f1;
+  border-bottom: 1px solid #dcdcde;
+}
+.bexp-dispart__bar i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c3c4c7;
+}
+/* Separate page: an address bar = a page of its own. */
+.bexp-dispart__bar b {
+  flex: 1;
+  height: 5px;
+  margin-left: 6px;
+  border-radius: 3px;
+  background: #fff;
+}
+.bexp-dispart__page {
+  position: absolute;
+  inset: 13px 0 0;
+  padding: 8px;
+}
+.bexp-dispart__plan {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background:
+    linear-gradient(#a7aaad, #a7aaad) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(#a7aaad, #a7aaad) 0 50% / 100% 2px no-repeat,
+    #e8f0e9;
+}
+/* Modal: the plan dimmed, the unit card above it. */
+.bexp-dispart__page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(29, 35, 39, .45);
+}
+.bexp-dispart__modal {
+  position: absolute;
+  top: 24px;
+  left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 80px;
+  height: 60px;
+  padding: 6px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.bexp-dispart__unitpage {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+.bexp-dispart__unitpage .bexp-dispart__img {
+  flex: 0 0 60px;
+  height: 60px;
+}
+.bexp-dispart__col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+.bexp-dispart__img {
+  display: block;
+  height: 24px;
+  border-radius: 2px;
+  background: #e8f0e9;
+  border: 1px solid #a7aaad;
+}
+.bexp-dispart__line {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: #dcdcde;
+}
+.bexp-dispart__line.is-short {
+  width: 60%;
+}
+.bexp-dispart__caption {
+  color: #50575e;
+  font-size: 12px;
+}
+/* The chosen one: full colour, blue frame. */
+.bexp-segment-field:has(#bexp-display-modal:checked) .bexp-dispart__item.is-modal,
+.bexp-segment-field:has(#bexp-display-page:checked) .bexp-dispart__item.is-page {
+  opacity: 1;
+}
+.bexp-segment-field:has(#bexp-display-modal:checked) .is-modal .bexp-dispart__screen,
+.bexp-segment-field:has(#bexp-display-page:checked) .is-page .bexp-dispart__screen {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+}
+.bexp-segment-field:has(#bexp-display-modal:checked) .is-modal .bexp-dispart__caption,
+.bexp-segment-field:has(#bexp-display-page:checked) .is-page .bexp-dispart__caption {
+  color: #2271b1;
+  font-weight: 600;
+}
+
+/* Enquiries › "After “Ask about this unit”": a form vs. a contact text (walkthrough 2026-12-11). */
+/* Switch on the left, pictures on the right. */
+.bexp-contact-mode__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.bexp-dispart--contact {
+  margin-top: 0;
+}
+/* The page dimmed behind the unit window (as on the site). */
+.bexp-dispart__screen--contact {
+  background:
+    linear-gradient(rgba(29, 35, 39, .45), rgba(29, 35, 39, .45)),
+    linear-gradient(#a7aaad, #a7aaad) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(#a7aaad, #a7aaad) 0 50% / 100% 2px no-repeat,
+    #e8f0e9;
+}
+.bexp-dispart__win {
+  position: absolute;
+  top: 8px;
+  left: 22px;
+  right: 22px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.bexp-dispart__head {
+  display: block;
+  width: 55%;
+  height: 7px;
+  margin-bottom: 2px;
+  border-radius: 3px;
+  background: #50575e;
+}
+.bexp-dispart__input {
+  display: block;
+  height: 9px;
+  border: 1px solid #c3c4c7;
+  border-radius: 2px;
+}
+.bexp-dispart__input.is-area {
+  height: 14px;
+}
+.bexp-dispart__send {
+  display: block;
+  align-self: flex-end;
+  width: 44px;
+  height: 10px;
+  border-radius: 3px;
+  background: #2271b1;
+}
+.bexp-dispart__contact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bexp-dispart__contact .dashicons {
+  width: 12px;
+  height: 12px;
+  font-size: 12px;
+  color: #2271b1;
+}
+.bexp-dispart__contact .bexp-dispart__line {
+  flex: 1;
+}
+.bexp-contact-mode:has(#bexp-contact-mode-form:checked) .bexp-dispart__item.is-form,
+.bexp-contact-mode:has(#bexp-contact-mode-text:checked) .bexp-dispart__item.is-text {
+  opacity: 1;
+}
+.bexp-contact-mode:has(#bexp-contact-mode-form:checked) .is-form .bexp-dispart__screen,
+.bexp-contact-mode:has(#bexp-contact-mode-text:checked) .is-text .bexp-dispart__screen {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+}
+.bexp-contact-mode:has(#bexp-contact-mode-form:checked) .is-form .bexp-dispart__caption,
+.bexp-contact-mode:has(#bexp-contact-mode-text:checked) .is-text .bexp-dispart__caption {
+  color: #2271b1;
+  font-weight: 600;
+}
+/* A bit taller than the other pictures – the whole form fits in the window. */
+.bexp-dispart__screen--contact {
+  height: 108px;
+}
+
+/* Statuses: two animated pictures above the table (walkthrough 2026-12-11) – "Visible on plan" switched on and off
+   for "Unavailable": its outline on the floor plan and its row in the tooltip appear and disappear with the box. */
+.bexp-statart {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  background: #fff;
+  pointer-events: none;
+  user-select: none;
+}
+.bexp-statart__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.bexp-statart__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 260px;
+  margin: 0;
+}
+.bexp-statart__item figcaption {
+  color: #50575e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bexp-statart__toggle {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 999px;
+  background: #f0f6fc;
+  color: #1d2327;
+  font-size: 12px;
+}
+/* The demo cursor: comes to the box, clicks it (on and off), the box gets a ring at the click. */
+.bexp-statart__box {
+  position: relative;
+}
+.bexp-statart__cursor {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  animation: bexp-statart-cursor 6s ease-in-out infinite;
+}
+@keyframes bexp-statart-cursor {
+  0%        { transform: translate(14px, 12px) scale(1); }
+  8%        { transform: translate(0, 0) scale(1); }
+  11%       { transform: translate(0, 0) scale(.8); }
+  14%       { transform: translate(0, 0) scale(1); }
+  30%, 50%  { transform: translate(14px, 12px) scale(1); }
+  58%       { transform: translate(0, 0) scale(1); }
+  61%       { transform: translate(0, 0) scale(.8); }
+  64%       { transform: translate(0, 0) scale(1); }
+  80%, 100% { transform: translate(14px, 12px) scale(1); }
+}
+.bexp-statart__box {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #8c8f94;
+  border-radius: 3px;
+  background: #fff;
+  animation: bexp-statart-box 6s ease-in-out infinite;
+}
+.bexp-statart__box > svg:first-child {
+  width: 100%;
+  height: 100%;
+  animation: bexp-statart-show 6s ease-in-out infinite;
+}
+.bexp-statart__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  border-radius: 4px;
+  background: #f6f7f7;
+}
+.bexp-statart__plan {
+  width: 200px;
+  height: 110px;
+}
+.bexp-statart__plan .is-toggled {
+  animation: bexp-statart-show 6s ease-in-out infinite;
+}
+/* Tooltip over a building (dark facade behind it). */
+.bexp-statart__stage.is-tooltip {
+  background:
+    linear-gradient(90deg, transparent 30%, #c3c4c7 30%, #c3c4c7 70%, transparent 70%) 0 100% / 100% 70% no-repeat,
+    #f6f7f7;
+}
+.bexp-statart__tip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 150px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
+  font-size: 11px;
+}
+.bexp-statart__tiphead {
+  width: 60%;
+  height: 7px;
+  margin-bottom: 3px;
+  border-radius: 3px;
+  background: #50575e;
+}
+.bexp-statart__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 15px;
+}
+.bexp-statart__row i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.bexp-statart__row b {
+  margin-left: auto;
+}
+.bexp-statart__row.is-toggled {
+  overflow: hidden;
+  animation: bexp-statart-row 6s ease-in-out infinite;
+}
+@keyframes bexp-statart-show {
+  0%, 8%    { opacity: 0; }
+  14%, 58%  { opacity: 1; }
+  64%, 100% { opacity: 0; }
+}
+@keyframes bexp-statart-box {
+  0%, 8%    { background: #fff; border-color: #8c8f94; }
+  14%, 58%  { background: #2271b1; border-color: #2271b1; }
+  64%, 100% { background: #fff; border-color: #8c8f94; }
+}
+@keyframes bexp-statart-row {
+  0%, 8%    { max-height: 0; opacity: 0; }
+  14%, 58%  { max-height: 16px; opacity: 1; }
+  64%, 100% { max-height: 0; opacity: 0; }
+}
+/* No motion: the "on" state. */
+@media (prefers-reduced-motion: reduce) {
+  .bexp-statart * {
+    animation: none !important;
+  }
+  .bexp-statart__box {
+    background: #2271b1;
+    border-color: #2271b1;
+  }
+  .bexp-statart__cursor {
+    display: none;
+  }
+}
+
+/* Prices on the site: the switch on the left, a tip on the right while prices are off (walkthrough 2026-12-11). */
+.bexp-prices-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.bexp-prices-row > .bexp-field {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.bexp-prices-tip {
+  flex: 0 1 340px;
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid #f0c33c;
+  border-left-width: 4px;
+  border-radius: 4px;
+  background: #fcf9e8;
+  font-size: 13px;
+}
+.bexp-prices-tip .dashicons {
+  flex: none;
+  color: #996800;
+}
+.bexp-prices-tip p {
+  margin: 0 0 6px;
+}
+.bexp-prices-tip p:last-child {
+  margin-bottom: 0;
+}
+.bexp-prices-tip__title {
+  font-weight: 600;
+}
+.bexp-prices-tip__note {
+  color: #50575e;
+  font-size: 12px;
+}
+.bexp-prices-row:has([data-bexp-consent="prices"]:checked) .bexp-prices-tip {
+  display: none;
+}
+@media (max-width: 960px) {
+  .bexp-prices-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bexp-prices-tip {
+    flex-basis: auto;
+  }
+}
+
+/* "All columns the file can have": the fold arrow at the right edge of the header (walkthrough 2026-12-11). */
+details.bexp-import__columns-card > summary h2::after,
+details.bexp-import__columns-card[open] > summary h2::after {
+  content: none;
+}
+details.bexp-import__columns-card > summary::after {
+  content: "\f347";
+  margin-left: auto;
+  font: normal 20px/1 dashicons;
+  color: #2271b1;
+  transition: transform .2s;
+}
+details.bexp-import__columns-card[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+/* "Sample units" has no description any more – the download button goes on its own line under the title. */
+.bexp-import__choice strong + .bexp-import__download {
+  display: block;
+  width: max-content;
+  margin-top: 8px;
+}
+
+/* Import finished (walkthrough 2026-12-11): new units as a table, big buttons at the end. */
+.bexp-import__done-title {
+  margin: 20px 0 8px;
+}
+.bexp-import__done-title .count {
+  color: #646970;
+  font-weight: 400;
+}
+.bexp-import__done-table {
+  max-width: 760px;
+}
+.bexp-import__done-table td,
+.bexp-import__done-table th {
+  vertical-align: middle;
+}
+.bexp-import__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bexp-import__status i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.bexp-import__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.wp-core-ui .bexp-import__done-actions .button-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wp-core-ui .bexp-import__done-actions .button-hero .dashicons {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 20px;
+  vertical-align: middle;
+}
+
+/* "Nothing to save" on its own line above the buttons (walkthrough 2026-12-11). */
+.bexp-import__actions {
+  flex-wrap: wrap;
+}
+.bexp-import__actions .bexp-import__nothing {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  
+}
+
+
+/* Plan and unit address: the word (blue) and the number (orange) coloured in the example and in their notes. */
+.bexp-urlpart {
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.bexp-urlpart.is-word,
+.bexp-urlpart-note.is-word strong {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.bexp-urlpart.is-num,
+.bexp-urlpart-note.is-num strong {
+  background: #ffedd5;
+  color: #c2410c;
+}
+.bexp-urlpart-note strong {
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* URLs card: unit address and plan address in two columns (walkthrough 2026-12-11) */
+.bexp-url-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.bexp-url-cols > .bexp-field { margin: 0; }
+.bexp-url-cols .bexp-field__url { flex-wrap: wrap; }
+.bexp-url-cols .bexp-field__url input.regular-text { width: auto; min-width: 0; flex: 1 1 120px; }
+@media (max-width: 1100px) { .bexp-url-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* Speed-up plugins box: full card width (walkthrough 2026-12-11) */
+.bexp-embed-info.bexp-cache-info { max-width: none; }
+
+/* Unit card tab: space above the preview (its intro text was removed – walkthrough 2026-12-11) */
+.bexp-appearance.bexp-appearance--unit { margin-top: 20px; }
+
+

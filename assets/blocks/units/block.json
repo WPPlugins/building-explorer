@@ -1,0 +1,81 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "building-explorer/units",
+    "version": "0.5.0",
+    "title": "Units list",
+    "category": "widgets",
+    "icon": "list-view",
+    "description": "List of units with filters (type, building, storey, rooms, area, price, availability).",
+    "keywords": [
+        "apartments",
+        "units",
+        "list",
+        "filters"
+    ],
+    "textdomain": "building-explorer",
+    "attributes": {
+        "id": {
+            "type": "number",
+            "default": 0
+        },
+        "types": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "default": []
+        },
+        "statuses": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "default": []
+        },
+        "defaultType": {
+            "type": "string",
+            "default": ""
+        },
+        "defaultSort": {
+            "type": "string",
+            "default": ""
+        },
+        "defaultAreaMin": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultAreaMax": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultPriceMin": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultPriceMax": {
+            "type": "number",
+            "default": 0
+        },
+        "pagination": {
+            "type": "string",
+            "default": ""
+        },
+        "perPage": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultStatus": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": [
+            "wide",
+            "full"
+        ]
+    },
+    "editorScript": "file:./editor.js"
+}

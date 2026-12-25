@@ -1,0 +1,89 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "building-explorer/viewer",
+    "version": "0.5.0",
+    "title": "Building Explorer",
+    "category": "widgets",
+    "icon": "building",
+    "description": "Interactive estate, building or floor view with unit availability.",
+    "keywords": [
+        "apartments",
+        "floor plan",
+        "building",
+        "units"
+    ],
+    "textdomain": "building-explorer",
+    "attributes": {
+        "id": {
+            "type": "number",
+            "default": 0
+        },
+        "list": {
+            "type": "boolean",
+            "default": false
+        },
+        "types": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "default": []
+        },
+        "statuses": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "default": []
+        },
+        "defaultType": {
+            "type": "string",
+            "default": ""
+        },
+        "defaultSort": {
+            "type": "string",
+            "default": ""
+        },
+        "defaultAreaMin": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultAreaMax": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultPriceMin": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultPriceMax": {
+            "type": "number",
+            "default": 0
+        },
+        "listPagination": {
+            "type": "string",
+            "default": ""
+        },
+        "listPerPage": {
+            "type": "number",
+            "default": 0
+        },
+        "defaultStatus": {
+            "type": "string",
+            "default": ""
+        },
+        "listFollow": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": [
+            "wide",
+            "full"
+        ]
+    },
+    "editorScript": "file:./editor.js"
+}

@@ -1,0 +1,6654 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Building Explorer 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-20 22:42+0000\n"
+"X-Domain: building-explorer\n"
+
+#: src/Admin/AccessoriesBox.php:33 src/Admin/Columns.php:196
+#: templates/unit-details.php:185
+msgid "Accessory units"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:48
+msgid "Garages, parking spaces and storage rooms assigned permanently to this unit. An accessory unit can belong to one unit only."
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:51
+msgid "No free garages, parking spaces or storage rooms. Add them as units of that type first."
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:62
+msgid "Search accessory units"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:63
+msgid "Search by name, number or location…"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:65 src/Admin/Columns.php:191
+#: src/Admin/Import.php:1080 src/Admin/Settings.php:1402
+#: src/Admin/Settings.php:1459 src/Frontend/UnitsList.php:549
+#: src/Frontend/UnitsList.php:574 templates/units-list.php:23
+#: templates/units-list.php:57
+msgid "Type"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:67 src/Admin/Columns.php:476
+msgid "All types"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:73
+msgid "Only selected"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:89 src/Admin/Columns.php:318
+#: src/Admin/Columns.php:329 src/Admin/MetaBoxes.php:611
+#: src/Admin/OutlineEditor.php:295 src/Admin/Wizard.php:231
+#: src/Admin/Wizard.php:395 src/Hierarchy.php:413
+msgid "draft"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:91
+msgid "no price"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:93
+msgid "Edit %s"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:97
+msgid "No accessory units match."
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:112
+msgid "Package price (unit + accessory units)"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:114
+msgid "Incomplete – some units have no price."
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:125
+msgid "Assigned permanently to:"
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:130
+msgid "To change it, edit the unit this one belongs to."
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:134
+msgid "Not assigned to any unit – it can be sold separately."
+msgstr ""
+
+#: src/Admin/AccessoriesBox.php:135
+msgid "To assign it, edit an apartment or commercial unit and select it in “Accessory units”."
+msgstr ""
+
+#: src/Admin/AiHint.php:43 src/Admin/AiHint.php:50
+msgid "Ask AI"
+msgstr ""
+
+#: src/Admin/AiHint.php:52
+msgid "Copy this question and paste it into an AI assistant (e.g. ChatGPT, Claude or Gemini) – it will guide you step by step."
+msgstr ""
+
+#: src/Admin/AiHint.php:54 src/Admin/Settings.php:860
+#: src/Admin/Settings.php:1673
+msgid "Copied"
+msgstr ""
+
+#: src/Admin/AiHint.php:54
+msgid "Copy the question"
+msgstr ""
+
+#: src/Admin/AiHint.php:56
+msgid "Then:"
+msgstr ""
+
+#: src/Admin/Assets.php:37 src/Admin/MetaBoxes.php:884
+#: src/Admin/OutlineEditor.php:145 src/Admin/Wizard.php:207
+msgid "Select image"
+msgstr ""
+
+#: src/Admin/Assets.php:38 src/Admin/MetaBoxes.php:882
+msgid "Select file"
+msgstr ""
+
+#: src/Admin/Assets.php:39
+msgid "Add to gallery"
+msgstr ""
+
+#: src/Admin/Assets.php:40 src/Admin/Wizard.php:209
+msgid "Use"
+msgstr ""
+
+#: src/Admin/Assets.php:41 src/Admin/MetaBoxes.php:799
+#: src/Admin/MetaBoxes.php:902 src/Admin/MetaBoxes.php:1065
+#: src/Admin/Wizard.php:210
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Assets.php:42
+msgid "Remove this price history entry?"
+msgstr ""
+
+#: src/Admin/Assets.php:43
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#. translators: 1: units shown, 2: all units
+#: src/Admin/Assets.php:45
+msgid "%1$d of %2$d"
+msgstr ""
+
+#. translators: %d: number of selected units
+#: src/Admin/Assets.php:47
+msgid "selected: %d"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:43 src/Admin/BulkUnits.php:43
+#: src/Admin/BulkUnits.php:48 src/Admin/BulkUnits.php:158
+#: src/Admin/MetaBoxes.php:190 src/Admin/MetaBoxes.php:935
+msgid "Add several units"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:107 src/Admin/Setup.php:65 src/Admin/Wizard.php:561
+#: src/Privacy.php:68
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#. translators: %d: number of units
+#: src/Admin/BulkUnits.php:129
+msgid "Units added: %d. Now draw their outlines and fill in the data."
+msgstr ""
+
+#. translators: %d: number of names
+#: src/Admin/BulkUnits.php:132
+msgid "Skipped (the name already exists on this floor): %d."
+msgstr ""
+
+#. translators: %s: storey name
+#: src/Admin/BulkUnits.php:139
+msgid "Outline them on the floor plan of “%s”"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:149
+msgid "Choose a floor first."
+msgstr ""
+
+#: src/Admin/BulkUnits.php:165
+msgid "Beginning of the name"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:167
+msgid "First number"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:169
+msgid "How many units"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:171 src/Fields.php:191 src/Sample.php:204
+#: src/Sample.php:213 src/UnitData.php:337 src/UnitData.php:361
+msgid "Unit type"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:177
+msgid "Visibility"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:178
+msgid "Publish right away"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:179
+msgid "Otherwise the units are drafts, not visible on the site. Publish them in the units list (bulk actions) when the data is ready."
+msgstr ""
+
+#: src/Admin/BulkUnits.php:181
+msgid "Will be created:"
+msgstr ""
+
+#: src/Admin/BulkUnits.php:182
+msgid "Add units"
+msgstr ""
+
+#: src/Admin/Columns.php:104 src/Admin/MetaBoxes.php:219
+#: src/Admin/PublishGuard.php:207
+msgid "Publish"
+msgstr ""
+
+#: src/Admin/Columns.php:107
+msgid "Move to drafts (hide from the site)"
+msgstr ""
+
+#: src/Admin/Columns.php:185
+msgid "No."
+msgstr ""
+
+#: src/Admin/Columns.php:188
+msgid "ID"
+msgstr ""
+
+#: src/Admin/Columns.php:190 src/Admin/Import.php:794
+#: src/Admin/MetaBoxes.php:287 src/Sample.php:205 src/Sample.php:213
+#: src/UnitData.php:338 src/UnitData.php:362
+msgid "Location"
+msgstr ""
+
+#: src/Admin/Columns.php:192 src/Admin/MetaBoxes.php:976
+#: src/Admin/MetaBoxes.php:1038 src/Admin/QuickEdit.php:55
+#: src/Admin/Settings.php:1404 src/Admin/Settings.php:1466 src/Fields.php:205
+#: src/Frontend/Contact.php:193 src/Frontend/UnitsList.php:556
+#: src/Frontend/UnitsList.php:576 src/Sample.php:133 src/Sample.php:206
+#: src/Sample.php:213 src/UnitData.php:312 src/UnitData.php:339
+#: src/UnitData.php:363 templates/unit-details.php:27
+#: templates/units-list.php:25 templates/units-list.php:141
+msgid "Area"
+msgstr ""
+
+#: src/Admin/Columns.php:193 src/Admin/Settings.php:1403
+#: src/Admin/Settings.php:1462 src/Fields.php:211 src/Frontend/Contact.php:194
+#: src/Frontend/UnitsList.php:552 src/Frontend/UnitsList.php:575
+#: src/Sample.php:134 src/Sample.php:207 src/Sample.php:213
+#: src/UnitData.php:313 src/UnitData.php:340 src/UnitData.php:364
+#: templates/unit-details.php:28 templates/units-list.php:24
+#: templates/units-list.php:95
+msgid "Rooms"
+msgstr ""
+
+#: src/Admin/Columns.php:194 src/Admin/MetaBoxes.php:509
+#: src/Admin/MetaBoxes.php:975 src/Admin/MetaBoxes.php:1037
+#: src/Admin/QuickEdit.php:59 src/Admin/Settings.php:1406
+#: src/Admin/Settings.php:1467 src/Appearance.php:202 src/Appearance.php:226
+#: src/Fields.php:217 src/Frontend/Contact.php:109 src/Frontend/Contact.php:196
+#: src/Frontend/UnitsList.php:557 src/Frontend/UnitsList.php:578
+#: src/Frontend/Viewer.php:108 src/Sample.php:135 src/Sample.php:210
+#: src/Sample.php:213 src/UnitData.php:314 src/UnitData.php:349
+#: src/UnitData.php:365 templates/unit-details.php:151
+#: templates/units-list.php:27 templates/units-list.php:152
+msgid "Price"
+msgstr ""
+
+#: src/Admin/Columns.php:195 src/Admin/Import.php:1081
+#: src/Admin/MetaBoxes.php:977 src/Admin/MetaBoxes.php:1040
+#: src/Admin/QuickEdit.php:63 src/Admin/Settings.php:891
+#: src/Admin/Settings.php:1408 src/Admin/Settings.php:1468 src/Fields.php:198
+#: src/Frontend/UnitsList.php:558 src/Frontend/UnitsList.php:580
+#: templates/units-list.php:29 templates/units-list.php:128
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Columns.php:199 src/Admin/Import.php:529
+#: src/Admin/Settings.php:1400 src/Admin/Settings.php:1460
+#: src/Admin/Wizard.php:226 src/Admin/Wizard.php:320 src/Admin/Wizard.php:384
+#: src/Admin/Wizard.php:437 src/Admin/Wizard.php:460 src/Admin/Wizard.php:473
+#: src/Frontend/UnitsList.php:550 src/Frontend/UnitsList.php:572
+#: src/PostTypes.php:98 src/Sample.php:277 templates/units-list.php:21
+#: templates/units-list.php:70
+msgid "Building"
+msgstr ""
+
+#: src/Admin/Columns.php:201 src/Admin/Settings.php:1401
+#: src/Admin/Settings.php:1461 src/Admin/Wizard.php:464 src/Fields.php:154
+#: src/Frontend/UnitsList.php:551 src/Frontend/UnitsList.php:573
+#: templates/units-list.php:22 templates/units-list.php:83
+msgid "Storey"
+msgstr ""
+
+#: src/Admin/Columns.php:203 src/Admin/Columns.php:208
+#: src/Admin/Columns.php:214
+msgid "Units on the site"
+msgstr ""
+
+#: src/Admin/Columns.php:206 src/Admin/Wizard.php:225 src/Admin/Wizard.php:370
+#: src/Admin/Wizard.php:421 src/PostTypes.php:123
+msgid "Estate"
+msgstr ""
+
+#: src/Admin/Columns.php:207
+msgid "Floors / units"
+msgstr ""
+
+#: src/Admin/Columns.php:209 src/Admin/Columns.php:215 src/Fields.php:34
+#: src/Fields.php:109
+msgid "Investment page"
+msgstr ""
+
+#: src/Admin/Columns.php:213 src/Admin/OutlineEditor.php:164
+#: src/Admin/OutlineEditor.php:282 src/Admin/Settings.php:2135
+#: src/Frontend/Viewer.php:85 src/PostTypes.php:97 src/PostTypes.php:100
+msgid "Buildings"
+msgstr ""
+
+#: src/Admin/Columns.php:221 src/PostTypes.php:217
+msgid "Photo"
+msgstr ""
+
+#: src/Admin/Columns.php:222 src/Fields.php:419
+msgid "Position"
+msgstr ""
+
+#: src/Admin/Columns.php:223
+msgid "Contact"
+msgstr ""
+
+#: src/Admin/Columns.php:224 src/Admin/Columns.php:228
+msgid "Assigned to"
+msgstr ""
+
+#: src/Admin/Columns.php:227 src/Fields.php:457
+msgid "Extra charge per m²"
+msgstr ""
+
+#: src/Admin/Columns.php:233 src/Admin/Settings.php:2195
+msgid "Outline"
+msgstr ""
+
+#: src/Admin/Columns.php:258 src/Admin/Columns.php:430
+msgid "not assigned"
+msgstr ""
+
+#: src/Admin/Columns.php:293
+msgid "Units on the site (published) · of them available now"
+msgstr ""
+
+#: src/Admin/Columns.php:303
+msgid "Floors / all units (drafts included)"
+msgstr ""
+
+#: src/Admin/Columns.php:314
+msgid "from the estate:"
+msgstr ""
+
+#: src/Admin/Columns.php:320
+msgid "Unit pages have no link back to the plan. Choose the page with the plan of this building (or of its estate)."
+msgstr ""
+
+#: src/Admin/Columns.php:320
+msgid "Unit pages have no link back to the plan. Choose the page with the plan of this estate."
+msgstr ""
+
+#: src/Admin/Columns.php:320 src/Admin/Columns.php:387
+#: src/Admin/Columns.php:388
+msgid "missing"
+msgstr ""
+
+#: src/Admin/Columns.php:331
+msgid "not embedded"
+msgstr ""
+
+#: src/Admin/Columns.php:338
+msgid "free"
+msgstr ""
+
+#: src/Admin/Columns.php:381 src/Admin/MetaBoxes.php:616
+#: src/Admin/MetaBoxes.php:616
+msgid "Outline is drawn."
+msgstr ""
+
+#: src/Admin/Columns.php:387 src/Admin/MetaBoxes.php:618
+msgid "Not marked on the plan yet – click to draw the outline."
+msgstr ""
+
+#: src/Admin/Columns.php:396
+msgid "Found in pages and posts with the Building Explorer block or shortcode. A plan placed with Elementor or another page builder (or a plugin that stores the page its own way) may not show here – it still works on the site."
+msgstr ""
+
+#: src/Admin/Columns.php:402
+msgid "Embedded on"
+msgstr ""
+
+#: src/Admin/Columns.php:470
+msgid "All statuses"
+msgstr ""
+
+#. translators: %d: number of units
+#: src/Admin/Columns.php:142
+msgid "%d unit published – it is on the site."
+msgid_plural "%d units published – they are on the site."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Columns.php:144
+msgid "%d unit moved to drafts – it is no longer on the site."
+msgid_plural "%d units moved to drafts – they are no longer on the site."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of available units
+#: src/Admin/Columns.php:295
+msgid "%d available"
+msgid_plural "%d available"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Columns.php:446 src/Admin/Import.php:429
+#: src/Admin/MetaBoxes.php:613 src/Admin/PublishGuard.php:132
+#: src/Admin/TrashWarning.php:40
+msgid "%d unit"
+msgid_plural "%d units"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ContactForms.php:117
+msgid "Full name"
+msgstr ""
+
+#: src/Admin/ContactForms.php:118
+msgid "Email"
+msgstr ""
+
+#: src/Admin/ContactForms.php:119 src/Fields.php:425
+msgid "Phone"
+msgstr ""
+
+#: src/Admin/ContactForms.php:120
+msgid "Hello, please contact me about this unit."
+msgstr ""
+
+#: src/Admin/ContactForms.php:121
+msgid "I agree to be contacted about my enquiry."
+msgstr ""
+
+#: src/Admin/ContactForms.php:123
+msgid "Send enquiry"
+msgstr ""
+
+#. translators: [_site_title] and [your-name] are Contact Form 7 mail tags –
+#. keep them as they are
+#: src/Admin/ContactForms.php:131
+msgid "Unit enquiry from [_site_title] – [your-name]"
+msgstr ""
+
+#. translators: [_site_title] is a Contact Form 7 mail tag – keep it as it is
+#: src/Admin/ContactForms.php:139
+msgid "Unit enquiry from [_site_title]"
+msgstr ""
+
+#: src/Admin/ContactForms.php:143
+msgid "From:"
+msgstr ""
+
+#: src/Admin/ContactForms.php:144
+msgid "Phone:"
+msgstr ""
+
+#: src/Admin/ContactForms.php:146
+msgid "Message:"
+msgstr ""
+
+#: src/Admin/ContactForms.php:150
+msgid "Sent from the unit enquiry form (Building Explorer)"
+msgstr ""
+
+#: src/Admin/ContactForms.php:161
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/ContactForms.php:164
+msgid "Building Explorer – unit enquiry"
+msgstr ""
+
+#: src/Admin/ContactForms.php:120
+msgctxt "enquiry form field"
+msgid "Message"
+msgstr ""
+
+#: src/Admin/Feedback.php:42 src/Admin/Feedback.php:44
+msgid "Found a problem? Let us know"
+msgstr ""
+
+#: src/Admin/Feedback.php:47 src/Admin/Settings.php:1453
+#: src/Admin/Settings.php:1905 src/Admin/Wizard.php:199
+#: src/Admin/Wizard.php:336 src/Admin/Wizard.php:541
+#: src/Frontend/Contact.php:180 src/Frontend/Viewer.php:76
+#: templates/units-list.php:298 templates/viewer.php:63
+msgid "Close"
+msgstr ""
+
+#: src/Admin/Feedback.php:48
+msgid "Building Explorer is still being developed"
+msgstr ""
+
+#: src/Admin/Feedback.php:49
+msgid "We keep improving the plugin and adding new features. If something does not work as it should – we are sorry."
+msgstr ""
+
+#: src/Admin/Feedback.php:50
+msgid "Please let us know and describe step by step what happened. It helps us fix it quickly."
+msgstr ""
+
+#: src/Admin/Feedback.php:51
+msgid "Report a problem or an idea"
+msgstr ""
+
+#: src/Admin/Feedback.php:52 src/Admin/WhatsNew.php:47
+#: src/Admin/WhatsNew.php:102
+msgid "Version %s"
+msgstr ""
+
+#: src/Admin/FieldHints.php:22
+msgid "On the site"
+msgstr ""
+
+#: src/Admin/FieldHints.php:31
+msgid "A text in the tooltip, when the mouse is over this area on the plan."
+msgstr ""
+
+#: src/Admin/FieldHints.php:33
+msgid "A locked building is visible on the plan, but a click does nothing."
+msgstr ""
+
+#: src/Admin/FieldHints.php:36
+msgid "A player in the unit details."
+msgstr ""
+
+#: src/Admin/FieldHints.php:37
+msgid "A button in the top right corner of the plan."
+msgstr ""
+
+#: src/Admin/FieldHints.php:40
+msgid "A document to open in the unit details."
+msgstr ""
+
+#: src/Admin/FieldHints.php:42
+msgid "A large drawing at the top of the unit details."
+msgstr ""
+
+#: src/Admin/FieldHints.php:44
+msgid "Small pictures under the main one in the unit details."
+msgstr ""
+
+#: src/Admin/FieldHints.php:46
+msgid "A “back to the development” link on the unit page."
+msgstr ""
+
+#: src/Admin/FieldHints.php:48
+msgid "The new price, with the regular one crossed out."
+msgstr ""
+
+#: src/Admin/FieldHints.php:51
+msgid "A badge on the unit in the list and in its details."
+msgstr ""
+
+#: src/Admin/FieldHints.php:53
+msgid "An (i) next to the price with this amount."
+msgstr ""
+
+#: src/Admin/FieldHints.php:55
+msgid "A section with the finish options in the unit details."
+msgstr ""
+
+#: src/Admin/FieldHints.php:57
+msgid "The contact person at the bottom of the unit details."
+msgstr ""
+
+#: src/Admin/Import.php:120
+msgid "Something went wrong. Reload the page and try again."
+msgstr ""
+
+#: src/Admin/Import.php:121
+msgid "The import is still running. Leave the page anyway?"
+msgstr ""
+
+#: src/Admin/Import.php:122
+msgid "Stop the import? Units saved so far stay changed."
+msgstr ""
+
+#. translators: 1: processed rows, 2: all rows
+#: src/Admin/Import.php:124 src/Admin/Import.php:875
+msgid "%1$d of %2$d rows"
+msgstr ""
+
+#: src/Admin/Import.php:134 src/Admin/Import.php:201 src/Admin/Import.php:270
+#: src/Admin/Import.php:322
+msgid "You are not allowed to import units."
+msgstr ""
+
+#: src/Admin/Import.php:144 src/Admin/Import.php:328 src/Admin/Import.php:698
+msgid "The uploaded file has expired. Upload it again."
+msgstr ""
+
+#: src/Admin/Import.php:242
+msgid "You are not allowed to export units."
+msgstr ""
+
+#: src/Admin/Import.php:283
+msgid "Choose a file to upload (Excel or CSV)."
+msgstr ""
+
+#: src/Admin/Import.php:285
+msgid "The file is too large (max. 2 MB)."
+msgstr ""
+
+#: src/Admin/Import.php:287
+msgid "Upload an Excel file (.xlsx) or a CSV file. In another program use “Save as” and choose one of these formats."
+msgstr ""
+
+#: src/Admin/Import.php:293
+msgid "The file name ends with .xlsx, but it is not an Excel workbook (it was probably renamed). Open it in Excel and use “Save as” › “Excel workbook (.xlsx)” or “CSV”."
+msgstr ""
+
+#: src/Admin/Import.php:400 src/Admin/Settings.php:1114
+#: src/Admin/Settings.php:1123 src/Admin/Settings.php:1397
+#: src/Frontend/UnitsList.php:97 templates/units-list.php:59
+#: templates/units-list.php:72 templates/units-list.php:130
+#: assets/blocks/units/editor.js:87 assets/blocks/units/editor.js:88
+#: assets/blocks/units/editor.js:105 assets/blocks/units/editor.js:106
+#: assets/blocks/viewer/editor.js:87 assets/blocks/viewer/editor.js:88
+#: assets/blocks/viewer/editor.js:105 assets/blocks/viewer/editor.js:106
+msgid "All"
+msgstr ""
+
+#: src/Admin/Import.php:401
+msgid "Status only"
+msgstr ""
+
+#: src/Admin/Import.php:402
+msgid "Prices and status"
+msgstr ""
+
+#: src/Admin/Import.php:403
+msgid "Choose…"
+msgstr ""
+
+#: src/Admin/Import.php:463
+msgid "CSV"
+msgstr ""
+
+#: src/Admin/Import.php:463
+msgid "plain text – for other programs or your sales system"
+msgstr ""
+
+#: src/Admin/Import.php:466
+msgid "Excel (.xlsx)"
+msgstr ""
+
+#: src/Admin/Import.php:466
+msgid "recommended"
+msgstr ""
+
+#: src/Admin/Import.php:466
+msgid "opens in Excel, Google Sheets, Numbers"
+msgstr ""
+
+#: src/Admin/Import.php:481
+msgid "Load many units at once or only the ones you want to update. Don’t worry – before anything is saved you see what changes will be made."
+msgstr ""
+
+#: src/Admin/Import.php:484
+msgid "First create a building"
+msgstr ""
+
+#: src/Admin/Import.php:485
+msgid "The import adds units to buildings you already have – it does not create buildings. Create your building with its floors first (the wizard takes a minute), then come back here: the sample file will already contain its name and floors."
+msgstr ""
+
+#: src/Admin/Import.php:486
+msgid "Create a building"
+msgstr ""
+
+#: src/Admin/Import.php:495
+msgid "Download a file"
+msgstr ""
+
+#: src/Admin/Import.php:501
+msgid "Do one of the two – depending on what you want to do:"
+msgstr ""
+
+#: src/Admin/Import.php:507
+msgid "Sample units"
+msgstr ""
+
+#: src/Admin/Import.php:509
+msgid "Download a sample"
+msgstr ""
+
+#: src/Admin/Import.php:518
+msgid "or"
+msgstr ""
+
+#: src/Admin/Import.php:522
+msgid "Changes to your units"
+msgstr ""
+
+#: src/Admin/Import.php:523
+msgid "Your current units – change e.g. prices or statuses. New rows can be added too."
+msgstr ""
+
+#: src/Admin/Import.php:531
+msgid "All buildings"
+msgstr ""
+
+#: src/Admin/Import.php:547 src/Admin/Import.php:972
+#: src/Frontend/Contact.php:195 src/PostTypes.php:144
+#: templates/unit-details.php:29 templates/unit-details.php:139
+msgid "Floor"
+msgstr ""
+
+#: src/Admin/Import.php:549
+msgid "All floors"
+msgstr ""
+
+#: src/Admin/Import.php:557 src/Admin/Settings.php:1051
+msgid "Columns"
+msgstr ""
+
+#: src/Admin/Import.php:568
+msgid "Tick at least one column to download."
+msgstr ""
+
+#: src/Admin/Import.php:569
+msgid "Building, level and number are always in the file – by them the import knows which unit is which. Columns missing from the file stay unchanged."
+msgstr ""
+
+#: src/Admin/Import.php:573
+msgid "Download current units"
+msgstr ""
+
+#: src/Admin/Import.php:585
+msgid "Fill it in a spreadsheet"
+msgstr ""
+
+#: src/Admin/Import.php:586 src/UnitImport.php:1403
+msgid "Building A"
+msgstr ""
+
+#: src/Admin/Import.php:598
+msgid "Example of the file"
+msgstr ""
+
+#: src/Admin/Import.php:606
+msgid "1 row = 1 unit"
+msgstr ""
+
+#: src/Admin/Import.php:607
+msgid "Level: 0 = ground floor, -1 = underground"
+msgstr ""
+
+#: src/Admin/Import.php:608
+msgid "“belongs to” = number of the apartment a garage or storage room goes with"
+msgstr ""
+
+#: src/Admin/Import.php:609
+msgid "More columns (balcony, exposure, description…):"
+msgstr ""
+
+#: src/Admin/Import.php:609 src/Admin/Import.php:641
+msgid "All columns the file can have"
+msgstr ""
+
+#: src/Admin/Import.php:610
+msgid "A file from Excel or Google Sheets – save it as .xlsx or CSV"
+msgstr ""
+
+#. translators: 1: column names, 2: building names, 3: statuses, 4: unit types
+#: src/Admin/Import.php:616
+msgid "I have a price list of apartments in Excel with my own columns. I need to turn it into a file for importing to my website. The first row must have these headers: %1$s. Rules: 1 row = 1 unit; level is a number (0 = ground floor, 1 = first floor, -1 = underground); building is one of: %2$s; status is one of: %3$s; type is one of: %4$s; prices and areas are plain numbers without currency or m². Explain to me step by step how to change my file in Excel (or Google Sheets) to follow these rules, and how to save it as .xlsx at the end."
+msgstr ""
+
+#: src/Admin/Import.php:623
+msgid "How to turn my own price list into this file?"
+msgstr ""
+
+#: src/Admin/Import.php:627
+msgid "Upload and check"
+msgstr ""
+
+#: src/Admin/Import.php:632
+msgid "Check the file"
+msgstr ""
+
+#: src/Admin/Import.php:633
+msgid "Nothing is saved yet – first you will see what will be added and changed."
+msgstr ""
+
+#: src/Admin/Import.php:645 src/Admin/Settings.php:2113
+msgid "Column"
+msgstr ""
+
+#: src/Admin/Import.php:645
+msgid "What to enter"
+msgstr ""
+
+#: src/Admin/Import.php:655
+msgid "* required for new units and when there is no unit ID. Plans, galleries, PDF cards and outlines are added in the panel after the import."
+msgstr ""
+
+#: src/Admin/Import.php:664
+msgid "Optional. ID of the unit in an external system (e.g. VOX). If a unit with this ID exists, it is updated – the building, level and number can then be left empty. Otherwise the ID is saved for the unit found by building and number."
+msgstr ""
+
+#: src/Admin/Import.php:665
+msgid "Building name as in the panel, e.g. “Building A” (or its ID)."
+msgstr ""
+
+#: src/Admin/Import.php:666
+msgid "0 = ground floor, 1, 2… floors, -1 underground (or e.g. “Ground floor”, “Floor 2”). The floor must already exist in the building – the import does not create floors. Leave empty only in buildings without floors (houses)."
+msgstr ""
+
+#: src/Admin/Import.php:667
+msgid "Unit number, e.g. A1. Together with the building it identifies the unit."
+msgstr ""
+
+#: src/Admin/Import.php:668
+msgid "Optional. By default: type + number, e.g. “Apartment A1”."
+msgstr ""
+
+#. translators: %s: list of statuses
+#: src/Admin/Import.php:670 src/Admin/Import.php:672
+msgid "One of: %s."
+msgstr ""
+
+#: src/Admin/Import.php:673
+msgid "In m², decimal comma or point, e.g. 45,50."
+msgstr ""
+
+#: src/Admin/Import.php:674
+msgid "Whole number."
+msgstr ""
+
+#. translators: %s: currency code
+#: src/Admin/Import.php:676
+msgid "In %s, e.g. 500000 or 500 000."
+msgstr ""
+
+#: src/Admin/Import.php:677
+msgid "Optional. Promotional price – shown on the site instead of the price, with the regular price crossed out. Empty cell = no change; to end a promotion, enter 0."
+msgstr ""
+
+#: src/Admin/Import.php:678
+msgid "Optional. Net price – kept with the unit (e.g. from your sales system); the site shows the gross price from the “price” column."
+msgstr ""
+
+#: src/Admin/Import.php:679
+msgid "Optional. The lowest price from the 30 days before a price reduction (required by law to be shown during a promotion). Empty = taken from the price history."
+msgstr ""
+
+#: src/Admin/Import.php:680
+msgid "Optional. Highlight the unit as a promotion: “yes”, “no” or “auto” (= when there is a promotional price; also when empty)."
+msgstr ""
+
+#: src/Admin/Import.php:681
+msgid "Optional. Text on the promotion badge, e.g. “-10%”. Empty = “Promotion”."
+msgstr ""
+
+#: src/Admin/Import.php:682
+msgid "Balcony area in m²."
+msgstr ""
+
+#: src/Admin/Import.php:683
+msgid "Terrace area in m²."
+msgstr ""
+
+#: src/Admin/Import.php:684
+msgid "Garden area in m²."
+msgstr ""
+
+#: src/Admin/Import.php:685
+msgid "Sides of the world separated by a space: N, NE, E, SE, S, SW, W, NW, e.g. “S W” (Polish abbreviations work too: Pn, Pd, Wsch, Zach, Pd-Zach)."
+msgstr ""
+
+#: src/Admin/Import.php:686
+msgid "Optional. Completion date of this unit, e.g. “Q4 2027”, “IV kw. 2027” or “Ready to move in”. Empty = the date of the building."
+msgstr ""
+
+#: src/Admin/Import.php:687
+msgid "Link to a video or 360° tour."
+msgstr ""
+
+#: src/Admin/Import.php:688
+msgid "Optional. Shown in the tooltip over this unit on the plan, e.g. “Suitable for a café – separate entrance”."
+msgstr ""
+
+#: src/Admin/Import.php:689
+msgid "Description of the unit."
+msgstr ""
+
+#: src/Admin/Import.php:690
+msgid "Garage, parking space or storage room: number of the apartment in the same building it belongs to (or the unit ID of that apartment). The number must be used by only one unit in the building."
+msgstr ""
+
+#. translators: %s: file name
+#: src/Admin/Import.php:723
+msgid "File: %s"
+msgstr ""
+
+#: src/Admin/Import.php:734
+msgid "This is the unchanged sample file – importing it adds example units (A1, U1, G1…) to your building. Enter your own units in the file first, or delete the example rows."
+msgstr ""
+
+#. translators: %s: list of column names
+#: src/Admin/Import.php:740
+msgid "Unknown columns (skipped): %s"
+msgstr ""
+
+#: src/Admin/Import.php:763
+msgid "Prices are hidden on your website – they will be saved, but visitors will not see them."
+msgstr ""
+
+#: src/Admin/Import.php:764
+msgid "Show prices"
+msgstr ""
+
+#: src/Admin/Import.php:773
+msgid "Rows with errors – they will be skipped"
+msgstr ""
+
+#: src/Admin/Import.php:774
+msgid "Changes in existing units"
+msgstr ""
+
+#: src/Admin/Import.php:775 src/Admin/Import.php:1075
+msgid "New units"
+msgstr ""
+
+#: src/Admin/Import.php:792
+msgid "Row"
+msgstr ""
+
+#: src/Admin/Import.php:793 src/Admin/Import.php:1078
+#: src/Admin/Settings.php:1062 src/Admin/Settings.php:1091
+#: src/Admin/Settings.php:1493 src/Frontend/Contact.php:104
+#: src/PostTypes.php:165 templates/units-list.php:20
+msgid "Unit"
+msgstr ""
+
+#: src/Admin/Import.php:795
+msgid "What changes"
+msgstr ""
+
+#: src/Admin/Import.php:795 src/Admin/Settings.php:429
+msgid "Data"
+msgstr ""
+
+#: src/Admin/Import.php:796
+msgid "Notes"
+msgstr ""
+
+#: src/Admin/Import.php:814
+msgid "No changes"
+msgstr ""
+
+#: src/Admin/Import.php:838
+msgid "Nothing to save – this file does not add or change anything."
+msgstr ""
+
+#: src/Admin/Import.php:842
+msgid "Save now? The changes will be saved on your website:"
+msgstr ""
+
+#: src/Admin/Import.php:852
+msgid "This is the sample file – import the example units into your building anyway?"
+msgstr ""
+
+#: src/Admin/Import.php:854
+msgid "Some changes look like a mistake (marked in red). Import them anyway?"
+msgstr ""
+
+#: src/Admin/Import.php:861
+msgid "Upload another file"
+msgstr ""
+
+#: src/Admin/Import.php:878
+msgid "Continue"
+msgstr ""
+
+#: src/Admin/Import.php:880
+msgid "Stop"
+msgstr ""
+
+#. translators: 1: file name, 2: processed rows, 3: all rows
+#: src/Admin/Import.php:893
+msgid "The import of %1$s was interrupted (e.g. the page was closed): %2$d of %3$d rows saved. Units saved so far are already changed. You can continue within 24 hours – then the data of the file is deleted."
+msgstr ""
+
+#. translators: 1: e.g. 2 changes, 2: e.g. 3 new units
+#: src/Admin/Import.php:912
+msgid "Save: %1$s and %2$s"
+msgstr ""
+
+#: src/Admin/Import.php:929 src/Fields.php:409
+msgid "Belongs to"
+msgstr ""
+
+#: src/Admin/Import.php:978 templates/unit-details.php:357
+msgid "Description"
+msgstr ""
+
+#: src/Admin/Import.php:983
+msgid "Outline on the plan"
+msgstr ""
+
+#: src/Admin/Import.php:983
+msgid "drawn"
+msgstr ""
+
+#: src/Admin/Import.php:983
+msgid "removed – draw it on the new floor"
+msgstr ""
+
+#: src/Admin/Import.php:986 src/Admin/Wizard.php:465
+msgid "Name"
+msgstr ""
+
+#. translators: %s: price
+#: src/Admin/Import.php:1010
+msgid "promotion %s"
+msgstr ""
+
+#. translators: %s: unit number
+#: src/Admin/Import.php:1014
+msgid "belongs to %s"
+msgstr ""
+
+#. translators: 1: processed rows, 2: all rows
+#: src/Admin/Import.php:1032
+msgid "Import stopped: %1$d of %2$d rows processed. The remaining rows were not imported – upload the file again to finish (rows already saved are simply updated)."
+msgstr ""
+
+#. translators: 1: created units, 2: updated units, 3: skipped rows
+#: src/Admin/Import.php:1042
+msgid "Import finished: %1$d new, %2$d updated, %3$d skipped (errors)."
+msgstr ""
+
+#. translators: 1: created units, 2: updated units, 3: skipped rows
+#: src/Admin/Import.php:1044
+msgid "Saved before stopping: %1$d new, %2$d updated, %3$d skipped (errors)."
+msgstr ""
+
+#: src/Admin/Import.php:1059
+msgid "Units moved to another floor lost their outline – draw them on the new floor:"
+msgstr ""
+
+#: src/Admin/Import.php:1079
+msgid "Building › storey"
+msgstr ""
+
+#: src/Admin/Import.php:1099
+msgid "Go to units"
+msgstr ""
+
+#: src/Admin/Import.php:1100
+msgid "Import another file"
+msgstr ""
+
+#: src/Admin/Import.php:206
+msgctxt "CSV file name"
+msgid "units-sample"
+msgstr ""
+
+#: src/Admin/Import.php:257
+msgctxt "CSV file name"
+msgid "units"
+msgstr ""
+
+#: src/Admin/Import.php:811
+msgctxt "old value → new value"
+msgid "to"
+msgstr ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:727 src/Admin/Import.php:909
+msgid "%d new unit"
+msgid_plural "%d new units"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:728
+msgid "%d update"
+msgid_plural "%d updates"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:729
+msgid "%d row with errors (will be skipped)"
+msgid_plural "%d rows with errors (will be skipped)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Import.php:745
+msgid "%d change of a price or area looks like a mistake (zero, or more than half up or down) – marked in red. Check the file before you import."
+msgid_plural "%d changes of prices or areas look like a mistake (zero, or more than half up or down) – marked in red. Check the file before you import."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Import.php:748
+msgid "%d unit in the file already has these values – nothing changes there."
+msgid_plural "%d units in the file already have these values – nothing changes there."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:845
+msgid "%d new unit will be created"
+msgid_plural "%d new units will be created"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:849
+msgid "%d unit will be updated"
+msgid_plural "%d units will be updated"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:907
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:916
+msgid "Add %d new unit"
+msgid_plural "Add %d new units"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/Import.php:919
+msgid "Save changes in %d unit"
+msgid_plural "Save changes in %d units"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: created units, 2: updated units, 3: skipped rows
+#: src/Admin/Import.php:1042
+msgid "%d unit already had these values."
+msgid_plural "%d units already had these values."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/MetaBoxes.php:71
+msgid "The order of the salespeople in the unit card – a lower number comes first (e.g. 1, 2, 3). The same numbers – alphabetically."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:72
+msgid "The order of the finish standards in the unit card – a lower number comes first (e.g. 1, 2, 3). The same numbers – alphabetically."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:87
+msgid "View the unit page"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:89
+msgid "Changes saved."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:96
+msgid "Restored from an earlier version."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:97 src/Admin/MetaBoxes.php:119
+#: src/Admin/MetaBoxes.php:135
+msgid "Published – it is on the site."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:99
+msgid "Sent for review – not on the site yet."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:100
+msgid "Scheduled – it goes on the site at the set time."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:101
+msgid "Draft saved – not on the site yet."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:123
+msgid "Published. Assign it to a building or a unit to show it on the site."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:124
+msgid "Published. Assign the salesperson to an estate, a building or a unit to show them on the site."
+msgstr ""
+
+#. translators: %s: name of the estate / building / floor above
+#: src/Admin/MetaBoxes.php:131
+msgid "Published, but not on the site yet: “%s” above it is not published."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:178 src/Admin/PublishGuard.php:84
+#: src/Admin/TrashWarning.php:46 src/Admin/Wizard.php:375
+#: src/Admin/Wizard.php:395
+msgid "(no title)"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:204
+msgid "Outline on the floor plan"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:214 src/Admin/Setup.php:233
+msgid "Draw"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:214
+msgid "Add the floor plan"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:217
+msgid "Assigned to a floor"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:217
+msgid "Choose"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:219
+msgid "Published"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:235
+msgid "The unit is ready – it is shown on the plan."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:240
+msgid "For the unit to be shown on the plan:"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:248
+msgid "Done"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:250
+msgid "optional"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:268
+msgid "Name of the estate, e.g. Green Hill"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:269
+msgid "Name of the building, e.g. Building A"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:270
+msgid "Name of the floor, e.g. Floor 1"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:271
+msgid "Name of the unit, e.g. A.1.05"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:272
+msgid "Full name, e.g. Anna Smith"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:273
+msgid "Name of the finish option, e.g. Turnkey"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:290 src/Frontend/UnitsList.php:79
+msgid "Details"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:293
+msgid "Files & gallery"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:293
+msgid "Plans & media"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:296 src/Fields.php:441
+msgid "Availability"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:299 src/Admin/Settings.php:1407
+#: src/Frontend/Templates.php:129 src/Frontend/UnitsList.php:579
+#: templates/units-list.php:28
+msgid "Price history"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:318
+msgid "Parent"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:320 src/Admin/MetaBoxes.php:799
+#: assets/blocks/viewer/editor.js:218
+msgid "— select —"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:320 src/Admin/MetaBoxes.php:749
+#: src/Admin/MetaBoxes.php:825
+msgid "— none —"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:328
+msgid "select a floor"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:334 src/Admin/MetaBoxes.php:334
+msgid "Open in a new tab"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:339
+msgid "Select a floor (level) – also for outdoor parking spaces, e.g. the ground floor. A building directly only when it has no floors (e.g. houses)."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:341
+msgid "This building has floors – the unit is shown at the same level as the floors. Assign it to a floor (level)."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:344
+msgid "Optional – only when the investment has several buildings."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:347
+msgid "Not assigned – it will not appear on any plan."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:372
+msgid "the view of the estate"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:373
+msgid "the picture of the building"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:374
+msgid "the floor plan"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:375
+msgid "the plan"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:377
+msgid "First add the view of the estate"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:378
+msgid "First add the picture of the building"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:379
+msgid "First add the floor plan"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:380
+msgid "First add the picture"
+msgstr ""
+
+#. translators: 1: e.g. "the picture of the building", 2: its name
+#: src/Admin/MetaBoxes.php:388
+msgid "The outline is drawn on %1$s %2$s."
+msgstr ""
+
+#. translators: 1: e.g. "the picture of the building", 2: its name
+#: src/Admin/MetaBoxes.php:390
+msgid "No outline on %1$s %2$s yet – visitors cannot click it on the plan."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:396 src/Admin/OutlineEditor.php:245
+msgid "Edit outline"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:396
+msgid "Draw the outline"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:425 src/Admin/Settings.php:1102
+#: src/Admin/Settings.php:1705
+msgid "More options"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:445
+msgid "Basic data"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:446
+msgid "Price and promotion"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:447 src/UnitTypes.php:31
+msgid "Commercial unit"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:448
+msgid "Extra areas"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:449 src/Fields.php:345
+msgid "Other"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:450
+msgid "On the unit card"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:478
+msgid "[name of the option]"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:479
+msgid "[extra charge per m², or: included in the price]"
+msgstr ""
+
+#. translators: 1: name of the finish option, 2: extra charge per m²
+#: src/Admin/MetaBoxes.php:484
+msgid "I am a real estate developer. I offer my clients the apartment finish option “%1$s” (extra charge %2$s). This is what it includes according to the contractor: [paste the list of materials and works, e.g. from the contract or a PDF]. Write a description of it for clients on the website: 2 sentences of introduction, then a list of the most important elements grouped by room (floors, bathroom, kitchen, doors, walls), in plain language, without marketing exaggeration. Do not add anything that is not on the list."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:489
+msgid "Help me describe this finish option"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:491
+msgid "Paste the answer into the description above and save."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:501
+msgid "Unit description"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:504
+msgid "Shown in the unit details under the parameters. Leave empty for none."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:509 src/Admin/MetaBoxes.php:911
+#: src/Admin/MetaBoxes.php:1039 src/Appearance.php:228
+#: src/Frontend/Viewer.php:109 src/Sample.php:211 src/Sample.php:213
+#: src/UnitData.php:350 src/UnitData.php:366
+msgid "Price per m²"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:509 src/Fields.php:325 src/UnitData.php:438
+msgid "Monthly rent"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:509 src/Fields.php:332 src/UnitData.php:439
+msgid "Service charge"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:514
+msgid "[write the data: type, rooms, area, floor, exposure, balcony…]"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:516
+msgid "I am a real estate developer and I sell this unit on my website. Its data:"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:517
+msgid "Write a short description of it for the offer page (3–4 sentences, a calm tone, no exaggeration and no exclamation marks): what the strengths of this unit are and who it suits. Do not invent anything that is not in the data. At the end give a second, even shorter version (1 sentence)."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:518
+msgid "Help me write the description of this unit"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:579
+msgid "Prices are hidden on the site."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:580
+msgid "Switch them on in Settings"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:596 src/Admin/OutlineEditor.php:187
+#: src/Admin/OutlineEditor.php:280 src/Admin/Settings.php:2136
+#: src/Frontend/Viewer.php:83 src/PostTypes.php:143 src/PostTypes.php:152
+msgid "Floors"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:618 src/Admin/OutlineEditor.php:268
+msgid "no outline"
+msgstr ""
+
+#. translators: %s: list of missing images
+#: src/Admin/MetaBoxes.php:629 src/Admin/Wizard.php:238
+msgid "Missing: %s"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:632
+msgid "Create missing floors"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:634
+msgid "Set the number of storeys and update – you will then be able to create all floors at once."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:664 src/Admin/MetaBoxes.php:677
+msgid "taken"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:665 src/Admin/MetaBoxes.php:668
+msgid "— select a building first —"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:666 src/Admin/MetaBoxes.php:670
+msgid "— all storeys are taken – increase the number of storeys in the building —"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:730
+msgid "Page of this site"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:731 src/Admin/MetaBoxes.php:765
+msgid "Own address"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:757
+msgid "View page"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:759
+msgid "This page is not published yet – the link appears on the site once you publish it."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:760
+msgid "Open the page"
+msgstr ""
+
+#. translators: %s: name of the unit this accessory belongs to
+#: src/Admin/MetaBoxes.php:784
+msgid "Taken over from %s (accessory unit)."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:792
+msgid "No salespeople yet."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:792
+msgid "No finish standards yet."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:793
+msgid "Add a salesperson"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:793
+msgid "Add a finish standard"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:825
+msgid "— as the building —"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:826 src/Completion.php:73
+msgid "Ready to move in"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:827
+msgid "Quarter and year"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:830
+msgid "Quarter"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:835
+msgid "Year"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:848
+msgid "I have a video or a 360° tour of an apartment or building in [write where: YouTube / Vimeo / Matterport / Kuula / 3D Estate / from the company that made the tour]. On my WordPress website I paste a link to it into the “Video / 360° tour URL” field. For links from YouTube, Vimeo, Matterport, Kuula or 3D Estate the website embeds the player of that service (it loads after a click); other links are shown as a normal link. If the tour is on another service or on our own server, the administrator can add its domain in the plugin settings (General › Display › More options › “Embedded tours and videos”) – then it is embedded too, if that service allows embedding over https. Explain to me step by step how to copy the right share link (not a link to the admin panel or editing), how to make a video unlisted but available by link, and how to check whether my tour service allows embedding on another website. I am not a programmer."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:848
+msgid "Where do I get the link to a video or a 360° tour?"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:854
+msgid "Also embedded (your services): %s."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:857
+msgid "Change the list of your services"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:857
+msgid "Add your own services to embed (e.g. your tour hosting)"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:880
+msgid "Add images"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:915
+msgid "Calculated automatically from price and area."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:933
+msgid "No units yet."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:945
+msgid "%1$d of %2$d units available"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:971
+msgid "Add an entry"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:972
+msgid "For prices from before the plugin was installed or changes made elsewhere. The entry counts like the others – also for the lowest price in the 30 days before a reduction and in the price history on the site."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:974 src/Admin/MetaBoxes.php:1036
+#: src/Frontend/Viewer.php:107
+msgid "Date"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:979
+msgid "— as now —"
+msgstr ""
+
+#. translators: %s: status name
+#: src/Admin/MetaBoxes.php:985 src/Admin/Settings.php:929
+msgid "Add"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:998
+msgid "You cannot edit this unit."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:1002
+msgid "The entry could not be removed."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:1004
+msgid "Entry removed."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:1016
+msgid "Entry added."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:1029
+msgid "No changes recorded yet."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:1041
+msgid "User / source"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:1042
+msgid "Actions"
+msgstr ""
+
+#. translators: 1: unit ID, 2: link to the unit that already has it
+#: src/Admin/MetaBoxes.php:1098
+msgid "Unit ID %1$s is already used by %2$s – it was not saved. Unit IDs must be unique."
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:252 src/Admin/Setup.php:434
+msgctxt "state of a setup step"
+msgid "Missing"
+msgstr ""
+
+#: src/Admin/MetaBoxes.php:143
+msgid "%s item updated."
+msgid_plural "%s items updated."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of items
+#: src/Admin/MetaBoxes.php:144
+msgid "%s item not updated – someone is editing it."
+msgid_plural "%s items not updated – someone is editing them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of items
+#: src/Admin/MetaBoxes.php:145
+msgid "%s item permanently deleted."
+msgid_plural "%s items permanently deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of items
+#: src/Admin/MetaBoxes.php:146
+msgid "%s item moved to the Trash."
+msgid_plural "%s items moved to the Trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of items
+#: src/Admin/MetaBoxes.php:147
+msgid "%s item restored from the Trash."
+msgid_plural "%s items restored from the Trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of draft units
+#: src/Admin/MetaBoxes.php:931
+msgid "%d unit is a draft – publish it to show it on the site."
+msgid_plural "%d units are drafts – publish them to show them on the site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/MetaBoxes.php:955
+msgid "%d unit on the site"
+msgid_plural "%d units on the site"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/OutlineEditor.php:42
+msgid "Building outlines"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:44
+msgid "Floor outlines"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:46
+msgid "Unit outlines"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:57
+msgid "Go to building"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:59
+msgid "Go to floor"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:61
+msgid "Go to unit"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:73
+msgid "Edit the outline on this plan. The building and its data stay unchanged."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:74
+msgid "Remove only the outline from this plan. The building and its data are kept."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:75
+msgid "Remove the outline from the plan? The building itself and its data will not be deleted."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:79
+msgid "Edit the outline on this plan. The floor and its data stay unchanged."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:80
+msgid "Remove only the outline from this plan. The floor and its data are kept."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:81
+msgid "Remove the outline from the plan? The floor itself and its data will not be deleted."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:85
+msgid "Edit the outline on this plan. The unit and its data stay unchanged."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:86
+msgid "Remove only the outline from this plan. The unit and its data are kept."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:87
+msgid "Remove the outline from the plan? The unit itself and its data will not be deleted."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:96
+msgid "Add a building to this estate"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:98
+msgid "Add a floor to this building"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:100
+msgid "Add a unit to this floor"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:131
+msgid "No view of the estate yet"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:132
+msgid "No picture of the building yet"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:133
+msgid "No plan image yet"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:142
+msgid "Image chosen. Save to start drawing the outlines on it."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:142
+msgid "Choose the image – you will draw the outlines on it."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:146
+msgid "Save and draw outlines"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:147
+msgid "Go to “Plans & media”"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:163 src/Admin/OutlineEditor.php:281
+msgid "Buildings of this estate"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:186 src/Admin/OutlineEditor.php:279
+msgid "Floors of this building"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:191 src/Admin/OutlineEditor.php:283
+msgid "%1$s – outlines: %2$s of %3$s units"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:244
+msgid "Draw outline"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:246
+msgid "Editing outline"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:247
+msgid "Remove outline"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:248 src/Admin/Settings.php:1281
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:249
+msgid "Unsaved changes"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:250
+msgid "Drawing outline"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:256
+msgid "Save"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:257 src/Admin/Settings.php:1803
+msgid "Saving…"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:258
+msgid "Outline saved."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:259
+msgid "Saving failed. Try again."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:260
+msgid "Undo"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:261
+msgid "Zoom in"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:262
+msgid "Zoom out"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:263
+msgid "Fit"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:264
+msgid "Move the view (hand tool). You can also drag an empty area, hold Space or use the middle mouse button."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:265
+msgid "Full screen – more room for the plan."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:266
+msgid "Exit full screen (Esc)."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:267
+msgid "To move the zoomed plan, drag an empty area or use the hand tool."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:269
+msgid "outline drawn"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:270
+msgid "For advanced users: outline points as numbers"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:271
+msgid "Coordinates"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:272
+msgid "Select or draw an outline to see its points."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:273
+msgid "In image pixels (x, y)."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:274
+msgid "Enter coordinates"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:275
+msgid "Points in pixels, one “x, y” position per line."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:276
+msgid "Apply"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:277
+msgid "Enter at least 3 points: two numbers (x, y) each."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:278
+msgid "Coordinates applied – save the outline."
+msgstr ""
+
+#. translators: 1: floor name, 2: units with an outline, 3: all units
+#: src/Admin/OutlineEditor.php:284
+msgid "You have unsaved outline changes. Leave this floor without saving?"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:285
+msgid "Copy outlines from"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:286
+msgid "— floor —"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:287 src/Admin/Settings.php:860
+#: src/Admin/Settings.php:1673
+msgid "Copy"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:288
+msgid "Units are matched by their last number (A.1.03 → A.2.03). The result is a draft – check it and save."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:289
+msgid "No matching units – nothing copied."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:290
+msgid "Copied outlines for %1$s of %2$s units – check them and save."
+msgstr ""
+
+#. translators: 1: number of units copied, 2: number of units
+#: src/Admin/OutlineEditor.php:291
+msgid "Replace the existing outlines of matching units on this floor?"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:292
+msgid "Cursor"
+msgstr ""
+
+#. translators: short abbreviation of "points", e.g. "6 pts"
+#: src/Admin/OutlineEditor.php:294
+msgid "pts"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:297
+msgid "Leaves the outline editor and opens this element."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:298
+msgid "No elements yet – add one first, then draw its outline here."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:299
+msgid "Click to add points. Close the shape by clicking the first point, pressing Enter or double-clicking. Backspace removes the last point, Esc cancels. Shift disables snapping."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:300
+msgid "Drag points to move them, drag the shape to move it, drag a midpoint to add a point. Alt+click or right-click a point removes it. Shift disables snapping. Space + drag pans the view. Enter saves the outline."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:302
+msgid "Click the corners one by one. Finish by clicking the first point."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:303
+msgid "Drag the points to change the shape, then save."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:304
+msgid "Pick an element on the list and click “Draw outline” – or click an outline on the plan to change it."
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:305
+msgid "Shortcuts and more"
+msgstr ""
+
+#: src/Admin/OutlineEditor.php:306
+msgid "Use “Draw outline” for an element without an outline, or “Edit outline” (or click it on the plan) to change an existing one. To draw it again, remove it first."
+msgstr ""
+
+#: src/Admin/ProInfo.php:18
+msgid "Synchronization"
+msgstr ""
+
+#: src/Admin/ProInfo.php:18
+msgid "Prices and statuses update by themselves every day – from a file, a link (Google Sheets, OneDrive) or the VOX sales system, with a preview and a history."
+msgstr ""
+
+#: src/Admin/ProInfo.php:19
+msgid "Favourites and comparison"
+msgstr ""
+
+#: src/Admin/ProInfo.php:19
+msgid "Visitors save units, compare them side by side and share the list with a link."
+msgstr ""
+
+#: src/Admin/ProInfo.php:20
+msgid "Estate management"
+msgstr ""
+
+#: src/Admin/ProInfo.php:20
+msgid "The state of every estate, building and floor in one place, and a selection of units sent to a client as one link."
+msgstr ""
+
+#: src/Admin/ProInfo.php:21
+msgid "Tiles view"
+msgstr ""
+
+#: src/Admin/ProInfo.php:21
+msgid "The units list as tiles with plans or photos, with a switch between the table and the tiles."
+msgstr ""
+
+#: src/Admin/ProInfo.php:22
+msgid "Own templates"
+msgstr ""
+
+#: src/Admin/ProInfo.php:22
+msgid "Several looks saved under your own names, and three more ready templates for the tiles view."
+msgstr ""
+
+#: src/Admin/ProInfo.php:23
+msgid "Support"
+msgstr ""
+
+#: src/Admin/ProInfo.php:23
+msgid "Direct help from the authors of the plugin."
+msgstr ""
+
+#: src/Admin/ProInfo.php:28
+msgid "Building Explorer Pro"
+msgstr ""
+
+#: src/Admin/ProInfo.php:29
+msgid "A separate plugin for sales teams. Everything in this plugin is free and works without limits – Pro adds more functions:"
+msgstr ""
+
+#: src/Admin/ProInfo.php:37
+msgid "See what Pro does"
+msgstr ""
+
+#: src/Admin/ProInfo.php:38 src/Admin/Settings.php:399
+msgid "Prices"
+msgstr ""
+
+#. translators: %s: name of the estate / building / floor
+#: src/Admin/PublishGuard.php:83
+msgid "“%s” was not published: publishing needs a confirmation that the data is ready. Open it, tick the confirmation and publish it there."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:98
+msgid "Published, but hidden on the site: an item above it is not published."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:104
+msgid "Not on the site (draft) – nobody sees it until you publish it."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:107 src/Admin/PublishGuard.php:206
+msgid "I confirm the data is ready to be public"
+msgstr ""
+
+#: src/Admin/PublishGuard.php:139
+msgid "The aerial view is not added."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:148
+msgid "The elevation view is not added."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:151
+msgid "The building has no outline on the aerial view of the estate."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:160
+msgid "The floor plan is not added."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:165
+msgid "The floor has no units yet."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:199
+msgid "Publish this item?"
+msgstr ""
+
+#: src/Admin/PublishGuard.php:200
+msgid "After publishing, it becomes visible to everyone on the site."
+msgstr ""
+
+#. translators: %s: list like “2 floors, 12 units”
+#: src/Admin/PublishGuard.php:202
+msgid "Together with what is below it: %s (the items that are published themselves)."
+msgstr ""
+
+#. translators: %s: name of the item above that is not published
+#: src/Admin/PublishGuard.php:204
+msgid "It will stay hidden anyway – “%s” above it is not published yet."
+msgstr ""
+
+#: src/Admin/PublishGuard.php:205
+msgid "Check before you publish – this looks unfinished:"
+msgstr ""
+
+#: src/Admin/PublishGuard.php:208
+msgid "Keep as draft"
+msgstr ""
+
+#. translators: %d: number of buildings
+#: src/Admin/PublishGuard.php:124 src/Admin/TrashWarning.php:32
+msgid "%d building"
+msgid_plural "%d buildings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of floors
+#: src/Admin/PublishGuard.php:128 src/Admin/TrashWarning.php:36
+msgid "%d floor"
+msgid_plural "%d floors"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of buildings
+#: src/Admin/PublishGuard.php:144
+msgid "%d building has no outline on the aerial view."
+msgid_plural "%d buildings have no outline on the aerial view."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of floors
+#: src/Admin/PublishGuard.php:156
+msgid "%d floor has no outline on the elevation."
+msgid_plural "%d floors have no outline on the elevation."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of units
+#: src/Admin/PublishGuard.php:168
+msgid "%d unit has no outline on the floor plan."
+msgid_plural "%d units have no outline on the floor plan."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/QuickEdit.php:70
+msgid "The status comes from the main unit."
+msgstr ""
+
+#: src/Admin/Settings.php:72 src/Admin/Settings.php:438
+msgid "Building Explorer settings"
+msgstr ""
+
+#: src/Admin/Settings.php:107 src/Language.php:78
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: src/Admin/Settings.php:124
+msgid "e.g. free, vacant"
+msgstr ""
+
+#: src/Admin/Settings.php:125
+msgid "e.g. booked, on hold"
+msgstr ""
+
+#: src/Admin/Settings.php:126
+msgid "e.g. contract signed"
+msgstr ""
+
+#: src/Admin/Settings.php:127
+msgid "e.g. withdrawn"
+msgstr ""
+
+#: src/Admin/Settings.php:128
+msgid "e.g. not for sale yet"
+msgstr ""
+
+#: src/Admin/Settings.php:130
+msgid "e.g. a name from your file"
+msgstr ""
+
+#. translators: %s: name of the setting that was not changed
+#: src/Admin/Settings.php:169
+msgid "\"%s\" was not switched on: the confirmation was missing."
+msgstr ""
+
+#. translators: %s: list of status names
+#: src/Admin/Settings.php:337
+msgid "These labels already belong to another status and were not saved: %s"
+msgstr ""
+
+#. translators: %s: list of status names
+#: src/Admin/Settings.php:342
+msgid "These names already belong to another status and were skipped: %s"
+msgstr ""
+
+#: src/Admin/Settings.php:389
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/Settings.php:396
+msgid "First steps"
+msgstr ""
+
+#: src/Admin/Settings.php:397
+msgid "General"
+msgstr ""
+
+#: src/Admin/Settings.php:398 src/Admin/Settings.php:886
+#: src/Admin/Settings.php:1873 assets/blocks/units/editor.js:168
+#: assets/blocks/units/editor.js:233 assets/blocks/viewer/editor.js:164
+#: assets/blocks/viewer/editor.js:245
+msgid "Statuses"
+msgstr ""
+
+#: src/Admin/Settings.php:400
+msgid "Color templates"
+msgstr ""
+
+#: src/Admin/Settings.php:402 src/Admin/Settings.php:1871
+#: assets/blocks/units/editor.js:246
+msgid "Units list"
+msgstr ""
+
+#: src/Admin/Settings.php:403 src/Admin/Settings.php:1872
+msgid "Unit card"
+msgstr ""
+
+#: src/Admin/Settings.php:404
+msgid "Import / export"
+msgstr ""
+
+#: src/Admin/Settings.php:405
+msgid "Advanced"
+msgstr ""
+
+#: src/Admin/Settings.php:406
+msgid "Pro version"
+msgstr ""
+
+#: src/Admin/Settings.php:428 src/Admin/Settings.php:1728
+#: assets/blocks/units/editor.js:222 assets/blocks/viewer/editor.js:258
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Settings.php:449
+msgid "Settings sections"
+msgstr ""
+
+#: src/Admin/Settings.php:486
+msgid "Everything from the plan is done – the steps come back here when something is missing."
+msgstr ""
+
+#: src/Admin/Settings.php:520
+msgid "Display"
+msgstr ""
+
+#: src/Admin/Settings.php:522
+msgid "Unit details"
+msgstr ""
+
+#: src/Admin/Settings.php:524 src/Admin/Settings.php:535
+msgid "Modal window"
+msgstr ""
+
+#: src/Admin/Settings.php:525 src/Admin/Settings.php:542
+msgid "Separate page"
+msgstr ""
+
+#: src/Admin/Settings.php:549
+msgid "Support the plugin"
+msgstr ""
+
+#: src/Admin/Settings.php:550
+msgid "Show a small Building Explorer icon in the corner of the plan, linking to the plugin site"
+msgstr ""
+
+#: src/Admin/Settings.php:551
+msgid "Off by default. Thank you if you turn it on – it helps others find the plugin."
+msgstr ""
+
+#: src/Admin/Settings.php:553
+msgid "Thank you!"
+msgstr ""
+
+#: src/Admin/Settings.php:553
+msgid "The small icon helps other developers find Building Explorer – and helps us keep improving it."
+msgstr ""
+
+#: src/Admin/Settings.php:560
+msgid "Films and 360° tours in the unit details"
+msgstr ""
+
+#: src/Admin/Settings.php:561
+msgid "A link in the “Video / 360° tour URL” field becomes a player in the unit details – for these services:"
+msgstr ""
+
+#: src/Admin/Settings.php:563
+msgid "(played without tracking cookies)"
+msgstr ""
+
+#: src/Admin/Settings.php:564
+msgid ", also unlisted videos"
+msgstr ""
+
+#: src/Admin/Settings.php:569
+msgid "The player loads only after the visitor clicks it – until then the page does not connect to the service. Links to other sites stay a normal link (unless you add the domain below)."
+msgstr ""
+
+#: src/Admin/Settings.php:573
+msgid "Embedded tours and videos"
+msgstr ""
+
+#: src/Admin/Settings.php:575
+msgid "Other trusted domains. One per line (e.g. your own tour hosting). Subdomains are included. Only https links are embedded."
+msgstr ""
+
+#: src/Admin/Settings.php:584
+msgid "Language and format"
+msgstr ""
+
+#: src/Admin/Settings.php:585
+msgid "Language"
+msgstr ""
+
+#: src/Admin/Settings.php:589
+msgid "Website language"
+msgstr ""
+
+#: src/Admin/Settings.php:589
+msgid "As in WordPress (site language)"
+msgstr ""
+
+#: src/Admin/Settings.php:603
+msgid "Applies only to Building Explorer texts (buttons, labels, filters, unit details). Content entered in the panel, such as names, descriptions etc., is shown as entered."
+msgstr ""
+
+#: src/Admin/Settings.php:614
+msgid "Thousands separator"
+msgstr ""
+
+#: src/Admin/Settings.php:615
+msgid "Space"
+msgstr ""
+
+#: src/Admin/Settings.php:615 src/Admin/Settings.php:620
+msgid "Dot"
+msgstr ""
+
+#: src/Admin/Settings.php:615 src/Admin/Settings.php:620
+msgid "Comma"
+msgstr ""
+
+#: src/Admin/Settings.php:615
+msgid "Apostrophe"
+msgstr ""
+
+#: src/Admin/Settings.php:615
+msgid "None"
+msgstr ""
+
+#: src/Admin/Settings.php:619
+msgid "Decimal separator"
+msgstr ""
+
+#: src/Admin/Settings.php:627
+msgid "Number format"
+msgstr ""
+
+#. translators: %s: example number in the default format of the website
+#. language, e.g. 548 250
+#: src/Admin/Settings.php:635 src/Admin/Settings.php:635
+msgid "As in the website language (%s)"
+msgstr ""
+
+#: src/Admin/Settings.php:644 src/Admin/Settings.php:1184
+#: src/Admin/Settings.php:1201
+msgid "Example:"
+msgstr ""
+
+#: src/Admin/Settings.php:661
+msgid "Unit enquiries"
+msgstr ""
+
+#: src/Admin/Settings.php:664
+msgid "The form was created in Contact Form 7 and set as the enquiry form. Enquiries go to the site administrator’s email – you can change the recipient in the form’s Mail tab."
+msgstr ""
+
+#: src/Admin/Settings.php:665
+msgid "Edit the form"
+msgstr ""
+
+#: src/Admin/Settings.php:668
+msgid "The form could not be created. Please create it in Contact Form 7 and choose it here."
+msgstr ""
+
+#: src/Admin/Settings.php:675
+msgid "Reserved units"
+msgstr ""
+
+#: src/Admin/Settings.php:676
+msgid "Show the button also for reserved units"
+msgstr ""
+
+#: src/Admin/Settings.php:677
+msgid "Off: a reserved unit has no button – visitors ask only about units that can be bought. On: they can ask e.g. to be told if the reservation falls through. Sold units never have the button."
+msgstr ""
+
+#: src/Admin/Settings.php:681
+msgid "Off"
+msgstr ""
+
+#: src/Admin/Settings.php:681
+msgid "On"
+msgstr ""
+
+#: src/Admin/Settings.php:687 src/Frontend/Contact.php:118
+msgid "Ask about this unit"
+msgstr ""
+
+#: src/Admin/Settings.php:697
+msgid "After “Ask about this unit”"
+msgstr ""
+
+#: src/Admin/Settings.php:700 src/Admin/Settings.php:714
+#: src/Admin/Settings.php:780 src/Admin/Settings.php:793
+msgid "Enquiry form"
+msgstr ""
+
+#: src/Admin/Settings.php:701 src/Admin/Settings.php:724
+#: src/Admin/Settings.php:731
+msgid "Contact text"
+msgstr ""
+
+#. translators: 1: e-mail address, 2: link to Settings › General
+#: src/Admin/Settings.php:751
+msgid "Sample text – the e-mail %1$s is the administration e-mail address of WordPress (%2$s). If enquiries should go elsewhere, change the address in the text above and save."
+msgstr ""
+
+#: src/Admin/Settings.php:753
+msgid "Settings › General"
+msgstr ""
+
+#: src/Admin/Settings.php:757
+msgid "Visitors see this text instead of a form – e.g. your phone number and e-mail address."
+msgstr ""
+
+#: src/Admin/Settings.php:759
+msgid "You can use in the text:"
+msgstr ""
+
+#: src/Admin/Settings.php:761
+msgid "<code>{unit}</code> – the unit name is put in its place, e.g. “A.1.3”"
+msgstr ""
+
+#: src/Admin/Settings.php:762
+msgid "<code>{link}</code> – a link to the unit page"
+msgstr ""
+
+#: src/Admin/Settings.php:764
+msgid "It also works inside links – an e-mail with a ready subject: <code>mailto:office@example.com?subject=Enquiry {unit}</code>"
+msgstr ""
+
+#: src/Admin/Settings.php:769
+msgid "I sell apartments on a real estate developer website. Next to every apartment, instead of a form, I show a short text inviting people to get in touch. My details: phone [write it], e-mail [write it], sales office [address and opening hours – or delete this]. Write this text: 2–3 short sentences, polite and to the point, without exclamation marks. Use exactly the tag {unit} (the name of the apartment) in it and make the e-mail address a mailto link with {unit} in its subject and {link} (the address of the apartment page) in its body. Give the result as HTML (a paragraph and links), without any other comments."
+msgstr ""
+
+#: src/Admin/Settings.php:771
+msgid "Help me write the contact text"
+msgstr ""
+
+#: src/Admin/Settings.php:773
+msgid "Paste the answer into the “Text” tab of the field above and save – the plugin replaces {unit} and {link} itself."
+msgstr ""
+
+#: src/Admin/Settings.php:782
+msgid "— No form (no “Ask” button) —"
+msgstr ""
+
+#: src/Admin/Settings.php:785
+msgid "%s (no bexp-unit field)"
+msgstr ""
+
+#: src/Admin/Settings.php:788
+msgid "Other form plugin – enter a shortcode"
+msgstr ""
+
+#: src/Admin/Settings.php:790
+msgid "This form has no bexp-unit field – enquiries will not say which unit they are about. Add the field (see the template below) or create a ready form."
+msgstr ""
+
+#: src/Admin/Settings.php:793
+msgid "Form shortcode"
+msgstr ""
+
+#: src/Admin/Settings.php:795
+msgid "Paste the shortcode from your form plugin – e.g. Contact Form 7, WPForms, Gravity Forms, Fluent Forms. Empty field = no button."
+msgstr ""
+
+#: src/Admin/Settings.php:800
+msgid "How it works on your website"
+msgstr ""
+
+#: src/Admin/Settings.php:802
+msgid "Unit details get the “Ask about this unit” button."
+msgstr ""
+
+#: src/Admin/Settings.php:803
+msgid "The button opens your form in a window – the unit name is filled in by itself."
+msgstr ""
+
+#: src/Admin/Settings.php:804
+msgid "Sold and unavailable units do not show the button."
+msgstr ""
+
+#: src/Admin/Settings.php:812
+msgid "This shortcode is not available – is the form plugin active? The button is hidden until it is."
+msgstr ""
+
+#: src/Admin/Settings.php:814
+msgid "This Contact Form 7 form does not exist (deleted?). Choose another form or create a ready one."
+msgstr ""
+
+#: src/Admin/Settings.php:817
+msgid "The form has no <code>[hidden bexp-unit]</code> field – enquiries will not say which unit they are about."
+msgstr ""
+
+#: src/Admin/Settings.php:820
+msgid "The form’s email has no <code>[bexp-unit]</code> tag – add it in the Mail tab, otherwise the unit is not in the email."
+msgstr ""
+
+#: src/Admin/Settings.php:823
+msgid "Edit the form in Contact Form 7"
+msgstr ""
+
+#: src/Admin/Settings.php:830
+msgid "Create a ready form for me"
+msgstr ""
+
+#: src/Admin/Settings.php:831
+msgid "A new Contact Form 7 form with name, email, phone, message, consent and the unit field – set here right away. Unsaved changes on this page are lost."
+msgstr ""
+
+#: src/Admin/Settings.php:837
+msgid "Tip"
+msgstr ""
+
+#: src/Admin/Settings.php:838
+msgid "With the free Contact Form 7 plugin active you can choose a form from a list or create a ready one with one click."
+msgstr ""
+
+#: src/Admin/Settings.php:840
+msgid "Find Contact Form 7"
+msgstr ""
+
+#: src/Admin/Settings.php:848
+msgid "Contact Form 7 template to copy"
+msgstr ""
+
+#: src/Admin/Settings.php:849
+msgid "For your own form: the hidden field <code>[hidden bexp-unit]</code> receives the unit name, location, price and link; put <code>[bexp-unit]</code> in the email body."
+msgstr ""
+
+#: src/Admin/Settings.php:852
+msgid "Form"
+msgstr ""
+
+#: src/Admin/Settings.php:853
+msgid "Email body (Mail tab)"
+msgstr ""
+
+#: src/Admin/Settings.php:863
+msgid "My WordPress website has a Contact Form 7 form. I need to add the hidden field [hidden bexp-unit] to it (another plugin fills in the name of the apartment by itself) and put the tag [bexp-unit] in the email body in the “Mail” tab. Explain to me step by step where to paste it in the Contact Form 7 form editor and how to send a test enquiry. I am not a programmer."
+msgstr ""
+
+#: src/Admin/Settings.php:863
+msgid "How to add the unit field to my Contact Form 7 form?"
+msgstr ""
+
+#: src/Admin/Settings.php:867
+msgid "Other form plugins (WPForms, Gravity Forms, Fluent Forms, Elementor…)"
+msgstr ""
+
+#: src/Admin/Settings.php:869
+msgid "Add a hidden field to the form."
+msgstr ""
+
+#: src/Admin/Settings.php:870
+msgid "Give it the field name <code>bexp-unit</code> or the CSS class <code>bexp-unit</code> (on the field or on its wrapper) – the plugin fills it in when the form opens."
+msgstr ""
+
+#: src/Admin/Settings.php:871
+msgid "Add that field to the notification email."
+msgstr ""
+
+#: src/Admin/Settings.php:872
+msgid "Paste the form shortcode above (option “Other form plugin”)."
+msgstr ""
+
+#: src/Admin/Settings.php:874
+msgid "Tested with Contact Form 7. With other plugins check one test enquiry before going live."
+msgstr ""
+
+#: src/Admin/Settings.php:875
+msgid "My WordPress website has a form made with [write the plugin: WPForms / Gravity Forms / Fluent Forms / Elementor]. I need to add a hidden field with the field name bexp-unit (or with the CSS class bexp-unit) – another plugin fills in the name of the apartment when the form opens – and add this field to the notification email. Then I need the shortcode of this form. Explain to me step by step how to do it in this plugin. I am not a programmer."
+msgstr ""
+
+#: src/Admin/Settings.php:875
+msgid "How to do it in my form plugin?"
+msgstr ""
+
+#: src/Admin/Settings.php:886
+msgid "Colors are used on the plan, in the list and in unit details. A hidden status is never shown on the site."
+msgstr ""
+
+#: src/Admin/Settings.php:892 src/Admin/Settings.php:943
+msgid "Own label"
+msgstr ""
+
+#: src/Admin/Settings.php:893 src/Admin/Settings.php:944
+msgid "Color"
+msgstr ""
+
+#: src/Admin/Settings.php:894 src/Admin/Settings.php:945
+#: src/Admin/Settings.php:1332
+msgid "Visible on plan"
+msgstr ""
+
+#: src/Admin/Settings.php:895 src/Admin/Settings.php:946
+msgid "Clickable"
+msgstr ""
+
+#: src/Admin/Settings.php:896 src/Admin/Settings.php:947
+msgid "Names in other systems"
+msgstr ""
+
+#: src/Admin/Settings.php:907
+msgid "Own label of the status “%s”"
+msgstr ""
+
+#. translators: %s: status name
+#: src/Admin/Settings.php:908
+msgid "Color of the status “%s”"
+msgstr ""
+
+#: src/Admin/Settings.php:920 src/Admin/Settings.php:924
+msgid "Remove “%s”"
+msgstr ""
+
+#: src/Admin/Settings.php:928
+msgid "Names of the status “%s” in other systems"
+msgstr ""
+
+#: src/Admin/Settings.php:941
+msgid "What the columns mean"
+msgstr ""
+
+#: src/Admin/Settings.php:943
+msgid "Your name instead of the default one, e.g. “Free” instead of “Available”. Empty = the default name."
+msgstr ""
+
+#: src/Admin/Settings.php:944
+msgid "The color of the status on the plan, in the list and in the unit details."
+msgstr ""
+
+#: src/Admin/Settings.php:945
+msgid "The outline of such a unit is drawn on the plan."
+msgstr ""
+
+#: src/Admin/Settings.php:946
+msgid "A click on the unit opens its details. Usually off for sold units."
+msgstr ""
+
+#: src/Admin/Settings.php:947
+msgid "How this status is called in your Excel file or sales system, e.g. “free” or “preliminary reservation”. Type the name and press Add – the import will then recognize it."
+msgstr ""
+
+#: src/Admin/Settings.php:950
+msgid "After changing an own label, the previous one is kept among the names in other systems – files exported earlier keep working."
+msgstr ""
+
+#. translators: %s: the statuses of the site, comma-separated
+#: src/Admin/Settings.php:961
+msgid "In my price list file (or in my sales system) the apartments have these status names: [paste all names from the status column]. My website has only these statuses: %s. Assign each of my names to one of them, according to what the name means for a client (whether the apartment can still be bought). Give the result as a list: status on the website – my names separated by commas. List the names you are not sure about separately, with a short question."
+msgstr ""
+
+#: src/Admin/Settings.php:965
+msgid "Which status should my names belong to?"
+msgstr ""
+
+#: src/Admin/Settings.php:967
+msgid "Enter the names in the “Names in other systems” column next to the right status (Add or Enter) and save."
+msgstr ""
+
+#: src/Admin/Settings.php:977 src/Admin/Settings.php:981
+#: src/Admin/Setup.php:313
+msgid "Prices on the site"
+msgstr ""
+
+#: src/Admin/Settings.php:982
+msgid "Show unit prices on the site"
+msgstr ""
+
+#: src/Admin/Settings.php:983
+msgid "Off by default: prices stay in the admin panel only. When you switch it on you confirm that you are responsible for the published data."
+msgstr ""
+
+#: src/Admin/Settings.php:984
+msgid "Prices are hidden everywhere on the site: plan, unit details, list, REST API."
+msgstr ""
+
+#: src/Admin/Settings.php:989
+msgid "Tip: check first, then publish"
+msgstr ""
+
+#: src/Admin/Settings.php:990
+msgid "Before visitors see the prices, check them on a draft: keep the page with the plan unpublished, switch prices on and look at it in the preview. Do the prices, prices per m² and promotions match your price list? Only then publish the page."
+msgstr ""
+
+#: src/Admin/Settings.php:991
+msgid "If the page with the plan is already published, the prices appear on it as soon as you save."
+msgstr ""
+
+#: src/Admin/Settings.php:996
+msgid "I am a real estate developer and I sell apartments in [write the country]. On my WordPress website I show apartment prices, promotional prices, the lowest price in the 30 days before a promotion and the price history. Explain to me in simple words which rules in my country apply to showing apartment prices on a developer's website (e.g. price transparency, price per m², the lowest price before a reduction), what I must show, what I do not have to show and what to watch out for with promotions. Say clearly that this is not legal advice and what is worth checking with a lawyer. I am not a lawyer."
+msgstr ""
+
+#: src/Admin/Settings.php:996
+msgid "Which prices do I have to show on the website?"
+msgstr ""
+
+#: src/Admin/Settings.php:1000 src/Admin/Settings.php:1002
+msgid "Price history on the site"
+msgstr ""
+
+#: src/Admin/Settings.php:1003
+msgid "Show the price history of units on the site"
+msgstr ""
+
+#: src/Admin/Settings.php:1004
+msgid "Adds the “Price history” column to the unit list – its icon opens a window with the price changes of the unit (date, price, price per m²). Hidden prices of sold units stay hidden. You can switch the column off in Settings › Units list."
+msgstr ""
+
+#: src/Admin/Settings.php:1008 src/Admin/Settings.php:1010
+msgid "Sales currency"
+msgstr ""
+
+#: src/Admin/Settings.php:1016
+msgid "Used for all unit prices. Changing it is recorded in the price history of every unit."
+msgstr ""
+
+#: src/Admin/Settings.php:1020
+msgid "Prices of sold units"
+msgstr ""
+
+#: src/Admin/Settings.php:1021
+msgid "Hide prices of sold units on the site"
+msgstr ""
+
+#: src/Admin/Settings.php:1022
+msgid "Applies everywhere on the site: unit details and unit page, list, plan tooltips, accessory unit prices and the REST API. Prices stay in the admin panel and in the price history."
+msgstr ""
+
+#: src/Admin/Settings.php:1028 src/Admin/Settings.php:1031
+msgid "Lowest price in 30 days"
+msgstr ""
+
+#: src/Admin/Settings.php:1033
+msgid "Do not show"
+msgstr ""
+
+#: src/Admin/Settings.php:1034
+msgid "Only next to a reduced price (EU minimum)"
+msgstr ""
+
+#: src/Admin/Settings.php:1035
+msgid "Always next to the price"
+msgstr ""
+
+#: src/Admin/Settings.php:1037
+msgid "An (i) next to the price – in the unit details, on the unit page and in the list. With a reduced price: the lowest price in the 30 days before the reduction (from the price history; the field in the unit overrides it; without history – the regular price). “Always”: units without a reduction show the lowest price in the last 30 days. EU rules require it only with a price reduction – check the rules of your country."
+msgstr ""
+
+#: src/Admin/Settings.php:1050 templates/units-list.php:52
+msgid "Filters"
+msgstr ""
+
+#: src/Admin/Settings.php:1074
+msgid "Storey format"
+msgstr ""
+
+#: src/Admin/Settings.php:1074
+msgid "Storey format – also in the storey filter"
+msgstr ""
+
+#: src/Admin/Settings.php:1075
+msgid "Number – 1, 0, -1"
+msgstr ""
+
+#: src/Admin/Settings.php:1084
+msgid "Select all"
+msgstr ""
+
+#: src/Admin/Settings.php:1086
+msgid "Deselect all"
+msgstr ""
+
+#: src/Admin/Settings.php:1091
+msgid "without this column the name stays for screen readers and a click on the row still opens the unit."
+msgstr ""
+
+#: src/Admin/Settings.php:1104 assets/blocks/units/editor.js:74
+#: assets/blocks/units/editor.js:187 assets/blocks/viewer/editor.js:74
+#: assets/blocks/viewer/editor.js:183
+msgid "Default sorting"
+msgstr ""
+
+#: src/Admin/Settings.php:1112 assets/blocks/units/editor.js:101
+#: assets/blocks/units/editor.js:175 assets/blocks/viewer/editor.js:101
+#: assets/blocks/viewer/editor.js:171
+msgid "Type selected by default"
+msgstr ""
+
+#: src/Admin/Settings.php:1121 assets/blocks/units/editor.js:84
+#: assets/blocks/units/editor.js:179 assets/blocks/viewer/editor.js:84
+#: assets/blocks/viewer/editor.js:175
+msgid "Status selected by default"
+msgstr ""
+
+#: src/Admin/Settings.php:1129 src/Admin/Settings.php:1131
+#: assets/blocks/units/editor.js:22 assets/blocks/units/editor.js:164
+#: assets/blocks/viewer/editor.js:22 assets/blocks/viewer/editor.js:160
+msgid "Splitting the list"
+msgstr ""
+
+#: src/Admin/Settings.php:1137 assets/blocks/units/editor.js:28
+#: assets/blocks/units/editor.js:164 assets/blocks/viewer/editor.js:28
+#: assets/blocks/viewer/editor.js:160
+msgid "Units per page"
+msgstr ""
+
+#: src/Admin/Settings.php:1139
+msgid "How many units are shown at first and on each page (or added by “Show more”). Only these are in the page HTML – the page loads faster with long lists."
+msgstr ""
+
+#: src/Admin/Settings.php:1142
+msgid "The list below the plan follows the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:1143
+msgid "On: the list shows only the units of the building or floor open on the plan. Off: the list always shows all units, with the Building and Storey filters."
+msgstr ""
+
+#: src/Admin/Settings.php:1146
+msgid "Show the “Copy link to results” button"
+msgstr ""
+
+#: src/Admin/Settings.php:1147
+msgid "The button appears when a visitor filters the list. The filters are kept in the page address also without it."
+msgstr ""
+
+#: src/Admin/Settings.php:1149
+msgid "Default for every list; a block or shortcode can set its own."
+msgstr ""
+
+#: src/Admin/Settings.php:1168
+msgid "URLs"
+msgstr ""
+
+#: src/Admin/Settings.php:1173
+msgid "Unit base"
+msgstr ""
+
+#: src/Admin/Settings.php:1183
+msgid "Every unit has its own page on your site (with photos, the plan and the enquiry button). Its address is made of this word and the name of the unit."
+msgstr ""
+
+#: src/Admin/Settings.php:1186
+msgid "<strong>You do not have to change anything</strong> – the default word works. Change it only if you want a different one, e.g. “apartments” or “offer”."
+msgstr ""
+
+#: src/Admin/Settings.php:1187
+msgid "Best set it once, before you share the links. After a change, old links to unit pages (sent to clients or found in Google) may stop working."
+msgstr ""
+
+#: src/Admin/Settings.php:1188
+msgid "Do not use a word that is already the address of another page on your site."
+msgstr ""
+
+#: src/Admin/Settings.php:1195
+msgid "Plan and unit address"
+msgstr ""
+
+#: src/Admin/Settings.php:1200
+msgid "When a visitor clicks a building, floor or unit on the plan, an ending is added to the page address. Thanks to it, a link copied from the browser opens the plan in the same place – e.g. a specific apartment."
+msgstr ""
+
+#: src/Admin/Settings.php:1204
+msgid "<strong>The word before the number</strong> is what you set here – e.g. “plan” or “apartment” instead of “bexp”. Only lowercase letters, digits and hyphens."
+msgstr ""
+
+#: src/Admin/Settings.php:1205
+msgid "<strong>The number</strong> is set by the plugin itself (it is the number of the building, floor or unit in WordPress) – you do not change it."
+msgstr ""
+
+#: src/Admin/Settings.php:1206
+msgid "Links with “bexp” sent earlier keep working after a change."
+msgstr ""
+
+#: src/Admin/Settings.php:1215
+msgid "Plugins that speed up the site"
+msgstr ""
+
+#: src/Admin/Settings.php:1219
+msgid "Does the plan not react to clicks or show old prices?"
+msgstr ""
+
+#: src/Admin/Settings.php:1220
+msgid "Plugins that speed up the site (WP Rocket, LiteSpeed Cache, Autoptimize, W3 Total Cache, SiteGround Optimizer, Cloudflare) can delay or combine scripts and keep old copies of pages. Then the plan may not react to clicks, the list may not filter, or the site may show old prices and statuses."
+msgstr ""
+
+#: src/Admin/Settings.php:1221
+msgid "What usually helps:"
+msgstr ""
+
+#. translators: %s: the plugin folder
+#: src/Admin/Settings.php:1225
+msgid "in the speed-up plugin, exclude scripts from the folder %s from delaying and combining,"
+msgstr ""
+
+#: src/Admin/Settings.php:1227
+msgid "clear the cache in that plugin after a bigger change of prices or statuses."
+msgstr ""
+
+#: src/Admin/Settings.php:1232
+msgid "My WordPress website uses a plugin that speeds up the site: [write its name: WP Rocket / LiteSpeed Cache / Autoptimize / W3 Total Cache / SiteGround Optimizer / Cloudflare]. I also have the Building Explorer plugin with an interactive plan of apartments (shortcode [building_explorer]). With the optimization turned on, the plan [describe: does not react to clicks / the list does not filter / shows old prices or statuses]. Explain to me step by step how to exclude the scripts from the folder wp-content/plugins/building-explorer/ from delaying and combining in this plugin, and how to clear its cache after I change prices. I am not a programmer."
+msgstr ""
+
+#: src/Admin/Settings.php:1232
+msgid "How to set it up in my speed-up plugin?"
+msgstr ""
+
+#: src/Admin/Settings.php:1236
+msgid "Uninstall"
+msgstr ""
+
+#: src/Admin/Settings.php:1246
+msgid "Saved: the data will be deleted together with the plugin."
+msgstr ""
+
+#: src/Admin/Settings.php:1246
+msgid "Saved: the data will be kept when the plugin is deleted."
+msgstr ""
+
+#: src/Admin/Settings.php:1250
+msgid "When you delete the plugin, all estates, buildings, floors, units and price history will be deleted too."
+msgstr ""
+
+#: src/Admin/Settings.php:1250
+msgid "When you delete the plugin, your estates, buildings, floors, units and price history stay in the database – after installing it again everything is back."
+msgstr ""
+
+#: src/Admin/Settings.php:1255
+msgid "Deactivating the plugin never deletes anything – this concerns only deleting it in Plugins."
+msgstr ""
+
+#: src/Admin/Settings.php:1256
+msgid "Go to installed plugins"
+msgstr ""
+
+#: src/Admin/Settings.php:1260
+msgid "Keep the data when the plugin is deleted?"
+msgstr ""
+
+#: src/Admin/Settings.php:1260
+msgid "Keep the data"
+msgstr ""
+
+#: src/Admin/Settings.php:1262
+msgid "Are you sure? When you delete the plugin, all estates, buildings, floors, units and price history will be deleted for good. This cannot be undone."
+msgstr ""
+
+#: src/Admin/Settings.php:1262
+msgid "Delete the data together with the plugin"
+msgstr ""
+
+#: src/Admin/Settings.php:1272
+msgid "No changes to save"
+msgstr ""
+
+#: src/Admin/Settings.php:1272
+msgid "You have unsaved changes"
+msgstr ""
+
+#: src/Admin/Settings.php:1276
+msgid "Tick the box above to confirm."
+msgstr ""
+
+#: src/Admin/Settings.php:1282
+msgid "Confirm"
+msgstr ""
+
+#: src/Admin/Settings.php:1338
+msgid "On the plan – the outline of the unit"
+msgstr ""
+
+#: src/Admin/Settings.php:1340
+msgid "In the tooltip – a row with the number of units"
+msgstr ""
+
+#: src/Admin/Settings.php:1375 src/Admin/Setup.php:316
+msgid "Settings › Prices"
+msgstr ""
+
+#. translators: %s: link to the Prices tab of the settings.
+#: src/Admin/Settings.php:1377
+msgid "Prices are turned off on the site (%s). Here they are greyed out, only so you can set their look."
+msgstr ""
+
+#: src/Admin/Settings.php:1405 src/Admin/Settings.php:1465 src/Fields.php:85
+#: src/Fields.php:299 src/Frontend/UnitsList.php:555
+#: src/Frontend/UnitsList.php:577 src/UnitData.php:347
+#: templates/units-list.php:26 templates/units-list.php:109
+msgid "Completion"
+msgstr ""
+
+#: src/Admin/Settings.php:1436 src/Admin/Settings.php:1442
+msgid "Preview"
+msgstr ""
+
+#: src/Admin/Settings.php:1445 src/Admin/Settings.php:1896
+msgid "Sample estate – the global settings apply everywhere the plugin is shown"
+msgstr ""
+
+#: src/Admin/Settings.php:1448 src/Admin/Settings.php:1450
+#: src/Admin/Settings.php:1900 src/Admin/Settings.php:1902
+msgid "Enlarge the preview"
+msgstr ""
+
+#: src/Admin/Settings.php:1463 src/Fields.php:370
+#: src/Frontend/UnitsList.php:553 src/UnitData.php:444
+#: templates/units-list.php:107
+msgid "Features"
+msgstr ""
+
+#: src/Admin/Settings.php:1464 src/Fields.php:284
+#: src/Frontend/UnitsList.php:554 src/Sample.php:209 src/UnitData.php:344
+#: templates/units-list.php:108
+msgid "Exposure"
+msgstr ""
+
+#: src/Admin/Settings.php:1469 src/Frontend/UnitsList.php:559
+#: templates/units-list.php:163
+msgid "Promotions"
+msgstr ""
+
+#: src/Admin/Settings.php:1469 templates/units-list.php:167
+msgid "Only promotions"
+msgstr ""
+
+#: src/Admin/Settings.php:1475 src/Frontend/UnitsList.php:101
+msgid "Copy link to these results"
+msgstr ""
+
+#: src/Admin/Settings.php:1476 templates/units-list.php:192
+msgid "Clear filters"
+msgstr ""
+
+#. translators: %d: number of units
+#: src/Admin/Settings.php:1481 src/Admin/Settings.php:1481
+#: src/Frontend/UnitsList.php:71
+msgid "Units: %d"
+msgstr ""
+
+#: src/Admin/Settings.php:1484 src/Frontend/UnitsList.php:560
+#: templates/units-list.php:206
+msgid "Sort by"
+msgstr ""
+
+#: src/Admin/Settings.php:1485 src/Frontend/UnitsList.php:195
+msgid "Price: lowest first"
+msgstr ""
+
+#: src/Admin/Settings.php:1503 src/Appearance.php:147 src/Appearance.php:163
+#: src/Fields.php:240 src/UnitData.php:175
+msgid "Promotion"
+msgstr ""
+
+#: src/Admin/Settings.php:1519
+msgid "No units match the default filters."
+msgstr ""
+
+#: src/Admin/Settings.php:1524 templates/units-list.php:289
+msgid "Show more"
+msgstr ""
+
+#: src/Admin/Settings.php:1579 src/Admin/Settings.php:1819
+#: src/Admin/Settings.php:1821
+msgid "Template"
+msgstr ""
+
+#: src/Admin/Settings.php:1598
+msgid "Hide the dots"
+msgstr ""
+
+#: src/Admin/Settings.php:1599
+msgid "Show the dots"
+msgstr ""
+
+#: src/Admin/Settings.php:1601
+msgid "Dots on the preview"
+msgstr ""
+
+#: src/Admin/Settings.php:1607
+msgid "Show / hide the dots of the setting windows"
+msgstr ""
+
+#: src/Admin/Settings.php:1617
+msgid "Show the colors of single elements (dots on the preview)"
+msgstr ""
+
+#: src/Admin/Settings.php:1643
+msgid "How to put the plan on your website"
+msgstr ""
+
+#: src/Admin/Settings.php:1649
+msgid "WordPress editor (blocks)"
+msgstr ""
+
+#: src/Admin/Settings.php:1650
+msgid "Edit the page, click + and add the “Building Explorer” block. Choose the estate or building in the block settings on the right."
+msgstr ""
+
+#: src/Admin/Settings.php:1654
+msgid "Elementor, Divi or another page builder"
+msgstr ""
+
+#: src/Admin/Settings.php:1655
+msgid "Add a “Shortcode” element and paste the code of your estate or building:"
+msgstr ""
+
+#: src/Admin/Settings.php:1664
+msgid "Plan with list"
+msgstr ""
+
+#: src/Admin/Settings.php:1665
+msgid "Plan only"
+msgstr ""
+
+#: src/Admin/Settings.php:1666
+msgid "List only"
+msgstr ""
+
+#: src/Admin/Settings.php:1683
+msgid "Good to know"
+msgstr ""
+
+#. translators: %s: the shortcode parameter list="1"
+#: src/Admin/Settings.php:1687
+msgid "The %s parameter adds the list of units below the plan. Remove it from the code if you want the plan alone."
+msgstr ""
+
+#: src/Admin/Settings.php:1689
+msgid "Then set this page as the “Investment page” of the estate or building – the unit pages will link back to it."
+msgstr ""
+
+#: src/Admin/Settings.php:1690
+msgid "In the block editor you will also find separate blocks: the plan and the list of units alone."
+msgstr ""
+
+#: src/Admin/Settings.php:1695
+msgid "My WordPress website is built with [write the page builder: Elementor / Divi / WPBakery / Beaver Builder / Bricks / the theme builder]. I need to put a shortcode like [building_explorer id=\"123\" list=\"1\"] on a page – it shows an interactive plan of apartments with a list. Explain to me step by step how to add a shortcode element in this page builder, how to make the section full width so the plan has enough room, and how to check it on a phone. I am not a programmer."
+msgstr ""
+
+#: src/Admin/Settings.php:1695
+msgid "How to add it in my page builder?"
+msgstr ""
+
+#. translators: %s: template name
+#: src/Admin/Settings.php:1801
+msgid "The colors and the units list setup (filters, columns, sorting, splitting) will be replaced with the template “%s”. Continue?"
+msgstr ""
+
+#: src/Admin/Settings.php:1803
+msgid "Restore the template value"
+msgstr ""
+
+#: src/Admin/Settings.php:1803
+msgid "Saved"
+msgstr ""
+
+#: src/Admin/Settings.php:1803
+msgid "Not saved – use “Save changes”."
+msgstr ""
+
+#: src/Admin/Settings.php:1811
+msgid "I have a real estate developer website: [write the address of the website]. The colors of my brand: [write the color codes or describe them, e.g. navy blue and gold]. On the website I have an interactive plan of apartments with a list of units. Suggest colors as HEX codes for: the leading color (buttons, active elements), strong text (titles), secondary text, borders and lines, the background of buttons, and the color of the unit outlines on the floor plan (clearly visible on a light drawing). Text must have good contrast with its background (at least 4.5:1 according to WCAG AA). Give the result in a table: name – HEX code – where to use it."
+msgstr ""
+
+#: src/Admin/Settings.php:1813
+msgid "Match the colors to my brand"
+msgstr ""
+
+#: src/Admin/Settings.php:1815
+msgid "You enter the colors at the color dots on the previews in the Plan, Units list and Unit card tabs."
+msgstr ""
+
+#. translators: 1: number of filters, 2: number of columns
+#: src/Admin/Settings.php:1844
+msgid "Filters: %1$d · columns: %2$d"
+msgstr ""
+
+#: src/Admin/Settings.php:1856
+msgid "Restore the colors and the units list setup of this template? Your changes will be lost."
+msgstr ""
+
+#: src/Admin/Settings.php:1856
+msgid "Restore the template"
+msgstr ""
+
+#. translators: 1: link to the Plan tab, 2: link to the Units list tab, 3: link
+#. to the Unit card tab, 4: link to the Statuses tab
+#: src/Admin/Settings.php:1869
+msgid "Detailed color and display options are in the next tabs: %1$s, %2$s, %3$s and %4$s."
+msgstr ""
+
+#: src/Admin/Settings.php:1890
+msgid "Preview and colors"
+msgstr ""
+
+#: src/Admin/Settings.php:1910 src/Appearance.php:97
+msgid "Appearance preview"
+msgstr ""
+
+#: src/Admin/Settings.php:1914
+msgid "Loading the preview…"
+msgstr ""
+
+#: src/Admin/Settings.php:1936 src/Appearance.php:150
+msgid "Accent"
+msgstr ""
+
+#: src/Admin/Settings.php:1936
+msgid "Buttons, ticked boxes, the current page and floor."
+msgstr ""
+
+#: src/Admin/Settings.php:1937 src/Appearance.php:151
+msgid "Main text"
+msgstr ""
+
+#: src/Admin/Settings.php:1937
+msgid "Names, values, prices."
+msgstr ""
+
+#: src/Admin/Settings.php:1938 src/Appearance.php:152
+msgid "Secondary text"
+msgstr ""
+
+#: src/Admin/Settings.php:1938
+msgid "Labels, notes, links."
+msgstr ""
+
+#: src/Admin/Settings.php:1939
+msgid "Background"
+msgstr ""
+
+#: src/Admin/Settings.php:1939
+msgid "Fields, buttons, windows."
+msgstr ""
+
+#: src/Admin/Settings.php:1940
+msgid "Panels background"
+msgstr ""
+
+#: src/Admin/Settings.php:1940
+msgid "Filters panel, price box."
+msgstr ""
+
+#: src/Admin/Settings.php:1941
+msgid "Lines"
+msgstr ""
+
+#: src/Admin/Settings.php:1941
+msgid "Borders and dividing lines."
+msgstr ""
+
+#: src/Admin/Settings.php:1950
+msgid "Changing it changes every element of this color too (except those changed one by one under “More options”)."
+msgstr ""
+
+#: src/Admin/Settings.php:1984
+msgid "Main colors – each one changes all elements of that color:"
+msgstr ""
+
+#: src/Admin/Settings.php:1989
+msgid "More options: colors of single elements (%d)"
+msgstr ""
+
+#. translators: %d: number of colors
+#: src/Admin/Settings.php:1990
+msgid "Click a dot on the preview or a name below:"
+msgstr ""
+
+#: src/Admin/Settings.php:2003
+msgid "Some colors differ from the template. “↺” next to a color restores the value of the template."
+msgstr ""
+
+#: src/Admin/Settings.php:2026
+msgid "Not used here – these areas are colored by availability / status (their highlight window)."
+msgstr ""
+
+#: src/Admin/Settings.php:2046
+msgid "The look and behaviour of the interactive plan. The preview shows changes live; they are applied on the site after saving."
+msgstr ""
+
+#: src/Admin/Settings.php:2071 src/Admin/Settings.php:2102
+#: src/Admin/Settings.php:2116
+msgid "Left"
+msgstr ""
+
+#: src/Admin/Settings.php:2071 src/Admin/Settings.php:2116
+msgid "Right"
+msgstr ""
+
+#: src/Admin/Settings.php:2073
+msgid "Floor navigation"
+msgstr ""
+
+#: src/Admin/Settings.php:2075 src/Admin/Settings.php:2096
+#: src/Admin/Settings.php:2110
+msgid "Look"
+msgstr ""
+
+#: src/Admin/Settings.php:2076
+msgid "Buttons"
+msgstr ""
+
+#: src/Admin/Settings.php:2076
+msgid "“Floor up” / “Floor down” above the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2077
+msgid "Dots"
+msgstr ""
+
+#: src/Admin/Settings.php:2077
+msgid "A row of dots on the side of the image, the floor name on hover"
+msgstr ""
+
+#: src/Admin/Settings.php:2078
+msgid "Elevator"
+msgstr ""
+
+#: src/Admin/Settings.php:2078
+msgid "A column of floor numbers – a click jumps to the floor"
+msgstr ""
+
+#: src/Admin/Settings.php:2079
+msgid "Tabs"
+msgstr ""
+
+#: src/Admin/Settings.php:2079
+msgid "A row of floor names at the top"
+msgstr ""
+
+#: src/Admin/Settings.php:2080
+msgid "Drop-down"
+msgstr ""
+
+#: src/Admin/Settings.php:2080
+msgid "One field with all floors"
+msgstr ""
+
+#: src/Admin/Settings.php:2085
+msgid "Side"
+msgstr ""
+
+#: src/Admin/Settings.php:2086
+msgid "Height"
+msgstr ""
+
+#: src/Admin/Settings.php:2086
+msgid "Top"
+msgstr ""
+
+#: src/Admin/Settings.php:2086
+msgid "Middle"
+msgstr ""
+
+#: src/Admin/Settings.php:2086
+msgid "Bottom"
+msgstr ""
+
+#: src/Admin/Settings.php:2088
+msgid "Size"
+msgstr ""
+
+#: src/Admin/Settings.php:2088 src/Admin/Settings.php:2104
+msgid "Small"
+msgstr ""
+
+#: src/Admin/Settings.php:2088 src/Admin/Settings.php:2104
+msgid "Medium"
+msgstr ""
+
+#: src/Admin/Settings.php:2088 src/Admin/Settings.php:2104
+msgid "Large"
+msgstr ""
+
+#: src/Admin/Settings.php:2090
+msgid "Shape of the dots"
+msgstr ""
+
+#: src/Admin/Settings.php:2094
+msgid "Top navigation"
+msgstr ""
+
+#: src/Admin/Settings.php:2097 src/Admin/Settings.php:2111
+msgid "Panel"
+msgstr ""
+
+#: src/Admin/Settings.php:2097
+msgid "Back button, breadcrumbs and name in the corner of the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2098
+msgid "Bar"
+msgstr ""
+
+#: src/Admin/Settings.php:2098
+msgid "One line across the whole width of the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2099
+msgid "Compact"
+msgstr ""
+
+#: src/Admin/Settings.php:2099
+msgid "Only “‹ Building A” and the current name"
+msgstr ""
+
+#: src/Admin/Settings.php:2100
+msgid "Above the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2100
+msgid "A heading above the image – nothing covers the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2102 src/Admin/Settings.php:2116
+msgid "Alignment"
+msgstr ""
+
+#: src/Admin/Settings.php:2102 src/Admin/Settings.php:2116
+msgid "Center"
+msgstr ""
+
+#: src/Admin/Settings.php:2102
+msgid "Full width"
+msgstr ""
+
+#: src/Admin/Settings.php:2103
+msgid "Shape (navigation, floors, legend)"
+msgstr ""
+
+#: src/Admin/Settings.php:2103
+msgid "Sharp corners"
+msgstr ""
+
+#: src/Admin/Settings.php:2103
+msgid "Rounded"
+msgstr ""
+
+#: src/Admin/Settings.php:2103
+msgid "Pills"
+msgstr ""
+
+#: src/Admin/Settings.php:2104
+msgid "Size (navigation and legend)"
+msgstr ""
+
+#: src/Admin/Settings.php:2107
+msgid "Availability legend"
+msgstr ""
+
+#: src/Admin/Settings.php:2108
+msgid "The legend shows where the areas have colors: units on the floor plan. Buildings and floors get it only with “Color by availability” switched on in their windows."
+msgstr ""
+
+#: src/Admin/Settings.php:2111
+msgid "All statuses in one panel on the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2112
+msgid "Badges"
+msgstr ""
+
+#: src/Admin/Settings.php:2112
+msgid "Every status as its own badge"
+msgstr ""
+
+#: src/Admin/Settings.php:2113
+msgid "Statuses one under another"
+msgstr ""
+
+#: src/Admin/Settings.php:2114
+msgid "Below the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2114
+msgid "Under the image – nothing covers the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2135
+msgid "estate view"
+msgstr ""
+
+#: src/Admin/Settings.php:2135 src/Admin/Settings.php:2136
+msgid "Color by availability"
+msgstr ""
+
+#: src/Admin/Settings.php:2136
+msgid "building view"
+msgstr ""
+
+#: src/Admin/Settings.php:2137 src/Admin/Setup.php:266 src/PostTypes.php:164
+#: src/PostTypes.php:173
+msgid "Units"
+msgstr ""
+
+#: src/Admin/Settings.php:2137
+msgid "floor plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2137
+msgid "Color by status"
+msgstr ""
+
+#: src/Admin/Settings.php:2139
+msgid "Highlight on the plan"
+msgstr ""
+
+#: src/Admin/Settings.php:2159
+msgid "Color and tooltip"
+msgstr ""
+
+#: src/Admin/Settings.php:2161
+msgid "Off – one plan color for all buildings"
+msgstr ""
+
+#: src/Admin/Settings.php:2161
+msgid "Off – one plan color for all floors"
+msgstr ""
+
+#: src/Admin/Settings.php:2161
+msgid "Off – one plan color for all units"
+msgstr ""
+
+#: src/Admin/Settings.php:2166
+msgid "Availability in the tooltip"
+msgstr ""
+
+#: src/Admin/Settings.php:2166
+msgid "e.g. “Available: 3 of 10”"
+msgstr ""
+
+#: src/Admin/Settings.php:2173
+msgid "Fill"
+msgstr ""
+
+#: src/Admin/Settings.php:2175
+msgid "Always visible"
+msgstr ""
+
+#: src/Admin/Settings.php:2175
+msgid "Off – the area shows only on hover"
+msgstr ""
+
+#: src/Admin/Settings.php:2179
+msgid "Opacity"
+msgstr ""
+
+#: src/Admin/Settings.php:2184
+msgid "only on hover"
+msgstr ""
+
+#: src/Admin/Settings.php:2187
+msgid "On hover"
+msgstr ""
+
+#: src/Admin/Settings.php:2222 templates/unit-details.php:287
+msgid "Finish options"
+msgstr ""
+
+#: src/Admin/Settings.php:2227
+msgid "Show finish options in the unit card"
+msgstr ""
+
+#: src/Admin/Settings.php:2229
+msgid "Finish standards assigned to the unit or its building (cards with the extra charge and the estimated price). Off – the section is hidden in the unit window and on the unit page; the standards stay in the admin."
+msgstr ""
+
+#: src/Admin/Settings.php:2232 src/Fields.php:61 src/Fields.php:143
+#: src/Fields.php:402 src/PostTypes.php:208 src/PostTypes.php:216
+msgid "Salespeople"
+msgstr ""
+
+#: src/Admin/Settings.php:2237
+msgid "Show the salespeople in the unit card"
+msgstr ""
+
+#: src/Admin/Settings.php:2239
+msgid "Contact cards (photo, name, position, phone, e-mail) of the salespeople assigned to the unit, its building or its estate. Off – the section is hidden everywhere."
+msgstr ""
+
+#: src/Admin/Settings.php:72
+msgctxt "settings menu"
+msgid "Start"
+msgstr ""
+
+#: src/Admin/Settings.php:401 src/Admin/Settings.php:1870
+msgctxt "settings tab"
+msgid "Plan"
+msgstr ""
+
+#: src/Admin/Settings.php:430
+msgctxt "settings menu"
+msgid "Other"
+msgstr ""
+
+#: src/Admin/Settings.php:451 src/Admin/Settings.php:463
+msgctxt "settings tab"
+msgid "Start"
+msgstr ""
+
+#: src/Admin/Settings.php:922
+msgctxt "status names"
+msgid "Own"
+msgstr ""
+
+#: src/Admin/Settings.php:1608
+msgctxt "preview bar button: dots of the setting windows"
+msgid "Options"
+msgstr ""
+
+#: src/Admin/Settings.php:1618
+msgctxt "preview bar button: colors of single elements"
+msgid "Colors"
+msgstr ""
+
+#: src/Admin/Settings.php:2090
+msgctxt "dot shape"
+msgid "Round"
+msgstr ""
+
+#: src/Admin/Settings.php:2090
+msgctxt "dot shape"
+msgid "Square"
+msgstr ""
+
+#: src/Admin/Settings.php:2198 src/Admin/Settings.php:2203
+msgctxt "outline"
+msgid "None"
+msgstr ""
+
+#: src/Admin/Settings.php:2199 src/Admin/Settings.php:2203
+msgctxt "outline"
+msgid "Thin"
+msgstr ""
+
+#: src/Admin/Settings.php:2200 src/Admin/Settings.php:2203
+msgctxt "outline"
+msgid "Normal"
+msgstr ""
+
+#. translators: %d: number of further items
+#: src/Admin/Setup.php:123 src/Admin/Setup.php:223 src/Admin/Setup.php:444
+msgid "and %d more"
+msgstr ""
+
+#. translators: %s: estate name
+#: src/Admin/Setup.php:201
+msgid "%s: add a view of the estate from above"
+msgstr ""
+
+#. translators: %s: building name
+#: src/Admin/Setup.php:203
+msgid "%s: add a picture of the front of the building"
+msgstr ""
+
+#. translators: %s: floor name
+#: src/Admin/Setup.php:205
+msgid "%s: add the floor plan"
+msgstr ""
+
+#: src/Admin/Setup.php:207
+msgid "Add the picture"
+msgstr ""
+
+#. translators: 1: estate name, 2: names of buildings
+#: src/Admin/Setup.php:227
+msgid "%1$s: on the view of the estate, draw the area for: %2$s"
+msgstr ""
+
+#. translators: 1: building name, 2: names of floors
+#: src/Admin/Setup.php:229
+msgid "%1$s: on the picture of the building, draw the area for: %2$s"
+msgstr ""
+
+#. translators: 1: floor name, 2: names of units
+#: src/Admin/Setup.php:231
+msgid "%1$s: on the floor plan, draw the area for: %2$s"
+msgstr ""
+
+#: src/Admin/Setup.php:257
+msgid "Images of the plans"
+msgstr ""
+
+#. translators: %d: number of images
+#: src/Admin/Setup.php:260
+msgid "Missing pictures: %d"
+msgstr ""
+
+#. translators: %d: number of images
+#: src/Admin/Setup.php:260
+msgid "All added: %d"
+msgstr ""
+
+#. translators: %d: number of units
+#: src/Admin/Setup.php:269
+msgid "Units added: %d"
+msgstr ""
+
+#. translators: %d: number of units
+#: src/Admin/Setup.php:269
+msgid "No units yet"
+msgstr ""
+
+#. translators: %s: storey name
+#: src/Admin/Setup.php:271
+msgid "%s › Add several units"
+msgstr ""
+
+#. translators: %s: storey name
+#: src/Admin/Setup.php:271
+msgid "Edit a floor › Add several units"
+msgstr ""
+
+#: src/Admin/Setup.php:278
+msgid "Show them"
+msgstr ""
+
+#: src/Admin/Setup.php:284
+msgid "Fill in"
+msgstr ""
+
+#: src/Admin/Setup.php:289
+msgid "Clickable areas on the pictures (outlines)"
+msgstr ""
+
+#. translators: %d: number of outlines
+#: src/Admin/Setup.php:292
+msgid "An outline is a shape you draw on a picture. Visitors click it to go further – without it nothing happens."
+msgstr ""
+
+#. translators: %d: number of outlines
+#: src/Admin/Setup.php:292
+msgid "All drawn: %d"
+msgstr ""
+
+#. translators: %d: number of outlines
+#: src/Admin/Setup.php:292
+msgid "Add an image first, then draw on it"
+msgstr ""
+
+#: src/Admin/Setup.php:298 src/Admin/Wizard.php:789
+msgid "Page with the plan"
+msgstr ""
+
+#. translators: %s: page title
+#: src/Admin/Setup.php:301
+msgid "Published: “%s”"
+msgstr ""
+
+#. translators: %s: page title
+#: src/Admin/Setup.php:301
+msgid "No published page with the plan"
+msgstr ""
+
+#: src/Admin/Setup.php:302
+msgid "Pages › add the “Building Explorer” block and publish"
+msgstr ""
+
+#. translators: %s: page title
+#: src/Admin/Setup.php:307
+msgid "The page “%s” has the plan but is a draft – publish it"
+msgstr ""
+
+#: src/Admin/Setup.php:309
+msgid "Open and publish"
+msgstr ""
+
+#: src/Admin/Setup.php:315
+msgid "Visitors see the prices"
+msgstr ""
+
+#: src/Admin/Setup.php:315
+msgid "Prices are hidden until you switch them on."
+msgstr ""
+
+#: src/Admin/Setup.php:322
+msgid "Enquiries about a unit"
+msgstr ""
+
+#: src/Admin/Setup.php:324
+msgid "The “Ask about this unit” button works"
+msgstr ""
+
+#: src/Admin/Setup.php:325
+msgid "Settings › General › Unit enquiries"
+msgstr ""
+
+#. translators: %s: e-mail address
+#: src/Admin/Setup.php:329
+msgid "Visitors see the sample text with %s – the administration e-mail of WordPress. Check that customers should write there, correct the text if needed and save."
+msgstr ""
+
+#: src/Admin/Setup.php:331
+msgid "Check the text"
+msgstr ""
+
+#: src/Admin/Setup.php:333
+msgid "Customers should write to this address – it can stay."
+msgstr ""
+
+#: src/Admin/Setup.php:335
+msgid "The address is right"
+msgstr ""
+
+#: src/Admin/Setup.php:338
+msgid "The contact text is empty – there is no “Ask about this unit” button."
+msgstr ""
+
+#: src/Admin/Setup.php:339
+msgid "No form is selected – there is no “Ask about this unit” button."
+msgstr ""
+
+#: src/Admin/Setup.php:341
+msgid "Write the text"
+msgstr ""
+
+#: src/Admin/Setup.php:341
+msgid "Choose a form"
+msgstr ""
+
+#: src/Admin/Setup.php:344
+msgid "No form yet? Create a ready Contact Form 7 form with one click – it is set here at once."
+msgstr ""
+
+#: src/Admin/Setup.php:346
+msgid "Create a ready form"
+msgstr ""
+
+#: src/Admin/Setup.php:402
+msgid "You have to do"
+msgstr ""
+
+#: src/Admin/Setup.php:403
+msgid "Already done"
+msgstr ""
+
+#: src/Admin/Setup.php:404
+msgid "You can do (optional)"
+msgstr ""
+
+#: src/Admin/Setup.php:411
+msgid "Your plan, step by step"
+msgstr ""
+
+#. translators: 1: number of required steps done, 2: number of required steps
+#: src/Admin/Setup.php:413
+msgid "Required: %1$d of %2$d done"
+msgstr ""
+
+#: src/Admin/Setup.php:423
+msgid "Go"
+msgstr ""
+
+#: src/Admin/Setup.php:447
+msgid "Where:"
+msgstr ""
+
+#: src/Admin/Setup.php:491
+msgid "Building Explorer: nothing can be clicked on these plans yet – draw the outlines:"
+msgstr ""
+
+#: src/Admin/Setup.php:492 src/Frontend/Viewer.php:193
+msgid "(Only editors see this message.)"
+msgstr ""
+
+#. translators: %d: number of units
+#: src/Admin/Setup.php:276
+msgid "%d unit is not published – visitors do not see it."
+msgid_plural "%d units are not published – visitors do not see them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of units, 2: unit names
+#: src/Admin/Setup.php:282
+msgid "%1$d unit has no area: %2$s"
+msgid_plural "%1$d units have no area: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: estate / building / floor name, 2: list of counts, e.g. "3
+#. floors, 48 units"
+#: src/Admin/TrashWarning.php:49
+msgid "Deleting “%1$s” permanently also deletes %2$s moved to the trash together with it. This cannot be undone."
+msgstr ""
+
+#. translators: 1: estate / building / floor name, 2: list of counts, e.g. "3
+#. floors, 48 units"
+#: src/Admin/TrashWarning.php:51
+msgid "“%1$s” contains %2$s. They will be moved to the trash together with it – restoring it from the trash restores them too."
+msgstr ""
+
+#: src/Admin/TrashWarning.php:84
+msgid "Some of the selected items contain other items:"
+msgstr ""
+
+#: src/Admin/TrashWarning.php:85
+msgid "Continue?"
+msgstr ""
+
+#: src/Admin/WhatsNew.php:34
+msgid "Setup wizard: a new estate or building with storeys, images and a page with the plan – also from Settings › General."
+msgstr ""
+
+#: src/Admin/WhatsNew.php:35
+msgid "Units list as cards, besides the table."
+msgstr ""
+
+#: src/Admin/WhatsNew.php:36
+msgid "List filters are kept in the page address. The “Copy link to results” button can be switched off."
+msgstr ""
+
+#: src/Admin/WhatsNew.php:37
+msgid "360° tour of a whole building or estate."
+msgstr ""
+
+#: src/Admin/WhatsNew.php:38
+msgid "CSV import in batches, with a progress bar."
+msgstr ""
+
+#. translators: %s: version number
+#: src/Admin/WhatsNew.php:48
+msgid "What’s new"
+msgstr ""
+
+#: src/Admin/WhatsNew.php:99
+msgid "What’s new in Building Explorer"
+msgstr ""
+
+#: src/Admin/WhatsNew.php:113
+msgid "Got it"
+msgstr ""
+
+#: src/Admin/Wizard.php:56
+msgid "Created. The next steps are in “Your plan, step by step”."
+msgstr ""
+
+#: src/Admin/Wizard.php:90
+msgid "Quick start"
+msgstr ""
+
+#: src/Admin/Wizard.php:91
+msgid "The wizard guides you step by step. You can run it as often as you like."
+msgstr ""
+
+#: src/Admin/Wizard.php:93
+msgid "Run the wizard"
+msgstr ""
+
+#: src/Admin/Wizard.php:126 src/Admin/Wizard.php:126 src/Admin/Wizard.php:262
+msgid "Get started"
+msgstr ""
+
+#: src/Admin/Wizard.php:198 src/Admin/Wizard.php:330
+msgid "Wizard"
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps
+#: src/Admin/Wizard.php:201
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#. translators: %d: floor number above ground floor
+#: src/Admin/Wizard.php:204 src/Levels.php:23
+msgid "Floor %d"
+msgstr ""
+
+#. translators: %d: underground level number, e.g. -1
+#: src/Admin/Wizard.php:206 src/Levels.php:20
+msgid "Level %d"
+msgstr ""
+
+#: src/Admin/Wizard.php:208
+msgid "Change"
+msgstr ""
+
+#. translators: %d: number of floors
+#: src/Admin/Wizard.php:212
+msgid "Use this plan for the other floors without a plan (%d)"
+msgstr ""
+
+#: src/Admin/Wizard.php:213
+msgid "Enter a name."
+msgstr ""
+
+#: src/Admin/Wizard.php:214 src/Admin/Wizard.php:590
+msgid "Select an estate."
+msgstr ""
+
+#. translators: 1: minimum, 2: maximum
+#: src/Admin/Wizard.php:216
+msgid "Enter a number from %1$d to %2$d."
+msgstr ""
+
+#: src/Admin/Wizard.php:217
+msgid "Select at least one storey."
+msgstr ""
+
+#. translators: %s: page title
+#: src/Admin/Wizard.php:219
+msgid "This estate already has a page: “%s”. The new building appears on its plan once you outline it on the aerial view – a new page is usually not needed."
+msgstr ""
+
+#: src/Admin/Wizard.php:220
+msgid "Close the wizard? Nothing has been saved yet."
+msgstr ""
+
+#: src/Admin/Wizard.php:221
+msgid "Creating…"
+msgstr ""
+
+#: src/Admin/Wizard.php:222 src/Admin/Wizard.php:667
+msgid "Something went wrong. Nothing was created – try again."
+msgstr ""
+
+#: src/Admin/Wizard.php:224 src/PostTypes.php:128
+msgid "New estate"
+msgstr ""
+
+#: src/Admin/Wizard.php:227 src/Admin/Wizard.php:321 src/Admin/Wizard.php:407
+msgid "Storeys"
+msgstr ""
+
+#: src/Admin/Wizard.php:228 src/Admin/Wizard.php:322 src/Admin/Wizard.php:414
+msgid "Images"
+msgstr ""
+
+#: src/Admin/Wizard.php:229 src/Admin/Wizard.php:323
+msgid "Page"
+msgstr ""
+
+#: src/Admin/Wizard.php:230
+msgid "none – add the plan block to a page yourself"
+msgstr ""
+
+#: src/Admin/Wizard.php:232
+msgid "published"
+msgstr ""
+
+#: src/Admin/Wizard.php:233
+msgid "plan with the list of units"
+msgstr ""
+
+#: src/Admin/Wizard.php:234
+msgid "plan only"
+msgstr ""
+
+#. translators: 1: number of images chosen, 2: number of images the investment
+#. can have
+#: src/Admin/Wizard.php:236
+msgid "Selected %1$d/%2$d"
+msgstr ""
+
+#: src/Admin/Wizard.php:239
+msgid "aerial view of the estate"
+msgstr ""
+
+#. translators: %s: building name
+#: src/Admin/Wizard.php:241
+msgid "elevation of %s"
+msgstr ""
+
+#. translators: %s: storey name
+#: src/Admin/Wizard.php:243
+msgid "floor plan of %s"
+msgstr ""
+
+#: src/Admin/Wizard.php:244
+msgid "none yet – you can add them later"
+msgstr ""
+
+#: src/Admin/Wizard.php:245 src/Admin/Wizard.php:391
+msgid "Existing buildings"
+msgstr ""
+
+#. translators: %s: names of buildings
+#: src/Admin/Wizard.php:247
+msgid "Unit pages of %s link to the new estate page (instead of the building’s own page)"
+msgstr ""
+
+#: src/Admin/Wizard.php:248
+msgid "Tick an existing building or enter the name of a new one."
+msgstr ""
+
+#: src/Admin/Wizard.php:263
+msgid "There are no buildings yet. The wizard sets up an estate or building with its storeys, images and a page with the plan in a few steps."
+msgstr ""
+
+#: src/Admin/Wizard.php:276
+msgid "New investment"
+msgstr ""
+
+#: src/Admin/Wizard.php:277
+msgid "An estate or a single building, its storeys, the elevation and floor plans, and a page with the interactive plan."
+msgstr ""
+
+#: src/Admin/Wizard.php:278
+msgid "Start"
+msgstr ""
+
+#: src/Admin/Wizard.php:319 src/Frontend/Contact.php:103
+msgid "Investment"
+msgstr ""
+
+#: src/Admin/Wizard.php:324 src/Admin/Wizard.php:521
+msgid "Summary"
+msgstr ""
+
+#: src/Admin/Wizard.php:345
+msgid "Get started with Building Explorer"
+msgstr ""
+
+#: src/Admin/Wizard.php:346
+msgid "The wizard sets up your investment in a few steps. You can run it again any time from Start › First steps (“Run the wizard”)."
+msgstr ""
+
+#: src/Admin/Wizard.php:349 src/Admin/Wizard.php:351
+msgid "What are you adding?"
+msgstr ""
+
+#: src/Admin/Wizard.php:354
+msgid "A new estate"
+msgstr ""
+
+#: src/Admin/Wizard.php:354
+msgid "Several buildings shown on an aerial view. You can add all of them in the next step."
+msgstr ""
+
+#: src/Admin/Wizard.php:357
+msgid "A single building"
+msgstr ""
+
+#: src/Admin/Wizard.php:357
+msgid "One building with storeys and units. You can add it to an estate later."
+msgstr ""
+
+#: src/Admin/Wizard.php:361
+msgid "A building in an existing estate"
+msgstr ""
+
+#: src/Admin/Wizard.php:361
+msgid "The next building of an estate you already have."
+msgstr ""
+
+#: src/Admin/Wizard.php:365
+msgid "Estate name"
+msgstr ""
+
+#: src/Admin/Wizard.php:372
+msgid "— Select —"
+msgstr ""
+
+#: src/Admin/Wizard.php:385
+msgid "Buildings of the estate"
+msgstr ""
+
+#: src/Admin/Wizard.php:386
+msgid "Add all buildings of the estate – each gets its own storeys, elevation and floor plans. You can also add more later with the wizard."
+msgstr ""
+
+#: src/Admin/Wizard.php:392
+msgid "Tick the buildings you already have that belong to this estate – they join it with their storeys, units and outlines."
+msgstr ""
+
+#: src/Admin/Wizard.php:397
+msgid "New buildings"
+msgstr ""
+
+#: src/Admin/Wizard.php:398
+msgid "Leave the name empty when the estate has no other buildings."
+msgstr ""
+
+#: src/Admin/Wizard.php:402
+msgid "Add another building"
+msgstr ""
+
+#: src/Admin/Wizard.php:408
+msgid "Each storey gets its own floor plan with units. Change the names if you like (e.g. “Garage”) and untick storeys without units."
+msgstr ""
+
+#: src/Admin/Wizard.php:415
+msgid "Optional – you can add them later when editing. Outlines are drawn on these images after the wizard."
+msgstr ""
+
+#: src/Admin/Wizard.php:418
+msgid "I am a real estate developer and I am preparing images for an interactive apartment plan on my WordPress website: a photo or visualization of the building (elevation) and a floor plan of each storey, on which apartments will be outlined. I have [write what you have: PDF from the architect / DWG / JPG / visualizations]. Explain to me step by step how to turn them into good images: format (JPG / PNG / WebP), size in pixels, cropping, the same size and position for all floors, removing dimensions and small text, file size, and which free tools I can use. I am not a graphic designer."
+msgstr ""
+
+#: src/Admin/Wizard.php:418
+msgid "How to prepare the building and floor plan images?"
+msgstr ""
+
+#: src/Admin/Wizard.php:425
+msgid "Aerial view of the estate"
+msgstr ""
+
+#: src/Admin/Wizard.php:426 src/Fields.php:41
+msgid "Buildings are outlined on this image."
+msgstr ""
+
+#: src/Admin/Wizard.php:438
+msgid "Remove building"
+msgstr ""
+
+#: src/Admin/Wizard.php:441
+msgid "Building name"
+msgstr ""
+
+#: src/Admin/Wizard.php:442
+msgid "e.g. Building A"
+msgstr ""
+
+#: src/Admin/Wizard.php:446 src/Fields.php:71
+msgid "Above-ground storeys"
+msgstr ""
+
+#: src/Admin/Wizard.php:448 src/Fields.php:72
+msgid "Including the ground floor, e.g. 4 = ground floor + 3 floors."
+msgstr ""
+
+#: src/Admin/Wizard.php:451 src/Fields.php:78
+msgid "Underground storeys"
+msgstr ""
+
+#: src/Admin/Wizard.php:453 src/Fields.php:79
+msgid "E.g. 1 for an underground garage."
+msgstr ""
+
+#: src/Admin/Wizard.php:463 src/Admin/Wizard.php:540
+msgid "Create"
+msgstr ""
+
+#: src/Admin/Wizard.php:477
+msgid "Elevation view of the building"
+msgstr ""
+
+#: src/Admin/Wizard.php:478 src/Fields.php:116
+msgid "Floors are outlined on this image."
+msgstr ""
+
+#: src/Admin/Wizard.php:481
+msgid "Floor plans"
+msgstr ""
+
+#: src/Admin/Wizard.php:483
+msgid "Units are outlined on these images."
+msgstr ""
+
+#: src/Admin/Wizard.php:490 src/Admin/Wizard.php:495
+msgid "Page with the investment plan"
+msgstr ""
+
+#: src/Admin/Wizard.php:491
+msgid "This is the page where visitors see the interactive plan of your investment."
+msgstr ""
+
+#: src/Admin/Wizard.php:497
+msgid "Create a new page"
+msgstr ""
+
+#: src/Admin/Wizard.php:497
+msgid "With the interactive plan block. It becomes the “Investment page” – unit pages link back to it."
+msgstr ""
+
+#: src/Admin/Wizard.php:499
+msgid "No page"
+msgstr ""
+
+#: src/Admin/Wizard.php:499
+msgid "I will add the “Building Explorer” block to a page myself."
+msgstr ""
+
+#: src/Admin/Wizard.php:503
+msgid "Page title"
+msgstr ""
+
+#: src/Admin/Wizard.php:507
+msgid "Show the list of units under the plan"
+msgstr ""
+
+#: src/Admin/Wizard.php:509
+msgid "Publish the page now"
+msgstr ""
+
+#: src/Admin/Wizard.php:510
+msgid "Otherwise it is saved as a draft – to be published later."
+msgstr ""
+
+#: src/Admin/Wizard.php:514
+msgid "You cannot create pages – ask an administrator to add the “Building Explorer” block to a page."
+msgstr ""
+
+#: src/Admin/Wizard.php:522
+msgid "Nothing has been saved yet. Check and click “Create”."
+msgstr ""
+
+#: src/Admin/Wizard.php:528
+msgid "Done!"
+msgstr ""
+
+#: src/Admin/Wizard.php:529
+msgid "What next:"
+msgstr ""
+
+#: src/Admin/Wizard.php:538 src/Frontend/Viewer.php:88
+msgid "Back"
+msgstr ""
+
+#: src/Admin/Wizard.php:539
+msgid "Next"
+msgstr ""
+
+#: src/Admin/Wizard.php:587
+msgid "Enter the estate name."
+msgstr ""
+
+#: src/Admin/Wizard.php:611 src/Admin/Wizard.php:623
+msgid "Enter the building name."
+msgstr ""
+
+#. translators: %d: maximum number of buildings
+#: src/Admin/Wizard.php:615
+msgid "The wizard adds up to %d buildings at once."
+msgstr ""
+
+#. translators: %s: building name
+#: src/Admin/Wizard.php:627
+msgid "Check the number of storeys: %s."
+msgstr ""
+
+#. translators: %s: building name
+#: src/Admin/Wizard.php:647
+msgid "Select at least one storey: %s."
+msgstr ""
+
+#: src/Admin/Wizard.php:759
+msgid "Outline the buildings on the aerial view of the estate"
+msgstr ""
+
+#: src/Admin/Wizard.php:759
+msgid "Outline the new building on the estate’s aerial view"
+msgstr ""
+
+#: src/Admin/Wizard.php:759
+msgid "Outline the building on the aerial view of the estate"
+msgstr ""
+
+#. translators: %s: building name
+#: src/Admin/Wizard.php:766
+msgid "%s: outline the storeys on the elevation"
+msgstr ""
+
+#. translators: %s: building name
+#: src/Admin/Wizard.php:766
+msgid "Outline the storeys on the elevation of the building"
+msgstr ""
+
+#. translators: %s: storey name, e.g. Ground floor
+#: src/Admin/Wizard.php:781
+msgid "Add the units on storey “%s” and outline them on the floor plan"
+msgstr ""
+
+#: src/Admin/Wizard.php:790
+msgid "Draft"
+msgstr ""
+
+#: src/Admin/Wizard.php:792
+msgid "Check how the page looks"
+msgstr ""
+
+#: src/Admin/Wizard.php:793
+msgid "Edit the page with the embed"
+msgstr ""
+
+#: src/Admin/Wizard.php:800
+msgid "Set up enquiries – without it there is no “Ask about this unit” button"
+msgstr ""
+
+#: src/Admin/Wizard.php:806
+msgid "The new buildings are drafts – not on the site yet. Publish each one when it is ready."
+msgstr ""
+
+#: src/Admin/Wizard.php:806
+msgid "The new building is a draft – not on the site yet. Publish it when it is ready."
+msgstr ""
+
+#: src/Appearance.php:147
+msgid "Promotion badge next to the price."
+msgstr ""
+
+#: src/Appearance.php:150
+msgid "Arrows, buttons on hover, keyboard focus."
+msgstr ""
+
+#: src/Appearance.php:151
+msgid "Names, legend, tooltips, buttons."
+msgstr ""
+
+#: src/Appearance.php:152
+msgid "Breadcrumbs, unit counts, tooltip details."
+msgstr ""
+
+#: src/Appearance.php:153
+msgid "Dividing lines"
+msgstr ""
+
+#: src/Appearance.php:153
+msgid "Button and tooltip borders."
+msgstr ""
+
+#: src/Appearance.php:154
+msgid "Buttons and tooltip background"
+msgstr ""
+
+#: src/Appearance.php:163
+msgid "Badge and highlight of promotional units."
+msgstr ""
+
+#: src/Appearance.php:168
+msgid "Navigation – background"
+msgstr ""
+
+#: src/Appearance.php:169
+msgid "Navigation – text"
+msgstr ""
+
+#: src/Appearance.php:170
+msgid "Navigation – breadcrumbs"
+msgstr ""
+
+#: src/Appearance.php:171
+msgid "Navigation – current floor"
+msgstr ""
+
+#: src/Appearance.php:172
+msgid "Navigation – current floor text"
+msgstr ""
+
+#: src/Appearance.php:175
+msgid "Filters – panel background"
+msgstr ""
+
+#: src/Appearance.php:176
+msgid "Filters – labels"
+msgstr ""
+
+#: src/Appearance.php:177
+msgid "Fields – background"
+msgstr ""
+
+#: src/Appearance.php:178
+msgid "Fields – border"
+msgstr ""
+
+#: src/Appearance.php:179
+msgid "Fields – text"
+msgstr ""
+
+#: src/Appearance.php:180
+msgid "Fields – border on hover"
+msgstr ""
+
+#: src/Appearance.php:181
+msgid "Fields – active field and open list"
+msgstr ""
+
+#: src/Appearance.php:182
+msgid "Drop-down list – option on hover"
+msgstr ""
+
+#: src/Appearance.php:183
+msgid "Ticked boxes and switches"
+msgstr ""
+
+#: src/Appearance.php:184
+msgid "Switch on – text"
+msgstr ""
+
+#: src/Appearance.php:185
+msgid "Tick boxes – border"
+msgstr ""
+
+#: src/Appearance.php:186
+msgid "Slider – chosen range"
+msgstr ""
+
+#: src/Appearance.php:187
+msgid "Slider – track"
+msgstr ""
+
+#: src/Appearance.php:188
+msgid "Slider – handle border"
+msgstr ""
+
+#: src/Appearance.php:189
+msgid "Slider – handle"
+msgstr ""
+
+#: src/Appearance.php:190
+msgid "Active filters – background"
+msgstr ""
+
+#: src/Appearance.php:191
+msgid "Active filters – border"
+msgstr ""
+
+#: src/Appearance.php:192
+msgid "Active filters – text"
+msgstr ""
+
+#: src/Appearance.php:193
+msgid "Links (copy link, clear filters)"
+msgstr ""
+
+#: src/Appearance.php:194
+msgid "Number of units"
+msgstr ""
+
+#: src/Appearance.php:195
+msgid "Column headings"
+msgstr ""
+
+#: src/Appearance.php:196
+msgid "Line below the headings"
+msgstr ""
+
+#: src/Appearance.php:197
+msgid "Lines between rows"
+msgstr ""
+
+#: src/Appearance.php:198
+msgid "Row under the mouse"
+msgstr ""
+
+#: src/Appearance.php:199
+msgid "Rows on a phone – background"
+msgstr ""
+
+#: src/Appearance.php:200 src/Appearance.php:220
+msgid "Unit name"
+msgstr ""
+
+#: src/Appearance.php:201
+msgid "Values in the table"
+msgstr ""
+
+#: src/Appearance.php:203 src/Appearance.php:227
+msgid "Old price (crossed out)"
+msgstr ""
+
+#: src/Appearance.php:204
+msgid "Price per m² and notes"
+msgstr ""
+
+#: src/Appearance.php:205 src/Appearance.php:229
+msgid "Promotion – badge text"
+msgstr ""
+
+#: src/Appearance.php:206
+msgid "Buttons and page numbers – background"
+msgstr ""
+
+#: src/Appearance.php:207
+msgid "Buttons and page numbers – border"
+msgstr ""
+
+#: src/Appearance.php:208
+msgid "Buttons and page numbers – text"
+msgstr ""
+
+#: src/Appearance.php:209
+msgid "Page numbers – border on hover"
+msgstr ""
+
+#: src/Appearance.php:210
+msgid "Current page and buttons on hover"
+msgstr ""
+
+#: src/Appearance.php:211
+msgid "Current page – text"
+msgstr ""
+
+#: src/Appearance.php:212
+msgid "Unit pointed on the plan"
+msgstr ""
+
+#: src/Appearance.php:215
+msgid "Window – background"
+msgstr ""
+
+#: src/Appearance.php:216
+msgid "Window – close button"
+msgstr ""
+
+#: src/Appearance.php:217
+msgid "Window – close icon"
+msgstr ""
+
+#: src/Appearance.php:218
+msgid "Header – line below"
+msgstr ""
+
+#: src/Appearance.php:219
+msgid "Header – type and location"
+msgstr ""
+
+#: src/Appearance.php:221
+msgid "Status – border"
+msgstr ""
+
+#: src/Appearance.php:222
+msgid "Status – text"
+msgstr ""
+
+#: src/Appearance.php:223
+msgid "Link back to the investment"
+msgstr ""
+
+#: src/Appearance.php:224
+msgid "Price box – background"
+msgstr ""
+
+#: src/Appearance.php:225
+msgid "Price box – label"
+msgstr ""
+
+#: src/Appearance.php:230
+msgid "Key parameters – background"
+msgstr ""
+
+#: src/Appearance.php:231
+msgid "Key parameters – border"
+msgstr ""
+
+#: src/Appearance.php:232
+msgid "Key parameters – labels"
+msgstr ""
+
+#: src/Appearance.php:233
+msgid "Key parameters – values"
+msgstr ""
+
+#: src/Appearance.php:234
+msgid "Details – labels"
+msgstr ""
+
+#: src/Appearance.php:235
+msgid "Details – values"
+msgstr ""
+
+#: src/Appearance.php:236
+msgid "Details – lines"
+msgstr ""
+
+#: src/Appearance.php:237
+msgid "Main button – background"
+msgstr ""
+
+#: src/Appearance.php:238
+msgid "Main button – text"
+msgstr ""
+
+#: src/Appearance.php:239
+msgid "Main button – background on hover"
+msgstr ""
+
+#: src/Appearance.php:240
+msgid "Main button – text on hover"
+msgstr ""
+
+#: src/Appearance.php:241
+msgid "Buttons – background"
+msgstr ""
+
+#: src/Appearance.php:242
+msgid "Buttons – border"
+msgstr ""
+
+#: src/Appearance.php:243
+msgid "Buttons – text"
+msgstr ""
+
+#: src/Appearance.php:244
+msgid "Buttons – background on hover"
+msgstr ""
+
+#: src/Appearance.php:245
+msgid "Buttons – text on hover"
+msgstr ""
+
+#: src/Appearance.php:246
+msgid "Images – background"
+msgstr ""
+
+#: src/Appearance.php:247
+msgid "Chosen thumbnail"
+msgstr ""
+
+#: src/Appearance.php:248
+msgid "Image captions – background"
+msgstr ""
+
+#: src/Appearance.php:249
+msgid "Image captions – text"
+msgstr ""
+
+#: src/Appearance.php:250
+msgid "Section titles"
+msgstr ""
+
+#: src/Appearance.php:251
+msgid "Section links"
+msgstr ""
+
+#: src/Appearance.php:252
+msgid "“Show more” link"
+msgstr ""
+
+#: src/Appearance.php:253
+msgid "Section lines"
+msgstr ""
+
+#: src/Appearance.php:254
+msgid "Documents – names"
+msgstr ""
+
+#: src/Appearance.php:255
+msgid "Documents – file type"
+msgstr ""
+
+#: src/Appearance.php:256
+msgid "Documents – row on hover"
+msgstr ""
+
+#: src/Appearance.php:257
+msgid "Descriptions and notes"
+msgstr ""
+
+#: src/Appearance.php:258
+msgid "Finish standards – background"
+msgstr ""
+
+#: src/Appearance.php:259
+msgid "Finish standards – border"
+msgstr ""
+
+#: src/Appearance.php:260
+msgid "Finish standards – price badge"
+msgstr ""
+
+#: src/Appearance.php:261
+msgid "Finish standards – badge text"
+msgstr ""
+
+#: src/Appearance.php:262
+msgid "Sold unit notice – background"
+msgstr ""
+
+#: src/Appearance.php:263
+msgid "Sold unit notice – text"
+msgstr ""
+
+#: src/Appearance.php:264
+msgid "Accessory units – background"
+msgstr ""
+
+#: src/Appearance.php:291
+msgid "Highlight color"
+msgstr ""
+
+#: src/Appearance.php:291
+msgid "Outlines and highlight of buildings, floors and units, when not colored by availability / status."
+msgstr ""
+
+#: src/Appearance.php:292
+msgid "Dot color"
+msgstr ""
+
+#: src/Appearance.php:292
+msgid "Floor dots (navigation “Dots”)."
+msgstr ""
+
+#: src/Appearance.php:386
+msgid "Graphite"
+msgstr ""
+
+#: src/Appearance.php:390
+msgid "Classic list: type, rooms, area, price and status filters; table."
+msgstr ""
+
+#: src/Appearance.php:392
+msgid "Warm sand"
+msgstr ""
+
+#: src/Appearance.php:400
+msgid "Minimal: only rooms, price and sorting; the whole list at once."
+msgstr ""
+
+#: src/Appearance.php:402
+msgid "Navy & gold"
+msgstr ""
+
+#: src/Appearance.php:410
+msgid "High end: rooms, area, price and status; the most expensive units first."
+msgstr ""
+
+#: src/Appearance.php:412
+msgid "Forest"
+msgstr ""
+
+#: src/Appearance.php:420
+msgid "Family: type, rooms, balcony / terrace / garden, area and status; page numbers."
+msgstr ""
+
+#: src/Appearance.php:422
+msgid "Terracotta"
+msgstr ""
+
+#: src/Appearance.php:430
+msgid "Estate with several buildings: building, storey, promotions, price and area; page numbers."
+msgstr ""
+
+#: src/Appearance.php:432
+msgid "Slate"
+msgstr ""
+
+#: src/Appearance.php:440
+msgid "Budget search: rooms, area and price filters only."
+msgstr ""
+
+#: src/Appearance.php:442
+msgid "Bordeaux"
+msgstr ""
+
+#: src/Appearance.php:450
+msgid "Investor: storey, exposure, completion date, price history; page numbers."
+msgstr ""
+
+#. translators: 1: quarter number (1–4), 2: year – completion date, e.g. Q4
+#. 2027
+#: src/Completion.php:77
+msgid "Q%1$d %2$d"
+msgstr ""
+
+#: src/Consent.php:25
+msgid "Building Explorer is a tool: it does not check or guarantee that the data you publish is correct or lawful, and its authors are not liable for the consequences of publishing it."
+msgstr ""
+
+#: src/Consent.php:28
+msgid "Show prices on the site"
+msgstr ""
+
+#: src/Consent.php:29
+msgid "Unit prices will be visible to every visitor of your website. You are responsible for the prices and other data you publish and for compliance with the law that applies to you (for example the obligations to disclose the prices of dwellings)."
+msgstr ""
+
+#: src/Consent.php:32
+msgid "Show the price history on the site"
+msgstr ""
+
+#: src/Consent.php:33
+msgid "The price history of every unit – dates and prices, including earlier ones – will be visible to every visitor of your website. You are responsible for the data you publish and for compliance with the law that applies to you."
+msgstr ""
+
+#: src/Consent.php:36
+msgid "Show prices of sold units"
+msgstr ""
+
+#: src/Consent.php:37
+msgid "Prices of sold units will be visible again to every visitor of your website. You are responsible for the data you publish and for compliance with the law that applies to you."
+msgstr ""
+
+#: src/Consent.php:47
+msgid "I understand and I take responsibility for it"
+msgstr ""
+
+#: src/Currencies.php:17
+msgid "Polish złoty (PLN)"
+msgstr ""
+
+#: src/Currencies.php:18
+msgid "Euro (EUR)"
+msgstr ""
+
+#: src/Currencies.php:19
+msgid "US dollar (USD)"
+msgstr ""
+
+#: src/Currencies.php:20
+msgid "Pound sterling (GBP)"
+msgstr ""
+
+#: src/Currencies.php:21
+msgid "Swiss franc (CHF)"
+msgstr ""
+
+#: src/Currencies.php:22
+msgid "Czech koruna (CZK)"
+msgstr ""
+
+#: src/Currencies.php:23
+msgid "Hungarian forint (HUF)"
+msgstr ""
+
+#: src/Currencies.php:24
+msgid "Romanian leu (RON)"
+msgstr ""
+
+#: src/Currencies.php:25
+msgid "Swedish krona (SEK)"
+msgstr ""
+
+#: src/Currencies.php:26
+msgid "Norwegian krone (NOK)"
+msgstr ""
+
+#: src/Currencies.php:27
+msgid "Danish krone (DKK)"
+msgstr ""
+
+#: src/Currencies.php:28
+msgid "Ukrainian hryvnia (UAH)"
+msgstr ""
+
+#: src/Fields.php:25
+msgid "Outline on parent plan"
+msgstr ""
+
+#: src/Fields.php:35
+msgid "The link to the page with the embedded estate is required, because unit pages link back to it."
+msgstr ""
+
+#: src/Fields.php:40
+msgid "Aerial view"
+msgstr ""
+
+#: src/Fields.php:46 src/Fields.php:121
+msgid "Information prospectus (PDF)"
+msgstr ""
+
+#: src/Fields.php:47
+msgid "Shown with every unit of the estate, unless its building has its own prospectus."
+msgstr ""
+
+#: src/Fields.php:53 src/Fields.php:128 src/Fields.php:387
+msgid "Video / 360° tour URL"
+msgstr ""
+
+#: src/Fields.php:54 src/Fields.php:129
+msgid "A “360° tour” button above the plan."
+msgstr ""
+
+#: src/Fields.php:62
+msgid "Shown in the details of every unit of this estate, unless the building or the unit has its own selection."
+msgstr ""
+
+#: src/Fields.php:86
+msgid "Shown with every unit in this building, unless the unit has its own date."
+msgstr ""
+
+#: src/Fields.php:92
+msgid "On the plan"
+msgstr ""
+
+#: src/Fields.php:94
+msgid "Open – can be entered"
+msgstr ""
+
+#: src/Fields.php:95
+msgid "Locked – shown, cannot be entered"
+msgstr ""
+
+#: src/Fields.php:98
+msgid "A locked building stays on the plan, but clicking it does nothing – e.g. a stage not yet on sale. Add the reason in the information below."
+msgstr ""
+
+#: src/Fields.php:103 src/Fields.php:166 src/Fields.php:306
+msgid "Information on the plan"
+msgstr ""
+
+#: src/Fields.php:104
+msgid "Shown in the tooltip over this building on the plan, e.g. “Available in the next stage”. Leave empty for none."
+msgstr ""
+
+#: src/Fields.php:110
+msgid "The page with the plan of this building. Unit pages have a link back – here you choose where it leads."
+msgstr ""
+
+#: src/Fields.php:115
+msgid "Elevation view"
+msgstr ""
+
+#: src/Fields.php:122
+msgid "Shown with every unit in this building."
+msgstr ""
+
+#: src/Fields.php:136 src/Fields.php:395 src/PostTypes.php:187
+#: src/PostTypes.php:195
+msgid "Finish standards"
+msgstr ""
+
+#: src/Fields.php:137
+msgid "Shown with every apartment in this building, unless the unit has its own selection."
+msgstr ""
+
+#: src/Fields.php:144
+msgid "Shown in the details of every unit in this building, unless the unit has its own selection. Empty = the salespeople of the estate."
+msgstr ""
+
+#: src/Fields.php:155
+msgid "The list follows the number of storeys set in the building."
+msgstr ""
+
+#: src/Fields.php:160
+msgid "Floor plan"
+msgstr ""
+
+#: src/Fields.php:161
+msgid "Units are outlined on this image."
+msgstr ""
+
+#: src/Fields.php:167
+msgid "Shown in the tooltip over this floor on the plan, e.g. “Commercial units on the ground floor”. Leave empty for none."
+msgstr ""
+
+#: src/Fields.php:178
+msgid "Unit number"
+msgstr ""
+
+#: src/Fields.php:179
+msgid "Used to sort the units list (A2 before A10) and sent with enquiries. The name shown on the site is the title of this entry (at the top)."
+msgstr ""
+
+#: src/Fields.php:185 src/Frontend/Contact.php:106
+msgid "Unit ID"
+msgstr ""
+
+#: src/Fields.php:186
+msgid "Optional – ID of the unit in an external system (e.g. VOX), usually a number. Must be unique. The import uses it to find the unit."
+msgstr ""
+
+#: src/Fields.php:224
+msgid "Net price"
+msgstr ""
+
+#: src/Fields.php:227
+msgid "Not shown on the site – the price above (gross) is shown."
+msgstr ""
+
+#: src/Fields.php:232
+msgid "Promotional price"
+msgstr ""
+
+#: src/Fields.php:235
+msgid "Shown on the site instead of the price, with the regular price crossed out. Leave empty when there is no promotion."
+msgstr ""
+
+#: src/Fields.php:242
+msgid "Automatically – when there is a promotional price"
+msgstr ""
+
+#: src/Fields.php:243
+msgid "Yes – highlight the unit"
+msgstr ""
+
+#: src/Fields.php:244 assets/blocks/viewer/editor.js:237
+#: assets/blocks/viewer/editor.js:239 assets/blocks/viewer/editor.js:274
+msgid "No"
+msgstr ""
+
+#: src/Fields.php:248
+msgid "A highlighted unit gets a badge and stands out on the unit list and in the unit details. Only available units are highlighted."
+msgstr ""
+
+#: src/Fields.php:252
+msgid "Promotion badge text"
+msgstr ""
+
+#: src/Fields.php:254
+msgid "E.g. “Last unit” or “−10%”. Leave empty for “Promotion”."
+msgstr ""
+
+#: src/Fields.php:259
+msgid "Lowest price in the 30 days before the reduction"
+msgstr ""
+
+#: src/Fields.php:262
+msgid "Shown with the promotional price. Leave empty to calculate it from the price history."
+msgstr ""
+
+#: src/Fields.php:266 src/Sample.php:208 src/UnitData.php:341
+msgid "Balcony area"
+msgstr ""
+
+#: src/Fields.php:272 src/UnitData.php:342
+msgid "Terrace area"
+msgstr ""
+
+#: src/Fields.php:278 src/UnitData.php:343
+msgid "Garden area"
+msgstr ""
+
+#: src/Fields.php:286
+msgid "North"
+msgstr ""
+
+#: src/Fields.php:287
+msgid "North-east"
+msgstr ""
+
+#: src/Fields.php:288
+msgid "East"
+msgstr ""
+
+#: src/Fields.php:289
+msgid "South-east"
+msgstr ""
+
+#: src/Fields.php:290
+msgid "South"
+msgstr ""
+
+#: src/Fields.php:291
+msgid "South-west"
+msgstr ""
+
+#: src/Fields.php:292
+msgid "West"
+msgstr ""
+
+#: src/Fields.php:293
+msgid "North-west"
+msgstr ""
+
+#: src/Fields.php:300
+msgid "Leave empty to use the date of the building."
+msgstr ""
+
+#: src/Fields.php:307
+msgid "Shown in the tooltip over this unit on the plan, e.g. “Suitable for a café – separate entrance”. Leave empty for none."
+msgstr ""
+
+#: src/Fields.php:312
+msgid "Unit plan"
+msgstr ""
+
+#: src/Fields.php:318 src/UnitData.php:437
+msgid "Offer"
+msgstr ""
+
+#: src/Fields.php:319
+msgid "For sale"
+msgstr ""
+
+#: src/Fields.php:319
+msgid "For rent"
+msgstr ""
+
+#: src/Fields.php:319
+msgid "For sale or rent"
+msgstr ""
+
+#: src/Fields.php:326 src/Fields.php:333 src/UnitData.php:435
+msgid "month"
+msgstr ""
+
+#: src/Fields.php:327
+msgid "Shown only when prices are shown on the site."
+msgstr ""
+
+#: src/Fields.php:338 src/UnitData.php:440
+msgid "Intended use"
+msgstr ""
+
+#: src/Fields.php:340
+msgid "Retail"
+msgstr ""
+
+#: src/Fields.php:341
+msgid "Food and drink"
+msgstr ""
+
+#: src/Fields.php:342
+msgid "Office"
+msgstr ""
+
+#: src/Fields.php:343
+msgid "Medical"
+msgstr ""
+
+#: src/Fields.php:344
+msgid "Services"
+msgstr ""
+
+#: src/Fields.php:351 src/UnitData.php:441
+msgid "Ceiling height"
+msgstr ""
+
+#: src/Fields.php:357 src/UnitData.php:442
+msgid "Power connection"
+msgstr ""
+
+#: src/Fields.php:363 src/UnitData.php:443
+msgid "Delivery state"
+msgstr ""
+
+#: src/Fields.php:364
+msgid "— not set —"
+msgstr ""
+
+#: src/Fields.php:364
+msgid "Shell and core"
+msgstr ""
+
+#: src/Fields.php:364
+msgid "Ready for fit-out"
+msgstr ""
+
+#: src/Fields.php:364 src/Sample.php:257
+msgid "Turnkey"
+msgstr ""
+
+#: src/Fields.php:376
+msgid "Unit card (PDF)"
+msgstr ""
+
+#: src/Fields.php:382 src/Fields.php:478 src/Frontend/Viewer.php:89
+#: templates/unit-details.php:106
+msgid "Gallery"
+msgstr ""
+
+#: src/Fields.php:388
+msgid "YouTube, Vimeo, Matterport, Kuula or 3D Estate links are embedded in the unit details (loaded after a click); other links are shown as a link."
+msgstr ""
+
+#: src/Fields.php:396
+msgid "Leave empty to use the standards of the building."
+msgstr ""
+
+#: src/Fields.php:403
+msgid "Leave empty to use the salespeople of the building (or of the estate)."
+msgstr ""
+
+#: src/Fields.php:420
+msgid "E.g. “Sales advisor”."
+msgstr ""
+
+#: src/Fields.php:430
+msgid "E-mail"
+msgstr ""
+
+#: src/Fields.php:435
+msgid "WhatsApp / messenger number"
+msgstr ""
+
+#: src/Fields.php:436
+msgid "Optional. Adds a chat button. Enter the number with the country code, e.g. +48 000 000 000."
+msgstr ""
+
+#: src/Fields.php:442
+msgid "Optional, e.g. “Mon–Fri 9:00–17:00”."
+msgstr ""
+
+#: src/Fields.php:447
+msgid "Languages"
+msgstr ""
+
+#: src/Fields.php:448
+msgid "Optional, e.g. “Polish, English”."
+msgstr ""
+
+#: src/Fields.php:459
+msgid "Optional. If set, the unit shows an estimated price with this finish: unit price + area × extra charge."
+msgstr ""
+
+#: src/Fields.php:464
+msgid "Specification (PDF)"
+msgstr ""
+
+#: src/Fields.php:472
+msgid "Page with details"
+msgstr ""
+
+#: src/Fields.php:473
+msgid "Optional page describing this finish – shown as a button next to the PDF download. Choose a page of your site or enter your own address."
+msgstr ""
+
+#: src/Fields.php:511
+msgid "Shopfront"
+msgstr ""
+
+#: src/Fields.php:512
+msgid "Entrance from the street"
+msgstr ""
+
+#: src/Fields.php:513
+msgid "Step-free access"
+msgstr ""
+
+#: src/Fields.php:514
+msgid "Mezzanine"
+msgstr ""
+
+#: src/Fields.php:515
+msgid "Own WC"
+msgstr ""
+
+#: src/Fields.php:516
+msgid "Ventilation / air conditioning"
+msgstr ""
+
+#: src/Fields.php:517
+msgid "Prepared for catering (extraction, grease trap)"
+msgstr ""
+
+#: src/Fields.php:518
+msgid "Three-phase power"
+msgstr ""
+
+#: src/Fields.php:519
+msgid "Customer parking"
+msgstr ""
+
+#: src/Fields.php:520
+msgid "Loading access"
+msgstr ""
+
+#: src/Fields.php:521
+msgid "Sign / advertising space"
+msgstr ""
+
+#: src/Frontend/Contact.php:105
+msgid "Number"
+msgstr ""
+
+#: src/Frontend/Contact.php:183
+msgid "Ask about the unit"
+msgstr ""
+
+#. translators: %d: number of rooms
+#: src/Frontend/Contact.php:154 src/Sample.php:131 src/UnitData.php:296
+msgid "%d room"
+msgid_plural "%d rooms"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: unit name
+#: src/Frontend/Templates.php:125 src/Frontend/UnitsList.php:81
+#: src/Frontend/Viewer.php:106
+msgid "Price history: %s"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:72 src/Frontend/Viewer.php:77
+msgid "Loading…"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:73 src/Frontend/Viewer.php:78
+msgid "Could not load the details. Try again."
+msgstr ""
+
+#. translators: %s: name of the unit this accessory belongs to
+#: src/Frontend/UnitsList.php:75 src/Frontend/Viewer.php:93
+#: templates/units-list.php:241
+msgid "Belongs to: %s"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:82
+msgid "Previous page"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:83
+msgid "Next page"
+msgstr ""
+
+#. translators: %d: page number
+#: src/Frontend/UnitsList.php:85
+msgid "Page %d"
+msgstr ""
+
+#. translators: %s: column name, e.g. Price
+#: src/Frontend/UnitsList.php:87
+msgid "%s: ascending"
+msgstr ""
+
+#. translators: %s: column name, e.g. Price
+#: src/Frontend/UnitsList.php:89
+msgid "%s: descending"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:91
+msgid "Area from"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:92
+msgid "Area to"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:93
+msgid "Price from"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:94
+msgid "Price to"
+msgstr ""
+
+#. translators: %s: active filter, e.g. Type: Apartment
+#: src/Frontend/UnitsList.php:96
+msgid "Remove filter: %s"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:99
+msgid "Any"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:102
+msgid "Link copied"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:196
+msgid "Price: highest first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:197
+msgid "Area: smallest first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:198
+msgid "Area: largest first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:199
+msgid "Rooms: fewest first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:200
+msgid "Rooms: most first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:201
+msgid "Unit: A–Z"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:202
+msgid "Unit: Z–A"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:203
+msgid "Storey: lowest first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:204
+msgid "Storey: highest first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:205
+msgid "Promotions first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:206
+msgid "Status: available first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:207
+msgid "Status: sold first"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:292
+msgid "Building Explorer: select a published estate, building or floor (or leave it empty for all units)."
+msgstr ""
+
+#: src/Frontend/UnitsList.php:340
+msgid "“Show more” button"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:341
+msgid "Page numbers"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:342
+msgid "All units at once"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:519
+msgid "Balcony"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:520
+msgid "Terrace"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:521
+msgid "Garden"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:103
+msgctxt "range"
+msgid "from"
+msgstr ""
+
+#: src/Frontend/UnitsList.php:104
+msgctxt "range"
+msgid "to"
+msgstr ""
+
+#: src/Frontend/Viewer.php:73
+msgid "No units"
+msgstr ""
+
+#: src/Frontend/Viewer.php:74 assets/blocks/viewer/editor.js:216
+msgid "Show"
+msgstr ""
+
+#: src/Frontend/Viewer.php:75 templates/unit-details.php:342
+msgid "See details"
+msgstr ""
+
+#: src/Frontend/Viewer.php:79
+msgid "Floor up"
+msgstr ""
+
+#: src/Frontend/Viewer.php:80
+msgid "Floor down"
+msgstr ""
+
+#: src/Frontend/Viewer.php:81
+msgid "Previous building"
+msgstr ""
+
+#: src/Frontend/Viewer.php:82
+msgid "Next building"
+msgstr ""
+
+#: src/Frontend/Viewer.php:84
+msgid "Choose a floor"
+msgstr ""
+
+#: src/Frontend/Viewer.php:86 templates/viewer.php:28
+msgid "Navigation"
+msgstr ""
+
+#: src/Frontend/Viewer.php:87
+msgid "No plan has been added yet."
+msgstr ""
+
+#: src/Frontend/Viewer.php:90
+msgid "Previous image"
+msgstr ""
+
+#: src/Frontend/Viewer.php:91
+msgid "Next image"
+msgstr ""
+
+#. translators: %s: name of the level to go back to
+#: src/Frontend/Viewer.php:95
+msgid "Back to: %s"
+msgstr ""
+
+#: src/Frontend/Viewer.php:96 templates/unit-details.php:68
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: estate, building or floor name
+#: src/Frontend/Viewer.php:98
+msgid "Edit: %s"
+msgstr ""
+
+#: src/Frontend/Viewer.php:99
+msgid "360° tour"
+msgstr ""
+
+#: src/Frontend/Viewer.php:100 templates/unit-details.php:251
+msgid "Video"
+msgstr ""
+
+#: src/Frontend/Viewer.php:101 templates/unit-details.php:264
+msgid "Open in a new window"
+msgstr ""
+
+#. translators: %s: service name, e.g. YouTube or Matterport
+#: src/Frontend/Viewer.php:103
+msgid "This content from %s needs your consent to marketing cookies."
+msgstr ""
+
+#: src/Frontend/Viewer.php:104
+msgid "Agree and play"
+msgstr ""
+
+#: src/Frontend/Viewer.php:110
+msgid "No price changes recorded yet."
+msgstr ""
+
+#: src/Frontend/Viewer.php:173
+msgid "Building Explorer: the selected estate, building or floor no longer exists (it was deleted). Choose another one in the block settings."
+msgstr ""
+
+#. translators: %s: estate / building / floor name
+#: src/Frontend/Viewer.php:176
+msgid "Building Explorer: “%s” is in the trash. Restore it or choose another one in the block settings."
+msgstr ""
+
+#. translators: 1: estate / building / floor name, 2: name of the item above it
+#. that is not published
+#: src/Frontend/Viewer.php:186
+msgid "Building Explorer: “%1$s” is hidden because “%2$s” above it is not published yet – publish that one first."
+msgstr ""
+
+#. translators: %s: estate / building / floor name
+#: src/Frontend/Viewer.php:189
+msgid "Building Explorer: “%s” is not published yet – publish it to show it here."
+msgstr ""
+
+#: src/Frontend/Viewer.php:200
+msgid "Building Explorer: select a published estate, building or floor."
+msgstr ""
+
+#. translators: %s: building name
+#: src/Hierarchy.php:125
+msgid "“%s” has floors, so a unit cannot be assigned to the building itself – select a floor (level), e.g. the ground floor for outdoor parking spaces. The previous assignment was kept."
+msgstr ""
+
+#: src/Language.php:65
+msgid "Dashboard language"
+msgstr ""
+
+#: src/Levels.php:16
+msgid "Ground floor"
+msgstr ""
+
+#: src/PostTypes.php:99
+msgid "Building Explorer"
+msgstr ""
+
+#: src/PostTypes.php:101
+msgid "Add new building"
+msgstr ""
+
+#: src/PostTypes.php:102
+msgid "Edit building"
+msgstr ""
+
+#: src/PostTypes.php:103
+msgid "Search buildings"
+msgstr ""
+
+#: src/PostTypes.php:104
+msgid "No buildings found."
+msgstr ""
+
+#: src/PostTypes.php:105 src/PostTypes.php:127 src/PostTypes.php:148
+#: src/PostTypes.php:170 src/PostTypes.php:193 src/PostTypes.php:214
+msgid "Add new"
+msgstr ""
+
+#: src/PostTypes.php:106
+msgid "New building"
+msgstr ""
+
+#: src/PostTypes.php:107
+msgid "View building"
+msgstr ""
+
+#: src/PostTypes.php:108
+msgid "No buildings found in Trash."
+msgstr ""
+
+#: src/PostTypes.php:122 src/PostTypes.php:131
+msgid "Estates"
+msgstr ""
+
+#: src/PostTypes.php:124
+msgid "Add new estate"
+msgstr ""
+
+#: src/PostTypes.php:125
+msgid "Edit estate"
+msgstr ""
+
+#: src/PostTypes.php:126
+msgid "No estates found."
+msgstr ""
+
+#: src/PostTypes.php:129
+msgid "View estate"
+msgstr ""
+
+#: src/PostTypes.php:130
+msgid "Search estates"
+msgstr ""
+
+#: src/PostTypes.php:132
+msgid "No estates found in Trash."
+msgstr ""
+
+#: src/PostTypes.php:145
+msgid "Add new floor"
+msgstr ""
+
+#: src/PostTypes.php:146
+msgid "Edit floor"
+msgstr ""
+
+#: src/PostTypes.php:147
+msgid "No floors found."
+msgstr ""
+
+#: src/PostTypes.php:149
+msgid "New floor"
+msgstr ""
+
+#: src/PostTypes.php:150
+msgid "View floor"
+msgstr ""
+
+#: src/PostTypes.php:151
+msgid "Search floors"
+msgstr ""
+
+#: src/PostTypes.php:153
+msgid "No floors found in Trash."
+msgstr ""
+
+#: src/PostTypes.php:166
+msgid "Add new unit"
+msgstr ""
+
+#: src/PostTypes.php:167
+msgid "Edit unit"
+msgstr ""
+
+#: src/PostTypes.php:168
+msgid "Search units"
+msgstr ""
+
+#: src/PostTypes.php:169
+msgid "No units found."
+msgstr ""
+
+#: src/PostTypes.php:171
+msgid "New unit"
+msgstr ""
+
+#: src/PostTypes.php:172
+msgid "View unit"
+msgstr ""
+
+#: src/PostTypes.php:174
+msgid "No units found in Trash."
+msgstr ""
+
+#: src/PostTypes.php:188 templates/unit-details.php:287
+msgid "Finish standard"
+msgstr ""
+
+#: src/PostTypes.php:189
+msgid "Add new finish standard"
+msgstr ""
+
+#: src/PostTypes.php:190
+msgid "Edit finish standard"
+msgstr ""
+
+#: src/PostTypes.php:191
+msgid "Search finish standards"
+msgstr ""
+
+#: src/PostTypes.php:192
+msgid "No finish standards found."
+msgstr ""
+
+#: src/PostTypes.php:194
+msgid "New finish standard"
+msgstr ""
+
+#: src/PostTypes.php:196
+msgid "No finish standards found in Trash."
+msgstr ""
+
+#: src/PostTypes.php:209
+msgid "Salesperson"
+msgstr ""
+
+#: src/PostTypes.php:210
+msgid "Add new salesperson"
+msgstr ""
+
+#: src/PostTypes.php:211
+msgid "Edit salesperson"
+msgstr ""
+
+#: src/PostTypes.php:212
+msgid "Search salespeople"
+msgstr ""
+
+#: src/PostTypes.php:213
+msgid "No salespeople found."
+msgstr ""
+
+#: src/PostTypes.php:215
+msgid "New salesperson"
+msgstr ""
+
+#: src/PostTypes.php:218
+msgid "Set photo"
+msgstr ""
+
+#: src/PostTypes.php:219
+msgid "Remove photo"
+msgstr ""
+
+#: src/PostTypes.php:220
+msgid "Use as photo"
+msgstr ""
+
+#: src/PostTypes.php:221
+msgid "No salespeople found in Trash."
+msgstr ""
+
+#: src/PriceHistory.php:48
+msgid "Import from a file"
+msgstr ""
+
+#: src/PriceHistory.php:49
+msgid "Added manually"
+msgstr ""
+
+#: src/PriceHistory.php:68 src/Rest.php:80 src/Rest.php:96
+msgid "Unit not found."
+msgstr ""
+
+#: src/PriceHistory.php:72
+msgid "Enter a valid date."
+msgstr ""
+
+#: src/PriceHistory.php:75
+msgid "The date cannot be in the future."
+msgstr ""
+
+#: src/PriceHistory.php:79
+msgid "Enter a price greater than zero."
+msgstr ""
+
+#: src/Sample.php:27
+msgid "Example"
+msgstr ""
+
+#: src/Sample.php:27
+msgid "This is not your picture. Click to enlarge."
+msgstr ""
+
+#: src/Sample.php:244
+msgid "Sample unit – the data and images only show how the card looks."
+msgstr ""
+
+#: src/Sample.php:249
+msgid "Anna Kowalska"
+msgstr ""
+
+#: src/Sample.php:249
+msgid "Sales advisor"
+msgstr ""
+
+#: src/Sample.php:249
+msgid "Mon–Fri 9:00–17:00"
+msgstr ""
+
+#: src/Sample.php:249
+msgid "Polish, English"
+msgstr ""
+
+#: src/Sample.php:257
+msgid "Developer standard"
+msgstr ""
+
+#: src/Sample.php:199 src/UnitData.php:659
+msgctxt "unit image"
+msgid "Plan"
+msgstr ""
+
+#. translators: %s: e-mail address (link); {unit} stays as it is – it becomes
+#. the unit name
+#: src/Settings.php:219
+msgid "Interested in {unit}? Write to us at %s – we will send you the details and arrange a visit."
+msgstr ""
+
+#: src/Settings.php:80
+msgctxt "URL slug"
+msgid "estate"
+msgstr ""
+
+#: src/Settings.php:81
+msgctxt "URL slug"
+msgid "building"
+msgstr ""
+
+#: src/Settings.php:82
+msgctxt "URL slug"
+msgid "unit"
+msgstr ""
+
+#: src/Spreadsheet.php:62
+msgid "This server cannot read Excel files (the PHP “zip” module is missing). In Excel choose “Save as” › “CSV” and upload that file."
+msgstr ""
+
+#: src/Spreadsheet.php:65
+msgid "We cannot read this Excel file. Open it in Excel, choose “Save as” › “Excel workbook (.xlsx)” or “CSV” and use the new file."
+msgstr ""
+
+#: src/Spreadsheet.php:84
+msgid "This file is not an Excel workbook (.xlsx). Save it as “Excel workbook (.xlsx)” or “CSV” and use the new file."
+msgstr ""
+
+#: src/Spreadsheet.php:132 src/UnitImport.php:163 src/UnitImport.php:202
+msgid "The file is empty."
+msgstr ""
+
+#: src/Statuses.php:24
+msgid "Available"
+msgstr ""
+
+#: src/Statuses.php:33
+msgid "Reserved"
+msgstr ""
+
+#: src/Statuses.php:42
+msgid "Sold"
+msgstr ""
+
+#: src/Statuses.php:55
+msgid "Unavailable"
+msgstr ""
+
+#: src/Statuses.php:64
+msgid "Hidden"
+msgstr ""
+
+#. translators: %s: price
+#: src/UnitData.php:214
+msgid "Lowest price in the 30 days before the reduction: %s"
+msgstr ""
+
+#. translators: %s: price
+#: src/UnitData.php:216
+msgid "Lowest price in the last 30 days: %s"
+msgstr ""
+
+#: src/UnitExport.php:48 src/UnitImport.php:1358
+msgctxt "sheet name"
+msgid "units"
+msgstr ""
+
+#: src/UnitImport.php:146
+msgid "This is an old Excel file (.xls) or a file protected with a password. In Excel choose “Save as” › “Excel workbook (.xlsx)” (without a password) or “CSV” and use the new file."
+msgstr ""
+
+#: src/UnitImport.php:150
+msgid "This is a web page, not an Excel or CSV file. If it comes from an address, the address must download the file directly, without logging in."
+msgstr ""
+
+#: src/UnitImport.php:210
+msgid "We cannot tell which unit is which: the file needs the columns “building” and “number” (or “unit ID”). Use the sample file as a template."
+msgstr ""
+
+#. translators: %s: column names from the file
+#: src/UnitImport.php:212
+msgid "Columns we did not recognize: %s."
+msgstr ""
+
+#. translators: %d: maximum number of rows
+#: src/UnitImport.php:222
+msgid "The file has more than %d rows. Split it into smaller files."
+msgstr ""
+
+#: src/UnitImport.php:237
+msgid "The file has no rows with units."
+msgstr ""
+
+#. translators: %d: row number in the file
+#: src/UnitImport.php:342
+msgid "The same unit ID already appears in row %d."
+msgstr ""
+
+#: src/UnitImport.php:392
+msgid "Missing unit number."
+msgstr ""
+
+#: src/UnitImport.php:414
+msgid "The unit number is too long (max. 40 characters)."
+msgstr ""
+
+#. translators: %d: row number in the file
+#: src/UnitImport.php:419
+msgid "The same unit number already appears in row %d."
+msgstr ""
+
+#. translators: 1: unit ID, 2: number of the unit with this ID, 3: number in
+#. the row
+#: src/UnitImport.php:433
+msgid "The unit ID “%1$s” belongs to unit “%2$s”, but this row has number “%3$s” (also an existing unit). Fix the ID or the number."
+msgstr ""
+
+#. translators: 1: unit number, 2: its current unit ID
+#: src/UnitImport.php:445
+msgid "Unit “%1$s” already has another unit ID (%2$s)."
+msgstr ""
+
+#: src/UnitImport.php:450
+msgid "Moves to another floor – its outline will be removed and has to be drawn on the new plan."
+msgstr ""
+
+#: src/UnitImport.php:477
+msgid "“Belongs to” is only for garages, parking spaces and storage rooms."
+msgstr ""
+
+#. translators: 1: number of the main unit, 2: status name
+#: src/UnitImport.php:542
+msgid "Status as in %1$s: %2$s – a garage, parking space or storage room always has the status of the unit it belongs to."
+msgstr ""
+
+#. translators: 1: list of unit numbers, e.g. "G1, K3", 2: status name
+#: src/UnitImport.php:566
+msgid "%1$s (belongs to this unit) will also get the status: %2$s."
+msgstr ""
+
+#. translators: %s: unit number
+#: src/UnitImport.php:598
+msgid "More than one unit in this building has number “%s”, so it is not clear which one the unit belongs to. Give the units different numbers (or write the unit ID)."
+msgstr ""
+
+#. translators: %s: unit number
+#: src/UnitImport.php:602
+msgid "Main unit “%s” was not found in this building."
+msgstr ""
+
+#: src/UnitImport.php:607
+msgid "A unit cannot belong to itself – write the number of the apartment."
+msgstr ""
+
+#. translators: 1: unit number, 2: unit type, e.g. Garage
+#: src/UnitImport.php:618
+msgid "“%1$s” is a unit of type “%2$s” – a garage, parking space or storage room belongs to an apartment or a commercial unit."
+msgstr ""
+
+#: src/UnitImport.php:661
+msgid "Missing building."
+msgstr ""
+
+#. translators: 1: building name, 2: list like "Green Estate: 17054, Hill Park:
+#. 17069"
+#: src/UnitImport.php:675
+msgid "More than one building is named “%1$s” – write its ID instead of the name: %2$s."
+msgstr ""
+
+#. translators: %s: building name
+#: src/UnitImport.php:680
+msgid "Building “%s” was not found."
+msgstr ""
+
+#: src/UnitImport.php:694
+msgid "Missing level – the building has floors, so the unit must be assigned to one (e.g. 0 = ground floor)."
+msgstr ""
+
+#. translators: 1: building name, 2: lowest level, 3: highest level, 4: level
+#. from the file
+#: src/UnitImport.php:729
+msgid "“%1$s” has levels from %2$d to %3$d, so level %4$d looks like a mistake. Correct the file – or, if the building is taller, change its number of storeys first."
+msgstr ""
+
+#. translators: 1: building name, 2: floor name, e.g. Floor 2
+#: src/UnitImport.php:739
+msgid "“%1$s” has no floor “%2$s” yet. Add it in the building first (“Create missing floors”), then upload the file again."
+msgstr ""
+
+#. translators: 1: level, 2: building name
+#: src/UnitImport.php:748
+msgid "Level “%1$s” in “%2$s” is not clear – enter a number from -5 to 80 (0 = ground floor, -1 = underground) or e.g. “Ground floor”, “Floor 2”."
+msgstr ""
+
+#. translators: %s: building name
+#: src/UnitImport.php:750
+msgid "“%s” has no floors – leave the level empty."
+msgstr ""
+
+#. translators: %s: unit name
+#: src/UnitImport.php:843
+msgid "More than one unit in this building is named “%s” – add unit numbers."
+msgstr ""
+
+#. translators: 1: unit number or name, 2: building name from the file
+#: src/UnitImport.php:957
+msgid "More than one unit “%1$s” in “%2$s” – add the unit ID or the level column."
+msgstr ""
+
+#. translators: 1: unit number or name, 2: building name from the file
+#: src/UnitImport.php:959
+msgid "There is no unit “%1$s” in “%2$s”."
+msgstr ""
+
+#. translators: 1: column name, 2: value from the file
+#: src/UnitImport.php:972
+msgid "Invalid value in column “%1$s”: %2$s"
+msgstr ""
+
+#: src/UnitImport.php:988
+msgid "(a whole number, e.g. 3)"
+msgstr ""
+
+#: src/UnitImport.php:1000
+msgid "you can assign names from other systems to statuses in Settings › Statuses."
+msgstr ""
+
+#: src/UnitImport.php:1047
+msgid "e.g. Q4 2027 or “Ready to move in”"
+msgstr ""
+
+#. translators: %d: row number
+#: src/UnitImport.php:1110
+msgid "Row %d: you cannot create units."
+msgstr ""
+
+#. translators: 1: row number, 2: error message
+#: src/UnitImport.php:1122
+msgid "Row %1$d: %2$s"
+msgstr ""
+
+#. translators: %d: row number
+#: src/UnitImport.php:1130
+msgid "Row %d: the unit no longer exists."
+msgstr ""
+
+#. translators: %d: row number
+#: src/UnitImport.php:1135
+msgid "Row %d: you cannot edit this unit."
+msgstr ""
+
+#: src/UnitImport.php:1269
+msgid "This import is no longer available. Upload the file again."
+msgstr ""
+
+#: src/UnitImport.php:1439
+msgid "Apartment with a garden."
+msgstr ""
+
+#: src/UnitImport.php:99
+msgctxt "CSV column"
+msgid "unit ID"
+msgstr ""
+
+#: src/UnitImport.php:100
+msgctxt "CSV column"
+msgid "building"
+msgstr ""
+
+#: src/UnitImport.php:101
+msgctxt "CSV column"
+msgid "level"
+msgstr ""
+
+#: src/UnitImport.php:102
+msgctxt "CSV column"
+msgid "number"
+msgstr ""
+
+#: src/UnitImport.php:103
+msgctxt "CSV column"
+msgid "name"
+msgstr ""
+
+#: src/UnitImport.php:104
+msgctxt "CSV column"
+msgid "type"
+msgstr ""
+
+#: src/UnitImport.php:105
+msgctxt "CSV column"
+msgid "status"
+msgstr ""
+
+#: src/UnitImport.php:106
+msgctxt "CSV column"
+msgid "area"
+msgstr ""
+
+#: src/UnitImport.php:107
+msgctxt "CSV column"
+msgid "rooms"
+msgstr ""
+
+#: src/UnitImport.php:108
+msgctxt "CSV column"
+msgid "price"
+msgstr ""
+
+#: src/UnitImport.php:109
+msgctxt "CSV column"
+msgid "net price"
+msgstr ""
+
+#: src/UnitImport.php:110
+msgctxt "CSV column"
+msgid "promotional price"
+msgstr ""
+
+#: src/UnitImport.php:111
+msgctxt "CSV column"
+msgid "lowest price in 30 days"
+msgstr ""
+
+#: src/UnitImport.php:112
+msgctxt "CSV column"
+msgid "promotion"
+msgstr ""
+
+#: src/UnitImport.php:113
+msgctxt "CSV column"
+msgid "promotion badge"
+msgstr ""
+
+#: src/UnitImport.php:114
+msgctxt "CSV column"
+msgid "balcony"
+msgstr ""
+
+#: src/UnitImport.php:115
+msgctxt "CSV column"
+msgid "terrace"
+msgstr ""
+
+#: src/UnitImport.php:116
+msgctxt "CSV column"
+msgid "garden"
+msgstr ""
+
+#: src/UnitImport.php:117
+msgctxt "CSV column"
+msgid "exposure"
+msgstr ""
+
+#: src/UnitImport.php:118
+msgctxt "CSV column"
+msgid "completion"
+msgstr ""
+
+#: src/UnitImport.php:119
+msgctxt "CSV column"
+msgid "video"
+msgstr ""
+
+#: src/UnitImport.php:120
+msgctxt "CSV column"
+msgid "additional information"
+msgstr ""
+
+#: src/UnitImport.php:121
+msgctxt "CSV column"
+msgid "description"
+msgstr ""
+
+#: src/UnitImport.php:122
+msgctxt "CSV column"
+msgid "belongs to"
+msgstr ""
+
+#: src/UnitTypes.php:30
+msgid "Apartment"
+msgstr ""
+
+#: src/UnitTypes.php:32
+msgid "Outdoor parking space"
+msgstr ""
+
+#: src/UnitTypes.php:33
+msgid "Garage"
+msgstr ""
+
+#: src/UnitTypes.php:34
+msgid "Storage room"
+msgstr ""
+
+#: templates/unit-details.php:43
+msgid "Back to the investment"
+msgstr ""
+
+#: templates/unit-details.php:75
+msgid "This unit has been sold"
+msgstr ""
+
+#: templates/unit-details.php:76
+msgid "Its details are kept for reference. See the other units still available in this investment."
+msgstr ""
+
+#: templates/unit-details.php:78
+msgid "See available units"
+msgstr ""
+
+#: templates/unit-details.php:85
+msgid "Accessory unit – sold together with:"
+msgstr ""
+
+#: templates/unit-details.php:97
+msgid "Enlarge the image"
+msgstr ""
+
+#: templates/unit-details.php:115
+msgid "Image %1$d of %2$d"
+msgstr ""
+
+#: templates/unit-details.php:219
+msgid "Download unit card"
+msgstr ""
+
+#: templates/unit-details.php:220
+msgid "Information prospectus"
+msgstr ""
+
+#: templates/unit-details.php:221
+msgid "Video / 360° tour"
+msgstr ""
+
+#: templates/unit-details.php:251
+msgid "Virtual 360° tour"
+msgstr ""
+
+#: templates/unit-details.php:274
+msgid "Play the video"
+msgstr ""
+
+#: templates/unit-details.php:274
+msgid "Start the tour"
+msgstr ""
+
+#: templates/unit-details.php:277
+msgid "Content from %s – loads after you click"
+msgstr ""
+
+#: templates/unit-details.php:289
+msgid "Prices with finish are estimates – the final cost is agreed individually."
+msgstr ""
+
+#: templates/unit-details.php:308 templates/unit-details.php:314
+msgid "Included in the price"
+msgstr ""
+
+#: templates/unit-details.php:313
+msgid "Estimated price with this finish"
+msgstr ""
+
+#: templates/unit-details.php:321
+msgid "Gallery: %s"
+msgstr ""
+
+#: templates/unit-details.php:337
+msgid "Download specification (PDF)"
+msgstr ""
+
+#: templates/unit-details.php:364
+msgid "Your contact person"
+msgstr ""
+
+#: templates/unit-details.php:364
+msgid "Your contact people"
+msgstr ""
+
+#: templates/unit-details.php:393
+msgid "Open the unit page"
+msgstr ""
+
+#: templates/unit-details.php:205
+msgctxt "price of a unit with its accessory units"
+msgid "Total"
+msgstr ""
+
+#: templates/units-list.php:50
+msgid "Filter units"
+msgstr ""
+
+#: templates/units-list.php:288
+msgid "No units match the selected filters."
+msgstr ""
+
+#: templates/units-list.php:292
+msgid "Pages"
+msgstr ""
+
+#: templates/units-list.php:306
+msgid "No units to show yet."
+msgstr ""
+
+#: templates/viewer.php:37 templates/viewer.php:39
+msgid "Interactive plan: Building Explorer"
+msgstr ""
+
+#: assets/blocks/units/editor.js:24 assets/blocks/units/editor.js:76
+#: assets/blocks/units/editor.js:87 assets/blocks/units/editor.js:105
+#: assets/blocks/units/editor.js:165 assets/blocks/units/editor.js:175
+#: assets/blocks/units/editor.js:179 assets/blocks/units/editor.js:187
+#: assets/blocks/viewer/editor.js:24 assets/blocks/viewer/editor.js:76
+#: assets/blocks/viewer/editor.js:87 assets/blocks/viewer/editor.js:105
+#: assets/blocks/viewer/editor.js:161 assets/blocks/viewer/editor.js:171
+#: assets/blocks/viewer/editor.js:175 assets/blocks/viewer/editor.js:183
+#: assets/blocks/viewer/editor.js:237
+msgid "As in settings"
+msgstr ""
+
+#: assets/blocks/units/editor.js:29 assets/blocks/viewer/editor.js:29
+msgid "Empty = as in settings (Units list tab)."
+msgstr ""
+
+#: assets/blocks/units/editor.js:102 assets/blocks/viewer/editor.js:102
+msgid "The list starts filtered to this type; visitors can switch the filter to “All”."
+msgstr ""
+
+#: assets/blocks/units/editor.js:137 assets/blocks/units/editor.js:195
+#: assets/blocks/viewer/editor.js:141 assets/blocks/viewer/editor.js:191
+msgid "from"
+msgstr ""
+
+#: assets/blocks/units/editor.js:138 assets/blocks/units/editor.js:195
+#: assets/blocks/viewer/editor.js:142 assets/blocks/viewer/editor.js:191
+msgid "to"
+msgstr ""
+
+#: assets/blocks/units/editor.js:171 assets/blocks/units/editor.js:235
+#: assets/blocks/viewer/editor.js:167 assets/blocks/viewer/editor.js:247
+msgid "Unit types"
+msgstr ""
+
+#: assets/blocks/units/editor.js:198 assets/blocks/units/editor.js:240
+#: assets/blocks/viewer/editor.js:194 assets/blocks/viewer/editor.js:252
+msgid "Default area (m²)"
+msgstr ""
+
+#: assets/blocks/units/editor.js:201 assets/blocks/units/editor.js:241
+#: assets/blocks/viewer/editor.js:197 assets/blocks/viewer/editor.js:253
+msgid "Default price range"
+msgstr ""
+
+#: assets/blocks/units/editor.js:224
+msgid "Units from"
+msgstr ""
+
+#: assets/blocks/units/editor.js:226 assets/blocks/units/editor.js:247
+msgid "All units"
+msgstr ""
+
+#: assets/blocks/units/editor.js:230
+msgid "What to show"
+msgstr ""
+
+#: assets/blocks/units/editor.js:233 assets/blocks/viewer/editor.js:245
+msgid "E.g. untick “Sold” to list only units still on offer."
+msgstr ""
+
+#: assets/blocks/units/editor.js:235 assets/blocks/viewer/editor.js:247
+msgid "E.g. only apartments, or a separate list of garages and storage rooms."
+msgstr ""
+
+#: assets/blocks/units/editor.js:240 assets/blocks/viewer/editor.js:252
+msgid "The list starts filtered to this range; visitors can change it. Leave empty for the full range."
+msgstr ""
+
+#: assets/blocks/units/editor.js:248
+msgid "the list with filters is visible on the page. Change the scope in the block settings."
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:223 assets/blocks/viewer/editor.js:274
+msgid "Unit list below the plan"
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:224
+msgid "Units with filters below the plan. Hovering a row highlights the unit on the plan."
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:230
+msgid "What the list shows"
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:231
+msgid "The plan always shows all units; these options limit only the list."
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:233
+msgid "The list follows the plan"
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:234
+msgid "Yes: only the units of the building or floor open on the plan. No: always all units."
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:237 assets/blocks/viewer/editor.js:238
+#: assets/blocks/viewer/editor.js:274
+msgid "Yes"
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:266
+msgid "Select the estate, building or floor to show. The interactive view is visible on the page."
+msgstr ""
+
+#: assets/blocks/viewer/editor.js:272
+msgid "Preview of the picture – on the page it is interactive (outlines, floors, unit windows)."
+msgstr ""
+
+#: building-explorer.php
+msgid "Building Explorer – Interactive Floor Plans & Apartment Selector"
+msgstr ""
+
+#: building-explorer.php
+msgid "Interactive buildings, floor plans and unit availability for real estate developers."
+msgstr ""
+
+#: building-explorer.php
+msgid "MEDIACHANGER"
+msgstr ""
+
+#: assets/blocks/units/block.json
+msgctxt "block title"
+msgid "Units list"
+msgstr ""
+
+#: assets/blocks/units/block.json
+msgctxt "block description"
+msgid "List of units with filters (type, building, storey, rooms, area, price, availability)."
+msgstr ""
+
+#: assets/blocks/units/block.json assets/blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "apartments"
+msgstr ""
+
+#: assets/blocks/units/block.json assets/blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "units"
+msgstr ""
+
+#: assets/blocks/units/block.json
+msgctxt "block keyword"
+msgid "list"
+msgstr ""
+
+#: assets/blocks/units/block.json
+msgctxt "block keyword"
+msgid "filters"
+msgstr ""
+
+#: assets/blocks/viewer/block.json
+msgctxt "block title"
+msgid "Building Explorer"
+msgstr ""
+
+#: assets/blocks/viewer/block.json
+msgctxt "block description"
+msgid "Interactive estate, building or floor view with unit availability."
+msgstr ""
+
+#: assets/blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "floor plan"
+msgstr ""
+
+#: assets/blocks/viewer/block.json
+msgctxt "block keyword"
+msgid "building"
+msgstr ""

@@ -1,0 +1,10 @@
+/* Building Explorer in the admin menu (Admin\Menu::style()) – loaded on every admin screen, so only this. */
+#adminmenu .wp-submenu a[href$="page=bexp-settings"].current { background: rgba(255, 255, 255, .08); color: #fff; font-weight: 600; }
+#adminmenu #menu-posts-bexp_building div.wp-menu-image::before { content: ""; display: inline-block; width: 20px; height: 20px; padding: 0; margin-top: 7px; background-color: currentColor; -webkit-mask: var(--bexp-menu-icon) center / 20px 20px no-repeat; mask: var(--bexp-menu-icon) center / 20px 20px no-repeat; }
+/* Numbers of entries: a quiet grey badge on the right – not the red "waiting" bubble of WordPress. */
+#adminmenu .bexp-menu-count { float: right; min-width: 18px; padding: 0 6px; border-radius: 9px; background: rgba(240, 246, 252, .12); color: #c3c4c7; font-size: 11px; line-height: 18px; text-align: center; box-sizing: border-box; }
+#adminmenu .bexp-menu-count.is-zero { opacity: .5; }
+#adminmenu .wp-submenu a.current .bexp-menu-count { background: rgba(240, 246, 252, .2); color: #fff; }
+/* The estate part (Estates, Buildings, Floors, Units) set off with thin lines above and below. */
+#adminmenu .wp-submenu li:has(> a[href$="post_type=bexp_estate"]) { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(240, 246, 252, .15); }
+#adminmenu .wp-submenu li:has(> a[href$="post_type=bexp_unit"]) { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(240, 246, 252, .15); }

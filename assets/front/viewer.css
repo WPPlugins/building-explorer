@@ -1,0 +1,4590 @@
+/* Building Explorer – view on the site.
+ * Style: minimalist, no rounded corners, graphite + warm grey, thin lines instead of shadows.
+ * Adjust the look in the theme with variables, e.g.: .bexp-viewer { --bexp-accent: #0a5; --bexp-radius: 6px; }
+ * The plan (.bexp-viewer), the list (.bexp-units) and the windows (unit, enquiry…) have their own values
+ * (Settings › Plan / Units list / Unit card) – the unit window (.bexp-viewer__modal) sits inside the plan or the list,
+ * so it starts from the defaults again instead of inheriting their colors. */
+
+.bexp-viewer,
+.bexp-units,
+.bexp-unit,
+.bexp-viewer__modal,
+
+.bexp-contact,
+.bexp-lightbox {
+  --bexp-accent: #1c1c1c; /* akcent: przyciski, aktywne elementy, fokus */
+  --bexp-text: inherit;
+  --bexp-muted: #7c7c78;
+  --bexp-border: #e3e2de;
+  --bexp-line: #1c1c1c; /* mocna linia: pola wyboru, przyciski */
+  --bexp-surface: #fff;
+  --bexp-soft: #f6f5f2;
+  --bexp-tint: #f1efea; /* panel background (e.g. filters) – sets them apart from the white page and the table */
+  --bexp-radius: 0;
+  --bexp-text-strong: #1c1c1c;
+  --bexp-panel: rgba(255, 255, 255, 0.96);
+  --bexp-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.06);
+  --bexp-shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.18);
+  
+  --bexp-promo: #b5482b; /* promotion badge and highlight (list, unit window) */
+  --bexp-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  /* Labels (filters, table headers, parameters): small capitals with letter spacing. */
+  --bexp-label-size: 0.72em;
+  --bexp-label-spacing: 0.12em;
+  color: var(--bexp-text);
+}
+
+/* ---------- Theme-proof reset ----------
+ * General theme rules (button, a, li, label, input[type="text"], table td, .entry-content ul li…) must not change the plugin.
+ * Inside the plugin's containers every such property goes back to the browser default ("revert" = as on a page without a theme);
+ * the plugin's own rules then set what they need. Specificity is exactly 0,2,0 (:is() = one class, :where() = 0,
+ * :not(.bexp-raw, .wpcf7 *) = one class): above any theme rule with at most one class, attribute or pseudo-class, below the plugin's
+ * own rules (.bexp-units .bexp-units__x = 0,2,0, later in this file – they win). So every plugin rule for an element
+ * inside a container needs at least two classes. Add class="bexp-raw" to an element to leave it to the theme; markup of other
+ * plugins (the Contact Form 7 form in the enquiry window) is left out too – their CSS has the same specificity and loads earlier.
+ * Width / height / fill of images and SVG are not touched – "revert" would drop their width/height/fill attributes.
+ * Test: node tools/e2e-hostile-theme.mjs */
+:is(.bexp-viewer, .bexp-units, .bexp-unit, .bexp-contact, .bexp-lightbox, .bexp-history, .bexp-single)
+  :where(a, abbr, article, aside, b, blockquote, button, caption, code, dd, details, dl, dt, em, fieldset, figcaption, figure, footer,
+    h1, h2, h3, h4, h5, h6, header, hr, i, input, label, legend, li, mark, nav, ol, output, p, section, select, small, span, strong,
+    sub, summary, sup, table, tbody, td, textarea, tfoot, th, thead, time, tr, ul):not(.bexp-raw, .wpcf7 *) {
+  display: revert;
+  float: revert;
+  clear: revert;
+  width: revert;
+  height: revert;
+  min-width: revert;
+  min-height: revert;
+  max-width: revert;
+  max-height: revert;
+  margin: revert;
+  padding: revert;
+  border: revert;
+  border-radius: revert;
+  background: revert;
+  box-shadow: revert;
+  outline: revert;
+  outline-offset: revert;
+  opacity: revert;
+  filter: revert;
+  transform: revert;
+  transition: revert;
+  appearance: revert;
+  color: revert;
+  font: revert;
+  letter-spacing: revert;
+  word-spacing: revert;
+  text-transform: revert;
+  text-decoration: revert;
+  text-align: revert;
+  text-indent: revert;
+  text-shadow: revert;
+  vertical-align: revert;
+  white-space: revert;
+  list-style: revert;
+  border-collapse: revert;
+  border-spacing: revert;
+  table-layout: revert;
+  caption-side: revert;
+}
+:is(.bexp-viewer, .bexp-units, .bexp-unit, .bexp-contact, .bexp-lightbox, .bexp-history, .bexp-single)
+  :where(img, svg, iframe, video, canvas):not(.bexp-raw, .wpcf7 *) {
+  display: revert;
+  float: revert;
+  min-width: revert;
+  min-height: revert;
+  margin: revert;
+  padding: revert;
+  border: revert;
+  border-radius: revert;
+  background: revert;
+  box-shadow: revert;
+  opacity: revert;
+  filter: revert;
+  transform: revert;
+  transition: revert;
+  vertical-align: revert;
+  overflow: revert;
+}
+/* The Contact Form 7 form (enquiry window): only what CF7 itself does not style – text elements, and the text of its spans
+   (CF7's own rules for .wpcf7-list-item, .wpcf7-spinner, hidden fields stay; fields are styled further down). Also 0,2,0. */
+.bexp-contact :where(.wpcf7) :where(p, label, a, b, strong, em, i, small, ul, ol, li, h1, h2, h3, h4, h5, h6, br, input, select, textarea, button):not(.bexp-raw) {
+  display: revert;
+  float: revert;
+  width: revert;
+  height: revert;
+  min-height: revert;
+  max-height: revert;
+  outline: revert;
+  opacity: revert;
+  transform: revert;
+  transition: revert;
+  appearance: revert;
+  vertical-align: revert;
+  min-width: revert;
+  max-width: revert;
+  margin: revert;
+  padding: revert;
+  border: revert;
+  border-radius: revert;
+  background: revert;
+  box-shadow: revert;
+  color: revert;
+  font: revert;
+  letter-spacing: revert;
+  word-spacing: revert;
+  text-transform: revert;
+  text-decoration: revert;
+  text-align: revert;
+  text-indent: revert;
+  text-shadow: revert;
+  list-style: revert;
+}
+.bexp-contact :where(.wpcf7) :where(span):not(.bexp-raw) {
+  color: revert;
+  font: revert;
+  letter-spacing: revert;
+  word-spacing: revert;
+  text-transform: revert;
+  text-decoration: revert;
+  text-align: revert;
+  text-indent: revert;
+  text-shadow: revert;
+}
+/* Bullets / icons themes add with ::before / ::after on list items and links. */
+:is(.bexp-viewer, .bexp-units, .bexp-unit, .bexp-contact, .bexp-lightbox, .bexp-history, .bexp-single)
+  :where(li, a):not(.bexp-raw, .wpcf7 *)::before,
+:is(.bexp-viewer, .bexp-units, .bexp-unit, .bexp-contact, .bexp-lightbox, .bexp-history, .bexp-single)
+  :where(li, a):not(.bexp-raw, .wpcf7 *)::after {
+  content: revert;
+}
+
+.bexp-viewer {
+  position: relative;
+  margin: 1.5em 0;
+}
+
+.bexp-viewer *,
+.bexp-units *,
+.bexp-unit *,
+.bexp-contact *,
+.bexp-history * {
+  box-sizing: border-box;
+}
+
+/* Plan at 100% width + navigation layer above it */
+.bexp-viewer .bexp-viewer__canvas {
+  position: relative;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-soft);
+}
+.bexp-viewer .bexp-viewer__plan {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--bexp-radius);
+}
+.bexp-viewer .bexp-viewer__plan img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+.bexp-viewer .bexp-viewer__plan svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bexp-viewer .bexp-viewer__empty {
+  margin: 0;
+  padding: 3em 1em;
+  color: var(--bexp-muted);
+  text-align: center;
+}
+
+.bexp-viewer .bexp-viewer__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  padding: 12px;
+  pointer-events: none;
+}
+.bexp-viewer .bexp-viewer__overlay > * {
+  pointer-events: auto;
+}
+.bexp-viewer .bexp-viewer__canvas:not(.has-plan) .bexp-viewer__overlay {
+  position: static;
+}
+
+/* Jasne panele nad planem */
+.bexp-viewer .bexp-viewer__nav,
+.bexp-viewer .bexp-viewer__floor-btn,
+.bexp-viewer .bexp-viewer__legend {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--bexp-panel);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--bexp-shadow);
+}
+.bexp-viewer .bexp-viewer__nav {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  padding: 10px 18px 10px 10px;
+  border-radius: var(--bexp-radius);
+}
+.bexp-viewer .bexp-viewer__back {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0;
+  border: 1px solid var(--bexp-border);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface);
+  color: var(--bexp-text-strong);
+  font-size: 1em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), border-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__back span {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-top: -0.1em;
+}
+.bexp-viewer .bexp-viewer__back[hidden] {
+  display: none;
+}
+.bexp-viewer .bexp-viewer__back:hover,
+.bexp-viewer .bexp-viewer__back:focus-visible {
+  border-color: var(--bexp-accent);
+  background: var(--bexp-accent);
+  color: #fff;
+}
+.bexp-viewer .bexp-viewer__heading {
+  min-width: 0;
+}
+.bexp-viewer .bexp-viewer__title {
+  margin: 0;
+  color: var(--bexp-text-strong);
+  font-size: 1.15em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+.bexp-viewer .bexp-viewer__counts {
+  margin: 0;
+  color: var(--bexp-muted);
+  font-size: 0.85em;
+}
+.bexp-viewer .bexp-viewer__counts:empty {
+  display: none;
+}
+
+/* Okruszki */
+.bexp-viewer .bexp-viewer__crumbs[hidden] {
+  display: none;
+}
+.bexp-viewer .bexp-viewer__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  margin: 0 0 0.2em;
+  padding: 0;
+  list-style: none;
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.bexp-viewer .bexp-viewer__crumbs li::after {
+  content: "/";
+  margin-left: 0.5em;
+  color: var(--bexp-border);
+}
+.bexp-viewer .bexp-viewer__crumbs li {
+  margin-right: 0.25em;
+}
+.bexp-viewer .bexp-viewer__crumbs a {
+  color: var(--bexp-muted);
+  text-decoration: none;
+}
+.bexp-viewer .bexp-viewer__crumbs a:hover,
+.bexp-viewer .bexp-viewer__crumbs a:focus-visible {
+  color: var(--bexp-text-strong);
+}
+
+/* Floor up / down – on the right */
+.bexp-viewer .bexp-viewer__floornav {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bexp-viewer .bexp-viewer__floornav:empty {
+  display: none;
+}
+
+/* "Dots" navigation (Settings › Plan): vertical on the right, at mid-height of the image. */
+.bexp-viewer .bexp-viewer__stage {
+  position: relative;
+}
+.bexp-viewer .bexp-viewer__dots {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+.bexp-viewer .bexp-viewer__dots ol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-panel);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--bexp-shadow);
+  list-style: none;
+}
+.bexp-viewer .bexp-viewer__dots li {
+  margin: 0;
+}
+/* Dot: large click area (24 px), visible circle 12 px. */
+.bexp-viewer .bexp-viewer__dot-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--bexp-radius);
+  text-decoration: none;
+}
+/* Dot – always a circle (whatever the navigation shape), 1 px border; current floor filled. */
+.bexp-viewer .bexp-viewer__dot-link::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--bexp-dot, var(--bexp-accent));
+  border-radius: 50%;
+  background: transparent;
+  transition: transform 0.2s var(--bexp-ease), background-color 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__dot-link:hover::before,
+.bexp-viewer .bexp-viewer__dot-link:focus-visible::before {
+  transform: scale(1.35);
+}
+.bexp-viewer .bexp-viewer__dot-link.is-active::before {
+  background: var(--bexp-dot, var(--bexp-accent));
+}
+.bexp-viewer .bexp-viewer__dot-link:focus-visible {
+  outline: 1px solid var(--bexp-dot, var(--bexp-accent));
+  outline-offset: 0;
+}
+/* Floor name: to the left of the dot, on hover / focus (screen readers always read it). */
+.bexp-viewer .bexp-viewer__dot-label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 0.55em 0.9em;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface);
+  box-shadow: var(--bexp-shadow);
+  color: var(--bexp-text-strong);
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(4px, -50%);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.bexp-viewer .bexp-viewer__dot-link:hover .bexp-viewer__dot-label,
+.bexp-viewer .bexp-viewer__dot-link:focus-visible .bexp-viewer__dot-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bexp-viewer .bexp-viewer__dot-link::before,
+  .bexp-viewer .bexp-viewer__dot-label {
+    transition: none;
+  }
+}
+.bexp-viewer .bexp-viewer__floor-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.8em 1.1em;
+  border-radius: var(--bexp-radius);
+  color: var(--bexp-text-strong);
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__floor-arrow {
+  color: inherit;
+  font-size: 0.85em;
+}
+.bexp-viewer a.bexp-viewer__floor-btn:hover,
+.bexp-viewer a.bexp-viewer__floor-btn:focus-visible {
+  background: var(--bexp-accent);
+  color: #fff;
+}
+.bexp-viewer a.bexp-viewer__floor-btn:hover .bexp-viewer__floor-arrow,
+.bexp-viewer a.bexp-viewer__floor-btn:focus-visible .bexp-viewer__floor-arrow {
+  color: #fff;
+}
+.bexp-viewer .bexp-viewer__floor-btn.is-disabled {
+  opacity: 0.45;
+}
+
+/* Name panel hidden at the top level (the estate name alone – redundant). */
+.bexp-viewer .bexp-viewer__nav[hidden] {
+  display: none;
+}
+
+/* "Edit" for logged-in editors – bottom right corner, dimmed until hover. */
+.bexp-viewer .bexp-viewer__edit {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.35em 0.7em;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-panel);
+  color: var(--bexp-text-strong);
+  font-size: 0.75em;
+  line-height: 1.2;
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__edit:hover,
+.bexp-viewer .bexp-viewer__edit:focus-visible {
+  opacity: 1;
+}
+.bexp-viewer .bexp-viewer__edit[hidden] {
+  display: none;
+}
+
+/* Legend – bottom left corner of the plan */
+.bexp-viewer .bexp-viewer__legend {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.4em;
+  margin: 0;
+  padding: 0.75em 1.1em;
+  border-radius: var(--bexp-radius);
+  list-style: none;
+  color: var(--bexp-text-strong);
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-viewer .bexp-viewer__legend[hidden] {
+  display: none;
+}
+.bexp-viewer .bexp-viewer__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+/* Outlines. Highlighting separately for buildings, floors and units (Settings › Appearance, variables set by viewer.js):
+   --bexp-show-<type> 1 = always visible, 0 = only on hover; --bexp-fill-<type> = fill opacity.
+   --bexp-hover-<type> = opacity on hover / focus (always at least 0.2 more than the always-on value);
+   --bexp-line-<type> = outline width in px (0 = none). */
+.bexp-viewer {
+  --bexp-show-building: 1;
+  --bexp-show-floor: 1;
+  --bexp-show-unit: 1;
+  --bexp-fill-building: 0.12;
+  --bexp-fill-floor: 0.12;
+  --bexp-fill-unit: 0.3;
+  --bexp-hover-building: 0.5;
+  --bexp-hover-floor: 0.5;
+  --bexp-hover-unit: 0.5;
+  --bexp-line-building: 2; /* outline width in px: 0 none, 1 thin, 2 normal */
+  --bexp-line-floor: 2;
+  --bexp-line-unit: 2;
+}
+.bexp-viewer .bexp-viewer__shape {
+  --bexp-rest: var(--bexp-fill-unit);
+  --bexp-show: var(--bexp-show-unit);
+  --bexp-hover: var(--bexp-hover-unit);
+  --bexp-line: var(--bexp-line-unit); /* outline width in px, 0 = no outline stroke (keyboard focus shows it anyway) */
+  fill: var(--bexp-shape-color);
+  fill-opacity: calc(var(--bexp-rest) * var(--bexp-show));
+  stroke: var(--bexp-shape-color);
+  stroke-opacity: calc(var(--bexp-show) * min(1, var(--bexp-line)));
+  stroke-width: calc(max(1, var(--bexp-line)) * 1px);
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+  transition: fill-opacity 0.15s, stroke-opacity 0.15s;
+}
+.bexp-viewer .bexp-viewer__shape.is-building {
+  --bexp-rest: var(--bexp-fill-building);
+  --bexp-show: var(--bexp-show-building);
+  --bexp-hover: var(--bexp-hover-building);
+  --bexp-line: var(--bexp-line-building);
+}
+.bexp-viewer .bexp-viewer__shape.is-floor {
+  --bexp-rest: var(--bexp-fill-floor);
+  --bexp-show: var(--bexp-show-floor);
+  --bexp-hover: var(--bexp-hover-floor);
+  --bexp-line: var(--bexp-line-floor);
+}
+.bexp-viewer .bexp-viewer__shape:hover,
+.bexp-viewer .bexp-viewer__shape.is-hover,
+.bexp-viewer .bexp-viewer__shape:focus-visible {
+  fill-opacity: min(1, max(var(--bexp-hover), calc(var(--bexp-rest) + 0.2)));
+  stroke-opacity: min(1, var(--bexp-line));
+}
+.bexp-viewer .bexp-viewer__shape:focus-visible {
+  stroke-width: 4px;
+  stroke-opacity: 1;
+}
+/* Non-clickable unit (e.g. sold) – weaker than the others, also on hover. */
+.bexp-viewer .bexp-viewer__shape.is-disabled {
+  cursor: default;
+  fill-opacity: calc(var(--bexp-rest) * var(--bexp-show) * 0.67);
+}
+.bexp-viewer .bexp-viewer__shape.is-disabled:hover,
+.bexp-viewer .bexp-viewer__shape.is-disabled.is-hover {
+  fill-opacity: min(1, max(0.3, calc(var(--bexp-rest) + 0.1)));
+}
+/* Filters of the list below the plan: outlines without matching units – dimmed and dashed (still clickable), but in their
+ * own color (status / building color), so the plan always matches the legend. */
+.bexp-viewer .bexp-viewer__shape.is-dimmed {
+  fill-opacity: calc(min(var(--bexp-rest), 0.3) * var(--bexp-show) * 0.45);
+  stroke-opacity: calc(var(--bexp-show) * 0.6);
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+}
+.bexp-viewer .bexp-viewer__shape.is-dimmed:hover,
+.bexp-viewer .bexp-viewer__shape.is-dimmed.is-hover {
+  fill-opacity: min(1, calc(var(--bexp-rest) + 0.05));
+  stroke-opacity: 0.8;
+}
+
+/* List of items below the plan */
+.bexp-viewer .bexp-viewer__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bexp-viewer .bexp-viewer__item {
+  margin: 0;
+}
+.bexp-viewer .bexp-viewer__item.is-empty,
+.bexp-viewer .bexp-viewer__list > li > a {
+  display: block;
+  padding: 0.6em 0.8em;
+  color: var(--bexp-muted);
+}
+.bexp-viewer .bexp-viewer__item-btn {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 0.5em;
+  width: 100%;
+  height: 100%;
+  padding: 1em 2.2em 1em 1.1em;
+  border: 1px solid var(--bexp-border);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bexp-viewer button.bexp-viewer__item-btn:hover,
+.bexp-viewer .bexp-viewer__item-btn.is-hover,
+.bexp-viewer button.bexp-viewer__item-btn:focus-visible {
+  border-color: var(--bexp-accent);
+}
+.bexp-viewer button.bexp-viewer__item-btn:focus-visible {
+  outline: 1px solid var(--bexp-line);
+  outline-offset: 1px;
+}
+.bexp-viewer .bexp-viewer__item-btn.is-disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.bexp-viewer .bexp-viewer__item-title {
+  font-weight: 500;
+}
+.bexp-viewer .bexp-viewer__item-state {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--bexp-muted);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.bexp-viewer .bexp-viewer__item-meta {
+  grid-column: 1 / -1;
+  color: var(--bexp-muted);
+  font-size: 0.85em;
+}
+.bexp-viewer .bexp-viewer__item-arrow {
+  position: absolute;
+  top: 50%;
+  right: 0.8em;
+  transform: translateY(-50%);
+  color: var(--bexp-accent);
+  font-size: 1.3em;
+}
+.bexp-viewer .bexp-viewer__dot,
+.bexp-units .bexp-viewer__dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: var(--bexp-radius);
+}
+.bexp-viewer .bexp-viewer__legend .bexp-viewer__dot {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+/* Tooltip – light, at the cursor */
+.bexp-viewer .bexp-viewer__tip {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  gap: 0.2em;
+  min-width: 180px;
+  max-width: 280px;
+  padding: 0.9em 1.1em;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface);
+  color: var(--bexp-text-strong);
+  font-size: 0.875em;
+  line-height: 1.45;
+  pointer-events: none;
+  box-shadow: var(--bexp-shadow);
+}
+.bexp-viewer .bexp-viewer__tip[hidden] {
+  display: none;
+}
+.bexp-viewer .bexp-viewer__tip-title {
+  margin-bottom: 0.15em;
+  font-size: 1.05em;
+  font-weight: 500;
+}
+.bexp-viewer .bexp-viewer__tip-state {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.bexp-viewer .bexp-viewer__tip-meta {
+  color: var(--bexp-muted);
+}
+.bexp-viewer .bexp-viewer__tip-cta {
+  margin-top: 0.4em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--bexp-border);
+  color: var(--bexp-text-strong);
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+
+/* ---------- Unit window (shared by the plan and the units list) ---------- */
+.bexp-viewer .bexp-viewer__modal,
+.bexp-units .bexp-viewer__modal,
+.bexp-contact {
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-window-bg, var(--bexp-surface));
+  color: inherit;
+  box-shadow: var(--bexp-shadow-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Thin scrollbar in the plugin colors (Firefox + Chrome / Safari below). */
+  scrollbar-width: thin;
+  scrollbar-color: #c4c2bc transparent;
+}
+.bexp-viewer .bexp-viewer__modal::-webkit-scrollbar,
+.bexp-units .bexp-viewer__modal::-webkit-scrollbar,
+.bexp-contact::-webkit-scrollbar {
+  width: 8px;
+}
+.bexp-viewer .bexp-viewer__modal::-webkit-scrollbar-track,
+.bexp-units .bexp-viewer__modal::-webkit-scrollbar-track,
+.bexp-contact::-webkit-scrollbar-track {
+  background: transparent;
+}
+.bexp-viewer .bexp-viewer__modal::-webkit-scrollbar-thumb,
+.bexp-units .bexp-viewer__modal::-webkit-scrollbar-thumb,
+.bexp-contact::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bexp-surface);
+  background: #c4c2bc;
+}
+.bexp-viewer .bexp-viewer__modal::-webkit-scrollbar-thumb:hover,
+.bexp-units .bexp-viewer__modal::-webkit-scrollbar-thumb:hover,
+.bexp-contact::-webkit-scrollbar-thumb:hover {
+  background: var(--bexp-muted);
+}
+
+.bexp-viewer .bexp-viewer__modal::backdrop,
+.bexp-units .bexp-viewer__modal::backdrop,
+.bexp-contact::backdrop {
+  background: rgba(20, 20, 18, 0.6);
+}
+/* ---------- Window animations (unit, enquiry, zoom) ----------
+ * Opening: the backdrop fades into darkness, the window slides in slightly from below and grows to 100 %.
+ * Closing: the .is-closing class (viewer.js – closeDialog()) plays the reverse motion, then dialog.close().
+ * Height change after the content loads – smooth (Web Animations in viewer.js). */
+
+.bexp-viewer .bexp-viewer__modal[open],
+.bexp-units .bexp-viewer__modal[open],
+.bexp-contact[open],
+.bexp-history[open] {
+  animation: bexp-modal-in 0.38s var(--bexp-ease);
+}
+
+.bexp-viewer .bexp-viewer__modal[open]::backdrop,
+.bexp-units .bexp-viewer__modal[open]::backdrop,
+.bexp-contact[open]::backdrop,
+.bexp-history[open]::backdrop,
+.bexp-lightbox[open]::backdrop {
+  animation: bexp-fade-in 0.3s ease-out;
+}
+.bexp-lightbox[open] {
+  animation: bexp-fade-in 0.25s ease-out;
+}
+
+.bexp-viewer .bexp-viewer__modal.is-closing,
+.bexp-units .bexp-viewer__modal.is-closing,
+.bexp-contact.is-closing,
+.bexp-history.is-closing {
+  animation: bexp-modal-out 0.22s ease-in forwards;
+}
+
+.bexp-viewer .bexp-viewer__modal.is-closing::backdrop,
+.bexp-units .bexp-viewer__modal.is-closing::backdrop,
+.bexp-contact.is-closing::backdrop,
+.bexp-history.is-closing::backdrop,
+.bexp-lightbox.is-closing::backdrop,
+.bexp-lightbox.is-closing {
+  animation: bexp-fade-out 0.22s ease-in forwards;
+}
+/* Window content after loading: a subtle slide-in (also when moving apartment ↔ garage in the same window). */
+
+.bexp-viewer__modal-body > .bexp-unit {
+  animation: bexp-content-in 0.4s var(--bexp-ease) both;
+}
+/* Loading: a box with a height close to the content + a thin progress bar (the window does not "jump"). */
+.bexp-viewer .bexp-viewer__loading,
+.bexp-units .bexp-viewer__loading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(56vh, 520px);
+  margin: 0 !important;
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-viewer .bexp-viewer__loading::after,
+.bexp-units .bexp-viewer__loading::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 1.6em);
+  left: 50%;
+  width: 120px;
+  height: 1px;
+  margin-left: -60px;
+  background: linear-gradient(90deg, transparent, var(--bexp-text-strong), transparent) 0 0 / 50% 100% no-repeat var(--bexp-border);
+  animation: bexp-loading 1.1s ease-in-out infinite;
+}
+@keyframes bexp-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+@keyframes bexp-modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+@keyframes bexp-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bexp-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bexp-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes bexp-loading {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.bexp-viewer .bexp-viewer__modal-inner,
+.bexp-units .bexp-viewer__modal-inner,
+.bexp-contact .bexp-contact__inner {
+  position: relative;
+  padding: 2.75em 3em 2.5em;
+}
+/* × – stays in the top right corner when scrolling a long window (sticky + float: the content flows around it). */
+.bexp-viewer .bexp-viewer__close,
+.bexp-units .bexp-viewer__close,
+.bexp-contact .bexp-contact__close {
+  position: sticky;
+  z-index: 3;
+  top: 0.6em;
+  float: right;
+  width: 2.25em;
+  height: 2.25em;
+  margin: -1.6em -2.1em 0 1em;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-close-bg, var(--bexp-surface));
+  color: var(--bexp-unit-close-text, var(--bexp-text-strong));
+  font-size: 1.35em;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__close:hover,
+.bexp-units .bexp-viewer__close:hover,
+.bexp-contact .bexp-contact__close:hover,
+.bexp-viewer .bexp-viewer__close:focus-visible,
+.bexp-units .bexp-viewer__close:focus-visible,
+.bexp-contact .bexp-contact__close:focus-visible {
+  background: var(--bexp-soft);
+}
+.bexp-viewer .bexp-viewer__loading,
+.bexp-units .bexp-viewer__loading,
+.bexp-viewer .bexp-viewer__error,
+.bexp-units .bexp-viewer__error {
+  margin: 3em 0;
+  text-align: center;
+  color: var(--bexp-muted);
+}
+html.bexp-modal-open,
+html.bexp-contact-open {
+  overflow: hidden;
+}
+
+/* ---------- Unit details (window and unit page) ---------- */
+.bexp-unit {
+  line-height: 1.5;
+}
+.bexp-unit .bexp-unit__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1em 2em;
+  margin-bottom: 2em;
+  padding-bottom: 1.5em;
+  border-bottom: 1px solid var(--bexp-unit-header-line, var(--bexp-border));
+}
+.bexp-unit .bexp-unit__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.6em;
+  margin: 0 0 0.6em;
+  color: var(--bexp-unit-eyebrow, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-unit .bexp-unit__title {
+  margin: 0;
+  color: var(--bexp-unit-title, var(--bexp-text-strong));
+  font-size: 2.4em;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.bexp-unit .bexp-unit__title:focus {
+  outline: none;
+}
+.bexp-unit .bexp-unit__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+}
+/* Status: bordered label with a small square in the status color (no colored background). */
+.bexp-unit .bexp-unit__status,
+.bexp-unit .bexp-unit__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.6em;
+  padding: 0 1em;
+  border: 1px solid var(--bexp-unit-status-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  color: var(--bexp-unit-status-text, var(--bexp-text-strong));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.bexp-unit .bexp-unit__status::before {
+  content: "";
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-status-color);
+}
+.bexp-unit .bexp-unit__edit:hover,
+.bexp-unit .bexp-unit__edit:focus-visible {
+  border-color: var(--bexp-line);
+}
+
+/* "← Back to the development" above the unit page header. */
+.bexp-unit .bexp-unit__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 1.25em;
+  color: var(--bexp-unit-back, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.bexp-unit .bexp-unit__back:hover,
+.bexp-unit .bexp-unit__back:focus-visible {
+  color: var(--bexp-text-strong);
+}
+/* Sold unit (the page stays for old links) – a notice instead of the price and the enquiry. */
+.bexp-unit .bexp-unit__sold {
+  margin: -0.75em 0 2em;
+  padding: 1em 1.25em;
+  border-left: 2px solid var(--bexp-status-color, currentColor);
+  background: var(--bexp-unit-sold-bg, var(--bexp-tint));
+}
+.bexp-unit .bexp-unit__sold p {
+  margin: 0;
+}
+.bexp-unit .bexp-unit__sold-title {
+  color: var(--bexp-unit-sold-text, var(--bexp-text-strong));
+  font-weight: 500;
+}
+.bexp-unit .bexp-unit__sold-link {
+  display: inline-block;
+  margin-top: 0.75em;
+  color: var(--bexp-unit-sold-text, var(--bexp-text-strong));
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.bexp-unit .bexp-unit__sold-text {
+  margin-top: 0.25em !important;
+  color: var(--bexp-unit-note, var(--bexp-muted));
+}
+.bexp-unit .bexp-unit__owner {
+  margin: -0.75em 0 2em;
+  color: var(--bexp-unit-note, var(--bexp-muted));
+}
+.bexp-unit .bexp-unit__owner a,
+.bexp-unit .bexp-unit__package dt a {
+  color: var(--bexp-text-strong);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* Rzut + galeria | dane lokalu */
+.bexp-unit .bexp-unit__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3em;
+  align-items: start;
+}
+/* No image: a grey box with the same proportions as the photo (unit window 4:3, standard card 16:10). */
+.bexp-unit .bexp-unit__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  aspect-ratio: 4 / 3;
+  background: var(--bexp-unit-media-bg, var(--bexp-soft));
+  color: var(--bexp-muted);
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-align: center;
+  text-transform: uppercase;
+}
+.bexp-unit .bexp-unit__placeholder svg {
+  width: 2.75em;
+  height: 2.75em;
+  opacity: 0.6;
+}
+.bexp-unit .bexp-unit__standard-image.bexp-unit__placeholder {
+  aspect-ratio: 16 / 10;
+}
+/* Unit photos: large photo (plan – on a grey box, fully visible; visualization – cropped to fill the box) + thumbnails. */
+.bexp-unit .bexp-unit__media {
+  min-width: 0;
+}
+.bexp-unit .bexp-unit__stage {
+  position: relative;
+  margin: 0;
+  background: var(--bexp-unit-media-bg, var(--bexp-soft));
+}
+.bexp-unit .bexp-unit__stage-link {
+  display: block;
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+.bexp-unit .bexp-unit__stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bexp-unit .bexp-unit__stage.is-plan img {
+  padding: 1.5em;
+  object-fit: contain;
+}
+.bexp-unit .bexp-unit__stage-caption {
+  position: absolute;
+  top: 0.75em;
+  left: 0.75em;
+  padding: 0.45em 0.75em;
+  background: var(--bexp-unit-caption-bg, var(--bexp-surface));
+  color: var(--bexp-unit-caption-text, var(--bexp-text-strong));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.bexp-unit .bexp-unit__stage-caption:empty {
+  display: none;
+}
+.bexp-unit .bexp-unit__zoom {
+  position: absolute;
+  right: 0.75em;
+  bottom: 0.75em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25em;
+  height: 2.25em;
+  border: 1px solid var(--bexp-border);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface);
+  color: var(--bexp-text-strong);
+  transition: border-color 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__stage-link:hover .bexp-unit__zoom,
+.bexp-unit .bexp-unit__stage-link:focus-visible .bexp-unit__zoom {
+  border-color: var(--bexp-line);
+}
+.bexp-unit .bexp-unit__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 0.5em;
+  margin: 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bexp-unit .bexp-unit__thumbs li {
+  margin: 0;
+}
+.bexp-unit .bexp-unit__thumb {
+  position: relative;
+  display: block;
+  background: var(--bexp-unit-media-bg, var(--bexp-soft));
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color 0.2s var(--bexp-ease), opacity 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__thumb.is-plan img {
+  padding: 0.35em;
+  object-fit: contain;
+}
+.bexp-unit .bexp-unit__thumb:hover img,
+.bexp-unit .bexp-unit__thumb[aria-current="true"] img {
+  opacity: 1;
+}
+/* Selected thumbnail: graphite 2 px frame (inside, without shifting the layout). */
+.bexp-unit .bexp-unit__thumb[aria-current="true"] {
+  outline: 2px solid var(--bexp-unit-thumb-active, var(--bexp-accent));
+  outline-offset: -2px;
+}
+.bexp-unit .bexp-unit__thumb:focus-visible {
+  outline: 2px solid var(--bexp-accent);
+  outline-offset: 2px;
+}
+.bexp-unit .bexp-unit__thumb-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0.2em 0.45em;
+  background: var(--bexp-unit-caption-bg, var(--bexp-surface));
+  color: var(--bexp-unit-caption-text, var(--bexp-text-strong));
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+/* Galleries in the standard cards */
+.bexp-unit .bexp-unit__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 0.5em;
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bexp-unit .bexp-unit__gallery li {
+  margin: 0;
+}
+.bexp-unit .bexp-unit__gallery a {
+  display: block;
+  cursor: zoom-in;
+}
+.bexp-unit .bexp-unit__gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--bexp-radius);
+  transition: opacity 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__gallery a:hover img {
+  opacity: 0.8;
+}
+
+/* Key figures: equal boxes with a thin border – each with the same inner spacing. */
+.bexp-unit .bexp-unit__facts {
+  display: grid;
+  /* Equal boxes, but a number never wider than its box: a box takes at least its content (text values wrap). */
+  grid-auto-columns: minmax(min-content, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5em;
+  margin: 0;
+  container-type: inline-size;
+}
+.bexp-unit .bexp-unit__fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45em;
+  min-width: 0;
+  padding: 0.85em 1em 0.9em;
+  border: 1px solid var(--bexp-unit-fact-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-fact-bg, var(--bexp-surface));
+}
+.bexp-unit .bexp-unit__fact dt,
+.bexp-unit .bexp-unit__price-label,
+.bexp-unit .bexp-unit__label,
+.bexp-unit .bexp-unit__param dt {
+  color: var(--bexp-muted);
+  font-size: var(--bexp-label-size);
+  font-weight: 400;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+/* Each kind of label has its own color (Settings › Unit card). */
+.bexp-unit .bexp-unit__fact dt {
+  color: var(--bexp-unit-fact-label, var(--bexp-muted));
+}
+.bexp-unit .bexp-unit__price-label {
+  color: var(--bexp-unit-price-label, var(--bexp-muted));
+}
+.bexp-unit .bexp-unit__label,
+.bexp-unit .bexp-unit__param dt {
+  color: var(--bexp-unit-param-label, var(--bexp-muted));
+}
+.bexp-unit .bexp-unit__fact dt {
+  line-height: 1.3;
+}
+.bexp-unit .bexp-unit__fact dd {
+  margin: 0;
+  color: var(--bexp-unit-fact-value, var(--bexp-text-strong));
+  font-size: 1.4em;
+  font-size: clamp(1em, 6.5cqi, 1.4em); /* smaller in a narrow column, so three boxes fit */
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* Text value (storey name, e.g. "Ground floor") – wraps inside the box instead of overflowing it */
+.bexp-unit .bexp-unit__fact.is-text dd {
+  white-space: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Price – highlighted box: [Price … Promotion] / price + struck-through regular price / per m² */
+.bexp-unit .bexp-unit__price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  margin-top: 0.75em;
+  padding: 1.1em 1.25em 1.2em;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-price-bg, var(--bexp-tint));
+}
+.bexp-unit .bexp-unit__price-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  min-height: 1.6em;
+}
+.bexp-unit .bexp-unit__price-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.75em;
+}
+/* (i) right after the current price (closer than the gap to the crossed-out price) */
+.bexp-unit .bexp-unit__price-main .bexp-info {
+  align-self: center;
+  margin-left: -0.5em;
+}
+.bexp-unit .bexp-unit__price-value {
+  color: var(--bexp-unit-price, var(--bexp-text-strong));
+  font-size: 1.9em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.bexp-unit .bexp-unit__price-m2 {
+  color: var(--bexp-unit-price-m2, var(--bexp-muted));
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+/* (i) with a popover (Templates::info, viewer.js initInfo) – e.g. the lowest price in the 30 days before a reduction.
+   The popover is in the top layer: not clipped by the scrolling table or the window; positioned by viewer.js. */
+.bexp-info.bexp-info {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.3em;
+  line-height: 0;
+}
+.bexp-info .bexp-info__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  color: var(--bexp-muted);
+  line-height: 0;
+  cursor: pointer;
+  appearance: none;
+}
+.bexp-info .bexp-info__btn:hover,
+.bexp-info .bexp-info__btn[aria-expanded="true"] {
+  color: var(--bexp-text-strong);
+}
+.bexp-info .bexp-info__btn:focus-visible {
+  outline: 2px solid var(--bexp-accent);
+  outline-offset: 1px;
+}
+.bexp-info .bexp-info__pop {
+  position: fixed;
+  inset: auto;
+  max-width: min(17rem, calc(100vw - 16px));
+  margin: 0;
+  padding: 0.6em 0.8em;
+  border: 1px solid var(--bexp-border);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  color: var(--bexp-text-strong);
+  font-size: 14px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+}
+/* Promotion: badge on the right in the "Price" line, regular price struck through next to the promotional one */
+.bexp-unit .bexp-unit__price-promo {
+  flex: 0 0 auto;
+  padding: 0.25em 0.65em;
+  border-radius: var(--bexp-radius);
+  line-height: 1.3;
+  background: var(--bexp-promo);
+  color: var(--bexp-unit-promo-text, #fff);
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-unit .bexp-unit__price-old {
+  font-size: 1.05em;
+}
+.bexp-unit .bexp-unit__price-old,
+.bexp-units .bexp-units__old {
+  color: var(--bexp-muted);
+  font-variant-numeric: tabular-nums;
+  text-decoration: line-through;
+}
+.bexp-unit .bexp-unit__price-old {
+  color: var(--bexp-unit-price-old, var(--bexp-muted));
+}
+.bexp-units .bexp-units__old {
+  color: var(--bexp-list-old, var(--bexp-muted));
+}
+.bexp-units .bexp-units__old {
+  display: block;
+  font-size: 0.8em;
+}
+
+/* Other parameters: label on the left, value on the right */
+.bexp-unit .bexp-unit__params {
+  margin: 1.25em 0 0;
+}
+.bexp-unit .bexp-unit__param {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.75em 0;
+  border-bottom: 1px solid var(--bexp-unit-param-line, var(--bexp-border));
+}
+.bexp-unit .bexp-unit__param dd {
+  margin: 0;
+  color: var(--bexp-unit-param-value, var(--bexp-text-strong));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* Accessory units: a quiet panel (soft background, smaller text, type as a small label) – visibly not one more parameter row. */
+.bexp-unit .bexp-unit__package {
+  margin-top: 1.75em;
+  padding: 0.85em 1em 0.25em;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-package-bg, var(--bexp-soft));
+  font-size: 0.9em;
+}
+.bexp-unit .bexp-unit__package .bexp-unit__label {
+  margin: 0;
+}
+.bexp-unit .bexp-unit__accs {
+  margin: 0.5em 0 0;
+}
+.bexp-unit .bexp-unit__acc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.6em 0;
+  border-top: 1px solid var(--bexp-unit-param-line, var(--bexp-border));
+}
+/* Type chip always on its own line above the name – the same layout for short and long types. */
+.bexp-unit .bexp-unit__acc dt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  min-width: 0;
+  color: var(--bexp-unit-param-value, var(--bexp-text-strong));
+}
+.bexp-unit .bexp-unit__acc--total dt {
+  display: block;
+}
+.bexp-unit .bexp-unit__acc-type {
+  color: var(--bexp-unit-param-label, var(--bexp-muted));
+  font-size: calc(var(--bexp-label-size) * 0.95);
+  letter-spacing: var(--bexp-label-spacing);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bexp-unit .bexp-unit__acc dd {
+  margin: 0;
+  color: var(--bexp-unit-param-value, var(--bexp-text-strong));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.bexp-unit .bexp-unit__acc--total {
+  border-top-color: var(--bexp-muted);
+}
+.bexp-unit .bexp-unit__acc--total dt,
+.bexp-unit .bexp-unit__acc--total dd {
+  font-weight: 600;
+}
+
+/* Buttons: the main one (enquiry) full width, below it the secondary ones side by side. */
+.bexp-unit .bexp-unit__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin-top: 1.75em;
+}
+.bexp-unit .bexp-unit__btn {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4em;
+  padding: 0.9em 1.4em;
+  border: 1px solid var(--bexp-unit-btn-border, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-btn-bg, var(--bexp-surface));
+  color: var(--bexp-unit-btn-text, var(--bexp-text-strong));
+  font-family: inherit;
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__btn:hover,
+.bexp-unit .bexp-unit__btn:focus-visible {
+  background: var(--bexp-unit-btn-hover-bg, var(--bexp-accent));
+  color: var(--bexp-unit-btn-hover-text, #fff);
+}
+.bexp-unit .bexp-unit__btn--primary {
+  min-height: 3.8em;
+  border-color: var(--bexp-unit-primary-bg, var(--bexp-accent));
+  background: var(--bexp-unit-primary-bg, var(--bexp-accent));
+  color: var(--bexp-unit-primary-text, #fff);
+}
+.bexp-unit .bexp-unit__btn--primary:hover,
+.bexp-unit .bexp-unit__btn--primary:focus-visible {
+  background: var(--bexp-unit-primary-hover-bg, var(--bexp-surface));
+  color: var(--bexp-unit-primary-hover-text, var(--bexp-accent));
+}
+.bexp-unit .bexp-unit__btn:focus-visible,
+.bexp-unit .bexp-unit__more:focus-visible,
+.bexp-unit .bexp-unit__stage-link:focus-visible,
+.bexp-unit .bexp-unit__doc:focus-visible,
+.bexp-unit .bexp-unit__gallery a:focus-visible {
+  outline: 2px solid var(--bexp-accent);
+  outline-offset: 2px;
+}
+
+/* Documents and links (unit card, prospectus, tour): rows with an icon and file type. */
+.bexp-unit .bexp-unit__docs {
+  margin: 0.5em 0 0;
+  padding: 0;
+  border-top: 1px solid var(--bexp-unit-section-line, var(--bexp-border));
+  list-style: none;
+}
+.bexp-unit .bexp-unit__docs li {
+  margin: 0;
+}
+.bexp-unit .bexp-unit__doc {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.95em 0.25em;
+  border-bottom: 1px solid var(--bexp-unit-section-line, var(--bexp-border));
+  color: var(--bexp-unit-doc-text, var(--bexp-text-strong));
+  text-decoration: none;
+  transition: background-color 0.2s var(--bexp-ease), padding 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__doc:hover {
+  padding-left: 0.6em;
+  background: var(--bexp-unit-doc-hover, var(--bexp-soft));
+}
+.bexp-unit .bexp-unit__doc-icon {
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--bexp-unit-doc-text, var(--bexp-text-strong));
+}
+.bexp-unit .bexp-unit__doc-label {
+  flex: 1;
+  font-weight: 500;
+}
+.bexp-unit .bexp-unit__doc-type {
+  color: var(--bexp-unit-doc-type, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+}
+
+/* Sections below: finish standards, description */
+.bexp-unit .bexp-unit__section {
+  margin-top: 3em;
+  padding-top: 2em;
+  border-top: 1px solid var(--bexp-unit-section-line, var(--bexp-border));
+}
+.bexp-unit .bexp-unit__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em 2em;
+  margin-bottom: 1.5em;
+}
+.bexp-unit .bexp-unit__section-title {
+  margin: 0;
+  color: var(--bexp-unit-section-title, var(--bexp-text-strong));
+  font-size: 1.5em;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.bexp-unit .bexp-unit__description .bexp-unit__section-title {
+  margin-bottom: 0.75em;
+}
+.bexp-unit .bexp-unit__section-link {
+  color: var(--bexp-unit-section-link, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.bexp-unit .bexp-unit__section-link:hover,
+.bexp-unit .bexp-unit__section-link:focus-visible {
+  color: var(--bexp-text-strong);
+}
+/* 360° tour / video: a 16:9 box with a background (unit photo) and a button; the frame is inserted after the click (viewer.js). */
+.bexp-unit .bexp-unit__embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bexp-text-strong);
+}
+.bexp-unit .bexp-unit__embed iframe,
+.bexp-unit .bexp-unit__embed-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.bexp-unit .bexp-unit__embed-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 1em;
+  overflow: hidden;
+  background: var(--bexp-text-strong);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.bexp-unit .bexp-unit__embed-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: opacity 0.3s var(--bexp-ease), transform 0.6s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__embed-cta,
+.bexp-unit .bexp-unit__embed-note {
+  position: relative; /* above the photo */
+}
+.bexp-unit .bexp-unit__embed-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 1em 1.5em;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__embed-note {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8em;
+}
+.bexp-unit .bexp-unit__embed-play:hover .bexp-unit__embed-cta,
+.bexp-unit .bexp-unit__embed-play:focus-visible .bexp-unit__embed-cta {
+  background: #fff;
+  color: var(--bexp-text-strong);
+}
+.bexp-unit .bexp-unit__embed-play:hover .bexp-unit__embed-poster {
+  opacity: 0.45;
+  transform: scale(1.02);
+}
+.bexp-unit .bexp-unit__embed-play:focus-visible {
+  outline: 2px solid var(--bexp-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bexp-unit .bexp-unit__embed-poster {
+    transition: none;
+    transform: none !important;
+  }
+}
+.bexp-unit .bexp-unit__section-note {
+  margin: 0;
+  color: var(--bexp-unit-note, var(--bexp-muted));
+  font-size: 0.875em;
+}
+.bexp-unit .bexp-unit__content {
+  max-width: 72ch;
+}
+.bexp-unit .bexp-unit__content > :first-child {
+  margin-top: 0;
+}
+
+/* Finish standards: cards side by side (easy to compare) */
+.bexp-unit .bexp-unit__standards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25em;
+}
+.bexp-unit .bexp-unit__standard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bexp-unit-standard-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-standard-bg, var(--bexp-surface));
+}
+.bexp-unit .bexp-unit__standard-image {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bexp-unit-media-bg, var(--bexp-soft));
+}
+.bexp-unit .bexp-unit__standard-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.bexp-unit .bexp-unit__standard-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.4em 1.5em 1.5em;
+}
+/* Title and the badge in two lines in every card – the same height, so the price blocks line up across the cards. */
+.bexp-unit .bexp-unit__standard-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55em;
+}
+.bexp-unit .bexp-unit__standard-title {
+  margin: 0;
+  color: var(--bexp-unit-section-title, var(--bexp-text-strong));
+  font-size: 1.2em;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.bexp-unit .bexp-unit__standard-rate {
+  padding: 0.35em 0.7em;
+  background: var(--bexp-unit-badge-bg, var(--bexp-tint));
+  color: var(--bexp-unit-badge-text, var(--bexp-text-strong));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bexp-unit .bexp-unit__standard-price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  margin: 1.1em 0 0;
+  padding: 0.9em 0;
+  border-top: 1px solid var(--bexp-unit-standard-border, var(--bexp-border));
+  border-bottom: 1px solid var(--bexp-unit-standard-border, var(--bexp-border));
+}
+.bexp-unit .bexp-unit__standard-price span {
+  color: var(--bexp-unit-note, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-unit .bexp-unit__standard-price strong {
+  color: var(--bexp-unit-param-value, var(--bexp-text-strong));
+  font-size: 1.3em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.bexp-unit .bexp-unit__standard-text {
+  margin-top: 1em;
+  color: var(--bexp-unit-note, var(--bexp-muted));
+  font-size: 0.94em;
+}
+.bexp-unit .bexp-unit__standard-text ul,
+.bexp-unit .bexp-unit__standard-text ol {
+  padding-left: 1.15em;
+}
+.bexp-unit .bexp-unit__standard-text > :first-child {
+  margin-top: 0;
+}
+.bexp-unit .bexp-unit__standard-text > :last-child {
+  margin-bottom: 0;
+}
+/* Finish card buttons: PDF specification and/or description page – at the bottom of the card, side by side (they wrap). */
+.bexp-unit .bexp-unit__standard-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: auto;
+  padding-top: 1.25em;
+}
+.bexp-unit .bexp-unit__standard-btn {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3em;
+  padding: 0.7em 1em;
+  border: 1px solid var(--bexp-unit-btn-border, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-btn-bg, var(--bexp-surface));
+  color: var(--bexp-unit-btn-text, var(--bexp-text-strong));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__standard-btn svg {
+  flex: 0 0 auto;
+}
+.bexp-unit .bexp-unit__standard-btn:hover,
+.bexp-unit .bexp-unit__standard-btn:focus-visible {
+  background: var(--bexp-unit-btn-hover-bg, var(--bexp-accent));
+  color: var(--bexp-unit-btn-hover-text, #fff);
+}
+.bexp-unit .bexp-unit__standard-btn:focus-visible {
+  outline: 2px solid var(--bexp-accent);
+  outline-offset: 2px;
+}
+.bexp-unit .bexp-unit__more {
+  color: var(--bexp-unit-section-link-strong, var(--bexp-text-strong));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-transform: uppercase;
+  text-underline-offset: 0.45em;
+}
+.bexp-unit .bexp-unit__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--bexp-unit-section-line, var(--bexp-border));
+}
+
+/* ---------- Unit enquiry window (form from the settings, e.g. Contact Form 7) ---------- */
+.bexp-contact {
+  max-width: 600px;
+}
+.bexp-contact .bexp-contact__header {
+  margin-bottom: 1.75em;
+  padding-bottom: 1.25em;
+  border-bottom: 1px solid var(--bexp-border);
+}
+/* Contact text instead of a form (Settings › General › Unit enquiries). */
+.bexp-contact .bexp-contact__text {
+  color: var(--bexp-text);
+  font-size: 1em;
+  line-height: 1.6;
+}
+.bexp-contact .bexp-contact__text > :first-child {
+  margin-top: 0;
+}
+.bexp-contact .bexp-contact__text > :last-child {
+  margin-bottom: 0;
+}
+.bexp-contact .bexp-contact__text p,
+.bexp-contact .bexp-contact__text ul,
+.bexp-contact .bexp-contact__text ol {
+  margin: 0 0 0.9em;
+}
+.bexp-contact .bexp-contact__text a {
+  color: var(--bexp-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bexp-contact .bexp-contact__text a:hover,
+.bexp-contact .bexp-contact__text a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+.bexp-contact .bexp-contact__text strong {
+  color: var(--bexp-text-strong);
+  font-weight: 600;
+}
+.bexp-contact .bexp-contact__eyebrow,
+.bexp-contact .bexp-contact__location {
+  margin: 0;
+  color: var(--bexp-muted);
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-contact [hidden] {
+  display: none !important;
+}
+/* The unit being asked about: main image thumbnail + development, name, type · building · floor · status, figures. */
+.bexp-contact .bexp-contact__unit {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  margin-top: 1em;
+}
+.bexp-contact .bexp-contact__image {
+  flex: 0 0 128px;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--bexp-soft);
+}
+.bexp-contact .bexp-contact__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bexp-contact .bexp-contact__image.is-plan img {
+  padding: 0.4em;
+  object-fit: contain;
+}
+.bexp-contact .bexp-contact__unit-text {
+  min-width: 0;
+}
+.bexp-contact .bexp-contact__investment {
+  margin: 0;
+  color: var(--bexp-text-strong);
+  font-size: var(--bexp-label-size);
+  font-weight: 600;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-contact .bexp-contact__title {
+  margin: 0.2em 0 0.25em;
+  color: var(--bexp-text-strong);
+  font-size: 1.75em;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.bexp-contact .bexp-contact__location {
+  margin: 0;
+  color: var(--bexp-muted);
+  font-size: 0.92em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Unit figures: a full row below the name, columns separated by a thin line (as in the unit window). */
+.bexp-contact .bexp-contact__facts {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 1.25em 0 0;
+  border-top: 1px solid var(--bexp-border);
+  border-bottom: 1px solid var(--bexp-border);
+}
+.bexp-contact .bexp-contact__facts > div {
+  padding: 0.75em 0.9em;
+  border-left: 1px solid var(--bexp-border);
+}
+.bexp-contact .bexp-contact__facts > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.bexp-contact .bexp-contact__facts dt {
+  color: var(--bexp-muted);
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-contact .bexp-contact__facts dd {
+  margin: 0.2em 0 0;
+  color: var(--bexp-text-strong);
+  font-size: 1.1em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .bexp-contact .bexp-contact__unit {
+    align-items: flex-start;
+  }
+  .bexp-contact .bexp-contact__image {
+    flex-basis: 88px;
+  }
+  /* Telefon: liczby 2 × 2 */
+  .bexp-contact .bexp-contact__facts {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .bexp-contact .bexp-contact__facts > div:nth-child(odd of :not([hidden])) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .bexp-contact .bexp-contact__facts > div:nth-child(even of :not([hidden])) {
+    padding-left: 0.9em;
+    border-left: 1px solid var(--bexp-border);
+  }
+  .bexp-contact .bexp-contact__facts > div:nth-child(n + 3 of :not([hidden])) {
+    border-top: 1px solid var(--bexp-border);
+  }
+  .bexp-contact .bexp-contact__title {
+    font-size: 1.4em;
+  }
+}
+.bexp-contact .bexp-contact__form p {
+  margin: 0 0 1em;
+}
+/* Field labels: graphite, small capitals (as in the rest of the plugin). The field is inside the <label> (CF7),
+ * so the field goes back to normal letters and size 1.25 × 0.8em = 1em (no zooming on iPhone). */
+.bexp-contact .bexp-contact__form label {
+  display: block;
+  color: var(--bexp-text-strong);
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bexp-contact .bexp-contact__form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="hidden"]),
+.bexp-contact .bexp-contact__form textarea,
+.bexp-contact .bexp-contact__form select {
+  display: block;
+  width: 100%;
+  margin-top: 0.4em;
+  padding: 0.9em 1em;
+  border: 1px solid #c9c7c0; /* a clear border – #e3e2de got lost on the white background */
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-soft);
+  color: var(--bexp-text-strong);
+  font: inherit;
+  font-size: 1.25em;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color 0.2s var(--bexp-ease), background-color 0.2s var(--bexp-ease), box-shadow 0.2s var(--bexp-ease);
+}
+.bexp-contact .bexp-contact__form ::placeholder {
+  color: #9a9893;
+  opacity: 1;
+}
+.bexp-contact .bexp-contact__form textarea {
+  height: 8.5em; /* CF7 daje rows="10" – za wysokie w oknie */
+  min-height: 6em;
+  resize: vertical;
+}
+.bexp-contact .bexp-contact__form input:hover,
+.bexp-contact .bexp-contact__form textarea:hover,
+.bexp-contact .bexp-contact__form select:hover,
+.bexp-contact .bexp-contact__form input:focus,
+.bexp-contact .bexp-contact__form textarea:focus,
+.bexp-contact .bexp-contact__form select:focus {
+  border-color: var(--bexp-line);
+  outline: none;
+}
+/* Active field: white background + graphite 2 px border (box-shadow – without shifting the layout). */
+.bexp-contact .bexp-contact__form input:not([type="checkbox"]):not([type="submit"]):focus,
+.bexp-contact .bexp-contact__form textarea:focus,
+.bexp-contact .bexp-contact__form select:focus {
+  background: var(--bexp-surface);
+  box-shadow: inset 0 0 0 1px var(--bexp-line);
+}
+/* Field with an error (CF7) */
+.bexp-contact .bexp-contact__form .wpcf7-not-valid {
+  border-color: #b3261e !important;
+}
+.bexp-contact .bexp-contact__form .wpcf7-list-item {
+  margin: 0;
+}
+.bexp-contact .bexp-contact__form .wpcf7-acceptance,
+.bexp-contact .bexp-contact__form .wpcf7-checkbox {
+  display: block;
+  color: var(--bexp-text-strong);
+  font-size: 0.88em;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.bexp-contact .bexp-contact__form .wpcf7-list-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7em;
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+.bexp-contact .bexp-contact__form input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0.15em 0 0;
+  accent-color: var(--bexp-accent);
+}
+.bexp-contact .bexp-contact__form input[type="submit"],
+.bexp-contact .bexp-contact__form button[type="submit"] {
+  width: 100%;
+  min-height: 3.8em;
+  padding: 0.9em 1.4em;
+  border: 1px solid var(--bexp-accent);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-accent);
+  color: #fff;
+  font: inherit;
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-contact .bexp-contact__form input[type="submit"]:hover,
+.bexp-contact .bexp-contact__form input[type="submit"]:focus-visible,
+.bexp-contact .bexp-contact__form button[type="submit"]:hover,
+.bexp-contact .bexp-contact__form button[type="submit"]:focus-visible {
+  background: var(--bexp-surface);
+  color: var(--bexp-accent);
+}
+.bexp-contact .bexp-contact__form input[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bexp-contact .wpcf7-spinner {
+  display: block;
+  margin: 0.75em auto 0;
+}
+.bexp-contact .wpcf7-not-valid-tip {
+  margin-top: 0.35em;
+  color: #b3261e;
+  font-size: 0.85em;
+}
+.bexp-contact .wpcf7 form .wpcf7-response-output {
+  margin: 1.25em 0 0;
+  padding: 0.9em 1.1em;
+  border: 1px solid var(--bexp-border);
+  font-size: 0.9em;
+}
+
+.bexp-single {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5em 16px 4em;
+}
+
+@media (max-width: 960px) {
+  .bexp-unit .bexp-unit__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2em;
+  }
+}
+@media (max-width: 782px) {
+  .bexp-unit .bexp-unit__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75em;
+  }
+  .bexp-unit .bexp-unit__title {
+    font-size: 2em;
+  }
+  .bexp-unit .bexp-unit__header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 1.5em;
+    padding-bottom: 1.25em;
+  }
+  .bexp-unit .bexp-unit__stage.is-plan img {
+    padding: 1em;
+  }
+  .bexp-unit .bexp-unit__section {
+    margin-top: 2.25em;
+    padding-top: 1.5em;
+  }
+}
+/* Phone: full-screen windows. */
+@media (max-width: 600px) {
+  .bexp-viewer .bexp-viewer__modal,
+  .bexp-units .bexp-viewer__modal,
+  .bexp-contact {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+  }
+  .bexp-viewer .bexp-viewer__modal-inner,
+  .bexp-units .bexp-viewer__modal-inner,
+  .bexp-contact .bexp-contact__inner {
+    padding: 1.75em 1.1em 2em;
+  }
+  .bexp-viewer .bexp-viewer__close,
+  .bexp-units .bexp-viewer__close,
+  .bexp-contact .bexp-contact__close {
+    margin: -1em -0.6em 0 0.75em;
+  }
+  .bexp-unit .bexp-unit__title {
+    font-size: 1.75em;
+  }
+  .bexp-unit .bexp-unit__facts {
+    gap: 0.4em;
+  }
+  .bexp-unit .bexp-unit__fact {
+    padding: 0.7em 0.75em 0.75em;
+  }
+  .bexp-unit .bexp-unit__fact dd {
+    font-size: 1.2em;
+    font-size: clamp(1em, 6.5cqi, 1.2em);
+  }
+  .bexp-unit .bexp-unit__price {
+    padding: 1em 1.1em;
+  }
+  .bexp-unit .bexp-unit__price-value {
+    font-size: 1.6em;
+  }
+  .bexp-unit .bexp-unit__standards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  
+  .bexp-viewer .bexp-viewer__modal[open],
+  .bexp-units .bexp-viewer__modal[open],
+  .bexp-contact[open],
+  .bexp-history[open],
+  .bexp-history[open]::backdrop,
+  .bexp-lightbox[open],
+  .bexp-viewer .bexp-viewer__modal[open]::backdrop,
+  .bexp-units .bexp-viewer__modal[open]::backdrop,
+  .bexp-contact[open]::backdrop,
+  .bexp-lightbox[open]::backdrop,
+  .bexp-viewer__modal-body > .bexp-unit,
+  .bexp-viewer .bexp-viewer__loading::after,
+  .bexp-units .bexp-viewer__loading::after {
+    animation: none;
+  }
+  .bexp-unit .bexp-unit__gallery img,
+  .bexp-unit .bexp-unit__btn {
+    transition: none;
+  }
+  .bexp-unit .bexp-unit__gallery a:hover img {
+    transform: none;
+  }
+}
+
+/* Narrow screens: panels above and below the plan, so they do not cover it. */
+@media (max-width: 600px) {
+  .bexp-viewer .bexp-viewer__canvas {
+    display: flex;
+    flex-direction: column;
+    background: none;
+  }
+  .bexp-viewer .bexp-viewer__overlay {
+    display: contents;
+  }
+  .bexp-viewer .bexp-viewer__edit {
+    order: 9;
+    align-self: flex-end;
+    margin-top: 8px;
+  }
+  .bexp-viewer .bexp-viewer__nav {
+    order: 1;
+    margin-bottom: 8px;
+    box-shadow: none;
+    border: 1px solid var(--bexp-border);
+  }
+  .bexp-viewer .bexp-viewer__floornav {
+    order: 2;
+    flex-direction: row;
+    margin-bottom: 8px;
+  }
+  .bexp-viewer .bexp-viewer__floor-btn {
+    flex: 1;
+    justify-content: center;
+    box-shadow: none;
+    border: 1px solid var(--bexp-border);
+  }
+  .bexp-viewer .bexp-viewer__stage {
+    order: 3;
+  }
+  .bexp-viewer .bexp-viewer__legend {
+    order: 4;
+    margin-top: 8px;
+    padding-left: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bexp-viewer .bexp-viewer__shape {
+    transition: none;
+  }
+}
+
+/* Building / floor tooltip – table of unit counts by status */
+.bexp-viewer .bexp-viewer__tip-table {
+  width: 100%;
+  margin: 0.35em 0 0;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 1em;
+}
+.bexp-viewer .bexp-viewer__tip-table th,
+.bexp-viewer .bexp-viewer__tip-table td {
+  padding: 0.2em 0;
+  border: 0;
+  border-top: 1px solid var(--bexp-border);
+  background: none;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.bexp-viewer .bexp-viewer__tip-table tr:first-child th,
+.bexp-viewer .bexp-viewer__tip-table tr:first-child td {
+  border-top: 0;
+}
+.bexp-viewer .bexp-viewer__tip-table th {
+  padding-right: 1.5em;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.bexp-viewer .bexp-viewer__tip-table th .bexp-viewer__dot {
+  margin-right: 0.45em;
+  vertical-align: -0.05em;
+}
+.bexp-viewer .bexp-viewer__tip-table td {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* Unit parameters: labels muted, values strong (prices may be long – no wrapping) */
+.bexp-viewer .bexp-viewer__tip-table.is-params th {
+  color: var(--bexp-muted);
+}
+.bexp-viewer .bexp-viewer__tip-table.is-params td {
+  color: var(--bexp-text-strong);
+  white-space: nowrap;
+}
+
+/* Extra information from the building (e.g. "Available in the next stage") */
+.bexp-viewer .bexp-viewer__tip-note {
+  margin-top: 0.2em;
+  color: var(--bexp-text-strong);
+  font-weight: 500;
+}
+
+/* Accessory unit (garage / storage room assigned to an apartment) */
+.bexp-viewer .bexp-viewer__tip-owner {
+  margin-top: 0.2em;
+  color: var(--bexp-muted);
+  font-style: italic;
+}
+.bexp-viewer .bexp-viewer__list[hidden] {
+  display: none;
+}
+.bexp-viewer .bexp-viewer__fallback {
+  margin: 12px 0 0;
+}
+
+/* Galeria lokalu – lightbox (osobny <dialog> nad oknem lokalu) */
+.bexp-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(10, 12, 16, 0.94);
+  color: #fff;
+  overscroll-behavior: contain;
+}
+.bexp-lightbox::backdrop {
+  background: transparent;
+}
+.bexp-lightbox .bexp-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 56px 72px;
+  touch-action: pan-y;
+}
+.bexp-lightbox .bexp-lightbox__img {
+  max-width: 100%;
+  max-height: calc(100% - 2em);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.bexp-lightbox .bexp-lightbox__count {
+  margin-top: 1em;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  opacity: 0.7;
+}
+.bexp-lightbox.bexp-lightbox button {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--bexp-radius);
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), border-color 0.2s var(--bexp-ease);
+}
+.bexp-lightbox button:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.bexp-lightbox button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.bexp-lightbox .bexp-lightbox__close {
+  top: 12px;
+  right: 12px;
+}
+.bexp-lightbox .bexp-lightbox__prev,
+.bexp-lightbox .bexp-lightbox__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.bexp-lightbox .bexp-lightbox__prev {
+  left: 12px;
+}
+.bexp-lightbox .bexp-lightbox__next {
+  right: 12px;
+}
+.bexp-lightbox.is-single .bexp-lightbox__prev,
+.bexp-lightbox.is-single .bexp-lightbox__next {
+  display: none;
+}
+@media (max-width: 600px) {
+  .bexp-lightbox .bexp-lightbox__figure {
+    padding: 56px 8px 72px;
+  }
+  .bexp-lightbox .bexp-lightbox__prev,
+  .bexp-lightbox .bexp-lightbox__next {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+}
+
+/* ---------- Lista lokali [building_explorer_units] ---------- */
+.bexp-units {
+  margin: 1.5em 0;
+}
+.bexp-units [hidden] {
+  display: none !important;
+}
+
+/* Filtry */
+/* Filters: grid of equal columns (every field – select list or slider – has the same width),
+ * labels on one line, controls of the same height; below an action bar ("Clear filters"). */
+/* Filter panel: row of select lists, row of sliders, row of active filters – each full width. */
+.bexp-units .bexp-units__filters {
+  --bexp-control-h: 2.9em; /* select list height – the slider is centered at this height */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin: 0 0 1.75em;
+  padding: 1.75em 1.75em 1.25em;
+  border: 0;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-filters-bg, var(--bexp-tint));
+}
+/* One row of equal fields – select lists and range buttons (area, price): as many columns as fields
+ * (auto-fit stretches them to the full width; hidden fields leave no gaps). */
+.bexp-units .bexp-units__selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); /* without JS / before units-list.js counts the fields */
+  grid-template-columns: repeat(var(--bexp-cols, 4), minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5em 1.25em;
+}
+.bexp-units .bexp-units__selects:not(:has(> .bexp-units__field:not([hidden]))) {
+  display: none; /* e.g. the list below the plan on a floor – all select lists hidden */
+}
+/* "Filters" button – only on a phone (below), where the fields fold under it. */
+.bexp-units .bexp-units__filters-toggle {
+  display: none;
+}
+.bexp-units .bexp-units__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.9em;
+}
+.bexp-units .bexp-units__field > span,
+.bexp-units .bexp-units__field > legend {
+  display: block;
+  min-height: 1.4em;
+  padding: 0;
+  overflow: hidden;
+  color: var(--bexp-list-label, var(--bexp-muted));
+  font-size: 0.78em;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Row of active filters (full grid width, thin line above it): active filter labels with × · "Clear filters".
+ * Visible only when there is something to show (units-list.js). */
+.bexp-units .bexp-units__active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1.25em;
+  min-height: 3em;
+  padding-top: 1em;
+  border-top: 1px solid var(--bexp-list-chip-border, var(--bexp-border));
+}
+.bexp-units .bexp-units__active .bexp-units__reset {
+  margin-left: auto;
+}
+/* "Copy link to results" (units-list.js) – before "Clear filters", both on the right. */
+.bexp-units .bexp-units__active .bexp-units__copy {
+  margin-left: auto;
+}
+.bexp-units .bexp-units__active .bexp-units__copy:not([hidden]) + .bexp-units__reset {
+  margin-left: 0;
+}
+/* "Sort by" – above the table, to the right of the unit count (label next to the list). */
+.bexp-units .bexp-units__sortby {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin: 0;
+  font-size: 0.9em;
+}
+.bexp-units .bexp-units__sortby > span {
+  color: var(--bexp-list-label, var(--bexp-muted));
+  font-size: 0.78em;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bexp-units .bexp-units__sortby select {
+  width: auto;
+  min-width: 13em;
+}
+
+/* Multiple-choice list (floor, rooms): a button like a select list + a panel with checkboxes.
+ * The native <select multiple> stays in the form (state, reset), but is invisible. */
+.bexp-units .bexp-ms__native {
+  display: none;
+}
+.bexp-units .bexp-ms {
+  position: relative;
+  min-width: 0;
+}
+.bexp-units .bexp-ms__button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--bexp-control-h, 2.9em);
+  margin: 0;
+  padding: 0 2.4em 0 0.9em;
+  border: 1px solid var(--bexp-list-field-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-field-bg, var(--bexp-surface)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c1c1c' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 0.95em center / 10px 6px;
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-ms__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bexp-units .bexp-ms__button:hover {
+  border-color: var(--bexp-list-field-hover, var(--bexp-muted));
+}
+.bexp-units .bexp-ms.is-open .bexp-ms__button,
+.bexp-units .bexp-ms__button:focus-visible {
+  border-color: var(--bexp-list-field-focus, var(--bexp-line));
+  outline: none;
+}
+.bexp-units .bexp-ms__panel {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  z-index: 30;
+  max-height: 16em;
+  min-width: 100%;
+  padding: 0.35em 0;
+  overflow-y: auto;
+  border: 1px solid var(--bexp-list-field-focus, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-field-bg, var(--bexp-surface));
+  box-shadow: var(--bexp-shadow);
+}
+.bexp-units .bexp-ms__option {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.6em 0.9em;
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  cursor: pointer;
+}
+.bexp-units .bexp-ms__option:hover,
+.bexp-units .bexp-ms__option:focus-within {
+  background: var(--bexp-list-field-hover-bg, var(--bexp-soft));
+}
+/* Checkbox in the list – a square with a tick. */
+.bexp-units .bexp-ms__option input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--bexp-list-check-border, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface) no-repeat center / 10px 8px;
+  cursor: pointer;
+}
+.bexp-units .bexp-ms__option input:checked {
+  background-color: var(--bexp-list-check, var(--bexp-accent));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l2.8 2.8L9 1.2' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+.bexp-units .bexp-ms__option input:focus-visible {
+  outline: 1px solid var(--bexp-line);
+  outline-offset: 2px;
+}
+/* Slider box – the same height as a select list; the bar centered vertically. */
+.bexp-units .bexp-units__slider-box {
+  clear: both;
+  display: flex;
+  align-items: center;
+  /* Spacing from the label as for a select list (0.6em in the field font). Padding, not margin – a margin
+   * after a floated label eats the "clearance". Content area = select list height, the bar in its middle. */
+  height: calc(var(--bexp-control-h, 2.9em) + 0.6em);
+  padding: 0.6em 9px 0;
+}
+.bexp-units .bexp-units__slider-box .bexp-units__slider {
+  flex: 1 1 auto;
+  margin: 0;
+}
+/* Select list: custom look (no system arrow) – thin border, SVG arrow. */
+.bexp-units .bexp-units__field > select, .bexp-units .bexp-units__sortby select,
+.bexp-units .bexp-units__field > input {
+  width: 100%;
+  min-width: 0;
+  height: var(--bexp-control-h, 2.9em);
+  margin: 0;
+  padding: 0 0.9em;
+  border: 1px solid var(--bexp-list-field-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background-color: var(--bexp-list-field-bg, var(--bexp-surface));
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  font: inherit;
+  box-shadow: none;
+  transition: border-color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__field > select, .bexp-units .bexp-units__sortby select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.4em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c1c1c' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-position: right 0.95em center;
+  background-repeat: no-repeat;
+  background-size: 10px 6px;
+  cursor: pointer;
+}
+.bexp-units .bexp-units__field > select::-ms-expand, .bexp-units .bexp-units__sortby select::-ms-expand {
+  display: none;
+}
+.bexp-units .bexp-units__field > select:hover, .bexp-units .bexp-units__sortby select:hover,
+.bexp-units .bexp-units__field > input:hover {
+  border-color: var(--bexp-list-field-hover, var(--bexp-muted));
+}
+.bexp-units .bexp-units__field > select:focus, .bexp-units .bexp-units__sortby select:focus,
+.bexp-units .bexp-units__field > input:focus {
+  border-color: var(--bexp-list-field-focus, var(--bexp-line));
+  outline: none;
+}
+.bexp-units .bexp-units__field > select:focus-visible, .bexp-units .bexp-units__sortby select:focus-visible,
+.bexp-units .bexp-units__field > input:focus-visible {
+  outline: 1px solid var(--bexp-list-field-focus, var(--bexp-line));
+  outline-offset: 0;
+}
+/* Stare pola „od / do” (nadpisane szablony w motywach). */
+.bexp-units .bexp-units__range:not(.bexp-units__range--slider) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+}
+.bexp-units .bexp-units__range:not(.bexp-units__range--slider) input {
+  width: calc(50% - 0.2em);
+}
+/* Range slider (noUiSlider): label with the chosen range on the right, bar centered at the select list height. */
+.bexp-units .bexp-units__range--slider {
+  display: block;
+}
+.bexp-units .bexp-units__range--slider legend {
+  display: flex;
+  float: left; /* legend as a plain block – otherwise the browser draws it into the fieldset border */
+  justify-content: space-between;
+  gap: 0.5em;
+  width: 100%;
+  margin: 0;
+}
+/* Panel narrower than about 6 fields of 140 px – fields in two equal rows (e.g. 3 + 3, 3 + 2) instead of a lone field below. */
+.bexp-units .bexp-units__filters {
+  container-type: inline-size;
+}
+@container (max-width: 900px) {
+  .bexp-units .bexp-units__selects {
+    grid-template-columns: repeat(var(--bexp-cols-mid, 3), minmax(0, 1fr));
+  }
+}
+/* Zakres jako przycisk (jak lista wyboru) + okienko z suwakiem i polami od – do (units-list.js: createRangePopover). */
+.bexp-units .bexp-range {
+  clear: both; /* below the floated legend */
+  padding-top: 0.6em; /* spacing from the label as in the select lists (padding – a margin after a float eats the "clearance") */
+}
+.bexp-units .bexp-range .bexp-units__range-value {
+  display: block;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+}
+.bexp-units .bexp-range.has-value .bexp-units__range-value {
+  font-weight: 500;
+}
+.bexp-units .bexp-range__panel {
+  right: auto;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  max-height: none;
+  padding: 0.6em 1.1em 1.1em;
+  overflow: visible;
+}
+.bexp-units .bexp-range.is-right .bexp-range__panel {
+  right: 0;
+  left: auto;
+}
+.bexp-units .bexp-range__panel .bexp-units__slider-box {
+  height: auto;
+  padding: 1.1em 9px 1.2em;
+}
+.bexp-units .bexp-range__inputs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5em;
+}
+.bexp-units .bexp-range__inputs label {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.3em;
+  min-width: 0;
+}
+.bexp-units .bexp-range__inputs label span {
+  color: var(--bexp-list-label, var(--bexp-muted));
+  font-size: 0.72em;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-units .bexp-range__inputs input {
+  width: 100%;
+  min-width: 0;
+  height: 2.6em;
+  padding: 0 0.6em;
+  border: 1px solid #c9c7c0;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-field-bg, var(--bexp-soft));
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.bexp-units .bexp-range__inputs input::-webkit-outer-spin-button,
+.bexp-units .bexp-range__inputs input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.bexp-units .bexp-range__inputs input:focus {
+  border-color: var(--bexp-list-field-focus, var(--bexp-line));
+  background: var(--bexp-list-field-bg, var(--bexp-surface));
+  outline: none;
+}
+.bexp-units .bexp-range__dash,
+.bexp-units .bexp-range__unit {
+  padding-bottom: 0.7em;
+  color: var(--bexp-list-label, var(--bexp-muted));
+}
+.bexp-units .bexp-range__unit {
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+/* Chosen range (overridden templates without the popup) – below the slider, on one line. */
+.bexp-units .bexp-units__range-value {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Active filters – labels with × in the row below the fields. */
+.bexp-units .bexp-units__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.bexp-units .bexp-units__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0;
+  padding: 0.5em 0.6em 0.5em 0.85em;
+  border: 1px solid var(--bexp-list-chip-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-chip-bg, var(--bexp-surface));
+  color: var(--bexp-list-chip-text, var(--bexp-text-strong));
+  font: inherit;
+  font-size: 0.8em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__chip-x {
+  color: var(--bexp-muted);
+  font-size: 1.25em;
+  font-weight: 300;
+  line-height: 1;
+  transition: color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__chip:hover,
+.bexp-units .bexp-units__chip:focus-visible {
+  border-color: var(--bexp-line);
+}
+.bexp-units .bexp-units__chip:hover .bexp-units__chip-x,
+.bexp-units .bexp-units__chip:focus-visible .bexp-units__chip-x {
+  color: var(--bexp-text-strong);
+}
+.bexp-units .bexp-units__chip:focus-visible {
+  outline: 1px solid var(--bexp-line);
+  outline-offset: 2px;
+}
+/* Slider: thin 2 px line, the chosen range in graphite, handles – squares with a border. */
+.bexp-units .bexp-units__slider {
+  height: 2px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--bexp-list-slider-track, var(--bexp-border));
+  box-shadow: none;
+}
+.bexp-units .bexp-units__slider .noUi-connects {
+  border-radius: var(--bexp-radius); /* noUiSlider rounds the bar by default */
+}
+.bexp-units .bexp-units__slider .noUi-connect {
+  background: var(--bexp-list-slider, var(--bexp-accent));
+}
+.bexp-units .bexp-units__slider .noUi-handle {
+  top: -8px;
+  right: -9px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--bexp-list-slider-handle, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-slider-handle-bg, var(--bexp-surface));
+  box-shadow: none;
+  cursor: grab;
+  transition: background-color 0.15s var(--bexp-ease);
+}
+.bexp-units .bexp-units__slider .noUi-handle:hover,
+.bexp-units .bexp-units__slider .noUi-active {
+  background: var(--bexp-list-slider, var(--bexp-accent));
+}
+.bexp-units .bexp-units__slider .noUi-handle::before,
+.bexp-units .bexp-units__slider .noUi-handle::after {
+  display: none;
+}
+.bexp-units .bexp-units__slider .noUi-handle:focus-visible {
+  outline: 1px solid var(--bexp-line);
+  outline-offset: 3px;
+}
+.bexp-units .bexp-units__slider .noUi-active {
+  cursor: grabbing;
+}
+/* Checkbox: custom 16 px square with a thin border; checked – graphite with a white tick. */
+.bexp-units .bexp-units__check {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 2em;
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  font-size: 0.78em;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bexp-units .bexp-units__check input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--bexp-list-check-border, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface) no-repeat center / 10px 8px;
+  cursor: pointer;
+  transition: background-color 0.15s var(--bexp-ease);
+}
+.bexp-units .bexp-units__check input:checked {
+  background-color: var(--bexp-list-check, var(--bexp-accent));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l2.8 2.8L9 1.2' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+.bexp-units .bexp-units__check input:focus-visible {
+  outline: 1px solid var(--bexp-line);
+  outline-offset: 2px;
+}
+/* Slider: 2 px bar, but a click area of about 26 px (invisible pseudo-element of the bar) – a click next to the line moves the handle too. */
+.bexp-units .bexp-units__slider .noUi-base::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: 0;
+  bottom: -12px;
+  left: 0;
+  cursor: pointer;
+}
+/* Toggle – a field in the filter row: a switch in a frame of the same height as the select lists. */
+.bexp-units .bexp-units__toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: var(--bexp-control-h, 2.9em);
+  padding: 0 0.9em;
+  border: 1px solid var(--bexp-list-field-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-field-bg, var(--bexp-surface));
+  color: var(--bexp-list-field-text, var(--bexp-text-strong));
+  cursor: pointer;
+  transition: border-color 0.2s var(--bexp-ease), background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__toggle:hover {
+  border-color: var(--bexp-list-field-hover, var(--bexp-muted));
+}
+.bexp-units .bexp-units__toggle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bexp-units .bexp-units__toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.bexp-units .bexp-units__toggle-icon {
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+/* On: graphite box, white filled icon. */
+.bexp-units .bexp-units__toggle:has(input:checked) {
+  border-color: var(--bexp-list-check, var(--bexp-accent));
+  background: var(--bexp-list-check, var(--bexp-accent));
+  color: var(--bexp-list-check-text, #fff);
+}
+.bexp-units .bexp-units__toggle:has(input:checked) .bexp-units__toggle-icon {
+  fill: currentColor;
+}
+.bexp-units .bexp-units__toggle--promo:has(input:checked) {
+  border-color: var(--bexp-promo);
+  background: var(--bexp-promo);
+}
+.bexp-units .bexp-units__toggle--promo:has(input:checked) .bexp-units__toggle-icon circle {
+  fill: var(--bexp-promo);
+}
+.bexp-units .bexp-units__toggle:has(input:focus-visible) {
+  outline: 2px solid var(--bexp-list-check, var(--bexp-accent));
+  outline-offset: 2px;
+}
+/* "Clear filters" and "Copy link to results" – capitalized text with a thin underline. */
+.bexp-units .bexp-units__copy,
+.bexp-units .bexp-units__reset {
+  min-height: 2em;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bexp-list-link, var(--bexp-muted));
+  font: inherit;
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-transform: uppercase;
+  text-underline-offset: 0.4em;
+  cursor: pointer;
+  transition: color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__copy:hover,
+.bexp-units .bexp-units__copy:focus-visible,
+.bexp-units .bexp-units__reset:hover,
+.bexp-units .bexp-units__reset:focus-visible {
+  color: var(--bexp-text-strong);
+}
+.bexp-units .bexp-units__count {
+  margin: 0 0 0.75em;
+  color: var(--bexp-list-count, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+
+/* Tabela */
+.bexp-units .bexp-units__table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.bexp-units .bexp-units__table th,
+.bexp-units .bexp-units__table td {
+  padding: 1.05em 0.9em;
+  border: 0;
+  border-bottom: 1px solid var(--bexp-list-row-line, var(--bexp-border));
+  background: none;
+  text-align: left;
+  vertical-align: middle;
+}
+.bexp-units .bexp-units__table td {
+  color: var(--bexp-list-value, var(--bexp-text-strong));
+  font-variant-numeric: tabular-nums;
+}
+/* Building and floor – always on one line (e.g. "Floor -1"). */
+.bexp-units .bexp-units__table td.bexp-units__col-building,
+.bexp-units .bexp-units__table td.bexp-units__col-level {
+  white-space: nowrap;
+}
+/* A wide table on medium screens scrolls horizontally in its container (the page does not stretch). */
+.bexp-units .bexp-units__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 1100px) {
+  .bexp-units .bexp-units__table th,
+  .bexp-units .bexp-units__table td {
+    padding-right: 0.6em;
+    padding-left: 0.6em;
+  }
+}
+/* Floor, status and price history – centered (header and values). */
+.bexp-units .bexp-units__table .bexp-units__col-level,
+.bexp-units .bexp-units__table .bexp-units__col-status,
+.bexp-units .bexp-units__table .bexp-units__col-history {
+  text-align: center;
+}
+/* Many columns (9+, class is-dense): smaller text and padding, short values on one line – the table fits instead of wrapping. */
+.bexp-units .bexp-units__table.is-dense {
+  font-size: 0.85em;
+}
+.bexp-units .bexp-units__table.is-dense th,
+.bexp-units .bexp-units__table.is-dense td {
+  padding-right: 0.55em;
+  padding-left: 0.55em;
+}
+.bexp-units .bexp-units__table.is-dense th {
+  letter-spacing: 0.06em;
+}
+@media (max-width: 1180px) {
+  .bexp-units .bexp-units__table.is-dense {
+    font-size: 0.8em;
+  }
+  .bexp-units .bexp-units__table.is-dense th,
+  .bexp-units .bexp-units__table.is-dense td {
+    padding-right: 0.4em;
+    padding-left: 0.4em;
+  }
+  /* Headers may take two lines ("Price / history") – values stay on one. */
+  .bexp-units .bexp-units__table.is-dense th {
+    white-space: normal;
+  }
+}
+/* Long type names ("Outdoor parking space") may wrap like the unit name; numbers, prices, dates and statuses stay on one line. */
+.bexp-units .bexp-units__table.is-dense td:not(.bexp-units__col-title):not(.bexp-units__col-type) {
+  white-space: nowrap;
+}
+/* Current price and its (i) always on one line. */
+.bexp-units .bexp-units__price-now {
+  color: var(--bexp-list-price, inherit);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+/* Headers: small capitals, a stronger line below. */
+.bexp-units .bexp-units__table th {
+  padding-top: 0.6em;
+  padding-bottom: 0.9em;
+  border-bottom-color: var(--bexp-list-th-line, var(--bexp-line));
+  color: var(--bexp-list-th, var(--bexp-muted));
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Sorting by columns: header = button, arrow at the active column (▲ ascending / ▼ descending). */
+.bexp-units .bexp-units__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.bexp-units .bexp-units__sort:hover,
+.bexp-units .bexp-units__sort:focus-visible,
+.bexp-units th.is-sorted .bexp-units__sort {
+  color: var(--bexp-text-strong);
+}
+.bexp-units .bexp-units__sort:focus-visible {
+  outline: 1px solid var(--bexp-line);
+  outline-offset: 3px;
+  border-radius: var(--bexp-radius);
+}
+.bexp-units .bexp-units__sort-icon {
+  font-size: 0.85em;
+  opacity: 0.3;
+}
+.bexp-units .bexp-units__sort-icon::before {
+  content: "⇅";
+}
+.bexp-units th[aria-sort] .bexp-units__sort-icon {
+  color: var(--bexp-text-strong);
+  opacity: 1;
+}
+.bexp-units th[aria-sort="ascending"] .bexp-units__sort-icon::before {
+  content: "▲";
+}
+.bexp-units th[aria-sort="descending"] .bexp-units__sort-icon::before {
+  content: "▼";
+}
+.bexp-units .bexp-units__row {
+  transition: background-color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__row:hover,
+.bexp-units .bexp-units__row.is-hover {
+  background: var(--bexp-list-row-hover, var(--bexp-soft));
+}
+/* Promotion (UnitData::promo()): badge next to the name, row with a tinted background and a line on the left. */
+.bexp-units .bexp-units__promo {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.2em 0.55em;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-promo);
+  color: var(--bexp-list-promo-text, #fff);
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  line-height: 1.3;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+.bexp-units .bexp-units__table .bexp-units__row.is-promo {
+  background: color-mix(in srgb, var(--bexp-promo) 6%, var(--bexp-surface));
+}
+.bexp-units .bexp-units__table .bexp-units__row.is-promo > td:first-child {
+  box-shadow: inset 3px 0 0 var(--bexp-promo);
+}
+.bexp-units .bexp-units__table .bexp-units__row.is-promo:hover {
+  background: color-mix(in srgb, var(--bexp-promo) 11%, var(--bexp-surface));
+}
+/* List linked with the plan: the outline under the cursor highlights the row (the unit or the units of the building / floor). */
+.bexp-units.is-linked .bexp-units__row.is-hover > td:first-child {
+  box-shadow: inset 2px 0 0 var(--bexp-list-linked, var(--bexp-accent));
+}
+/* Unit name: a link only in the code (keyboard, Ctrl/Cmd+click, without JS, search engines) –
+ * looks like plain text, because the whole row is clickable. */
+.bexp-units .bexp-units__open {
+  color: var(--bexp-list-title, inherit);
+  font-weight: 500;
+  text-decoration: none;
+}
+.bexp-units .bexp-units__open:hover {
+  color: var(--bexp-list-title, inherit);
+  text-decoration: none;
+}
+.bexp-units .bexp-units__open:focus-visible {
+  outline: 1px solid var(--bexp-line);
+  outline-offset: 3px;
+  border-radius: var(--bexp-radius);
+}
+/* Keyboard focus on the name – the whole row highlighted, as on hover. */
+.bexp-units .bexp-units__row:has(.bexp-units__open:focus-visible) {
+  background: var(--bexp-list-row-hover, var(--bexp-soft));
+}
+.bexp-units .bexp-units__name {
+  font-weight: 500;
+}
+.bexp-units .bexp-units__owner,
+.bexp-units .bexp-units__m2 {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--bexp-list-m2, var(--bexp-muted));
+  font-size: 0.8em;
+}
+.bexp-units .bexp-units__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.78em;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bexp-units .bexp-units__empty {
+  margin: 2.5em 0;
+  color: var(--bexp-list-count, var(--bexp-muted));
+  text-align: center;
+}
+.bexp-units .bexp-units__more-wrap {
+  margin: 2em 0 0;
+  text-align: center;
+}
+/* Secondary button: border; filled with graphite on hover. */
+.bexp-units .bexp-units__more {
+  padding: 1.05em 2.2em;
+  border: 1px solid var(--bexp-list-btn-border, var(--bexp-line));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-btn-bg, var(--bexp-surface));
+  color: var(--bexp-list-btn-text, var(--bexp-text-strong));
+  font: inherit;
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__more:hover,
+.bexp-units .bexp-units__more:focus-visible {
+  background: var(--bexp-list-btn-active, var(--bexp-accent));
+  color: var(--bexp-list-btn-active-text, #fff);
+}
+
+/* Page numbers ("Page numbers" splitting): ‹ 1 … 4 5 6 … 12 › – the current one filled with the accent. */
+.bexp-units .bexp-units__pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  margin: 2em 0 0;
+}
+.bexp-units .bexp-units__pages[hidden],
+.bexp-units .bexp-units__more-wrap[hidden] {
+  display: none;
+}
+.bexp-units .bexp-units__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 2.25em;
+  height: 2.25em;
+  margin: 0;
+  padding: 0 0.5em;
+  font-size: 0.9em;
+  border: 1px solid var(--bexp-list-btn-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-btn-bg, var(--bexp-surface));
+  color: var(--bexp-list-btn-text, var(--bexp-text-strong));
+  font-family: inherit;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.2s var(--bexp-ease), background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__page:hover:not(:disabled) {
+  border-color: var(--bexp-list-btn-hover, var(--bexp-line));
+}
+.bexp-units .bexp-units__page[aria-current="page"] {
+  border-color: var(--bexp-list-btn-active, var(--bexp-accent));
+  background: var(--bexp-list-btn-active, var(--bexp-accent));
+  color: var(--bexp-list-btn-active-text, #fff);
+  cursor: default;
+}
+.bexp-units .bexp-units__page:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.bexp-units .bexp-units__page:focus-visible {
+  outline: 2px solid var(--bexp-line);
+  outline-offset: 2px;
+}
+.bexp-units .bexp-units__page-gap {
+  padding: 0 0.2em;
+  color: var(--bexp-muted);
+}
+
+/* Telefon: wiersze jako karty, etykiety z data-label */
+@media (max-width: 782px) {
+  /* Phone / tablet: 2 columns of select lists, sliders full width. */
+  /* Phone / tablet: select lists two per row, sliders one below the other. */
+  .bexp-units .bexp-units__filters {
+    gap: 1.25em;
+    padding: 1.25em 1.1em 1em;
+  }
+  .bexp-units .bexp-units__selects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25em 1em;
+  }
+  /* Fields folded under the "Filters" button (user 2026-12-09: on a phone the fields took the whole screen before
+     the list). The button shows when there is a field to show; chips of active filters stay visible below it. */
+  .bexp-units .bexp-units__filters:has(.bexp-units__selects > .bexp-units__field:not([hidden])) .bexp-units__filters-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    width: 100%;
+    height: var(--bexp-control-h, 2.9em);
+    margin: 0;
+    padding: 0 0.9em;
+    border: 1px solid var(--bexp-list-field-border, var(--bexp-border));
+    border-radius: var(--bexp-radius);
+    background: var(--bexp-list-field-bg, var(--bexp-surface));
+    color: var(--bexp-list-field-text, var(--bexp-text-strong));
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .bexp-units .bexp-units__filters-toggle[aria-expanded="true"] {
+    border-color: var(--bexp-list-field-focus, var(--bexp-line));
+  }
+  .bexp-units .bexp-units__filters-toggle:focus-visible {
+    outline: 1px solid var(--bexp-list-field-focus, var(--bexp-line));
+    outline-offset: 0;
+  }
+  .bexp-units .bexp-units__filters:not(.is-open):has(.bexp-units__filters-toggle) .bexp-units__selects {
+    display: none;
+  }
+  .bexp-units .bexp-units__filters:not(.is-open):has(.bexp-units__filters-toggle) {
+    gap: 0.75em;
+    padding: 0.75em;
+  }
+  /* Odd number of visible lists – the last one takes the whole row (no lone half). */
+  .bexp-units .bexp-units__selects > .bexp-units__field:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])) {
+    grid-column: 1 / -1;
+  }
+  
+  /* Above the table: sorting below the unit count, full width. */
+  .bexp-units .bexp-units__sortby {
+    flex: 1 1 100%;
+  }
+  .bexp-units .bexp-units__sortby select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .bexp-units .bexp-units__table-wrap {
+    overflow: visible; /* cards – no scrolling */
+  }
+  .bexp-units .bexp-units__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .bexp-units .bexp-units__table,
+  .bexp-units .bexp-units__table tbody {
+    display: block;
+  }
+  .bexp-units .bexp-units__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9em 1.25em;
+    margin-bottom: 0.75em;
+    padding: 1.25em;
+    border: 1px solid var(--bexp-list-row-line, var(--bexp-border));
+    border-radius: var(--bexp-radius);
+    background: var(--bexp-list-row-bg, var(--bexp-surface));
+  }
+  .bexp-units .bexp-units__row:hover {
+    background: var(--bexp-list-row-bg, var(--bexp-surface));
+  }
+  .bexp-units.is-linked .bexp-units__row.is-hover {
+    border-color: var(--bexp-list-linked, var(--bexp-accent));
+  }
+  .bexp-units.is-linked .bexp-units__row.is-hover > td:first-child {
+    box-shadow: none;
+  }
+  .bexp-units .bexp-units__table td,
+  .bexp-units .bexp-units__table td.bexp-units__col-level,
+  .bexp-units .bexp-units__table td.bexp-units__col-status {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left; /* card: label above the value, everything left-aligned */
+  }
+  .bexp-units .bexp-units__table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.3em;
+    color: var(--bexp-list-th, var(--bexp-muted));
+    font-size: 0.68em;
+    font-weight: 500;
+    letter-spacing: var(--bexp-label-spacing);
+    text-transform: uppercase;
+  }
+  .bexp-units .bexp-units__table td.bexp-units__col-title {
+    grid-column: 1 / -1;
+    font-size: 1.1em;
+  }
+  .bexp-units .bexp-units__table td.bexp-units__col-title::before {
+    content: none;
+  }
+}
+
+
+/* List: the whole row clickable. */
+.bexp-units .bexp-units__row.is-clickable {
+  cursor: pointer;
+}
+
+.bexp-units .bexp-units__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 782px) {
+  /* Card on a phone. */
+  .bexp-units .bexp-units__row {
+    position: relative;
+  }
+  
+}
+
+
+/* Above the table: "UNITS: 7" on the left, "Sort by" on the right. */
+.bexp-units .bexp-units__bar {
+  --bexp-control-h: 2.6em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em 1.5em;
+  margin: 0 0 1.5em; /* spacing from the table */
+}
+.bexp-units .bexp-units__bar .bexp-units__count {
+  margin: 0;
+}
+
+@media (max-width: 782px) {
+  
+}
+
+
+/* "Price history" button in the unit list (column) */
+.bexp-units .bexp-units__history {
+  position: relative;
+  z-index: 1; /* above the stretched link */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25em;
+  height: 2.25em;
+  padding: 0;
+  border: 1px solid var(--bexp-list-btn-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-list-btn-bg, var(--bexp-surface));
+  color: var(--bexp-list-btn-text, var(--bexp-text-strong));
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), border-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-units .bexp-units__history:hover,
+.bexp-units .bexp-units__history:focus-visible {
+  border-color: var(--bexp-list-btn-active, var(--bexp-accent));
+  background: var(--bexp-list-btn-active, var(--bexp-accent));
+  color: var(--bexp-list-btn-active-text, #fff);
+}
+.bexp-units .bexp-units__col-history {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* "Price history" button in the unit window / page (under the price) */
+.bexp-unit .bexp-unit__history {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.6em;
+  padding: 0.45em 0.8em 0.45em 0.6em;
+  border: 1px solid var(--bexp-unit-btn-border, var(--bexp-border));
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-unit-btn-bg, var(--bexp-surface));
+  color: var(--bexp-unit-btn-text, var(--bexp-text-strong));
+  font: inherit;
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), border-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-unit .bexp-unit__history svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+.bexp-unit .bexp-unit__history:hover,
+.bexp-unit .bexp-unit__history:focus-visible {
+  border-color: var(--bexp-unit-btn-hover-bg, var(--bexp-accent));
+  background: var(--bexp-unit-btn-hover-bg, var(--bexp-accent));
+  color: var(--bexp-unit-btn-hover-text, #fff);
+}
+
+/* "Price history" window (viewer.js initPriceHistory()) – created inside .bexp-units, so it inherits the list's colours. */
+.bexp-history {
+  width: calc(100% - 32px);
+  max-width: 560px;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-surface);
+  color: var(--bexp-text-strong);
+  box-shadow: var(--bexp-shadow-lg);
+}
+.bexp-history::backdrop {
+  background: rgba(20, 20, 18, 0.6);
+}
+.bexp-history .bexp-history__inner {
+  padding: 1.75em 2em 2em;
+}
+.bexp-history .bexp-history__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+.bexp-history .bexp-history__title {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.bexp-history .bexp-history__close {
+  flex: none;
+  width: 2.25em;
+  height: 2.25em;
+  border: 0;
+  border-radius: var(--bexp-radius);
+  background: transparent;
+  color: inherit;
+  font-size: 1.25em;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease);
+}
+.bexp-history .bexp-history__close:hover,
+.bexp-history .bexp-history__close:focus-visible {
+  background: var(--bexp-soft);
+}
+.bexp-history .bexp-history__status {
+  margin: 1.5em 0;
+  color: var(--bexp-muted);
+  text-align: center;
+}
+.bexp-history .bexp-history__scroll {
+  overflow-x: auto;
+}
+.bexp-history .bexp-history__table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  font-variant-numeric: tabular-nums;
+}
+.bexp-history .bexp-history__table th,
+.bexp-history .bexp-history__table td {
+  padding: 0.8em 0.75em;
+  border: 0;
+  border-bottom: 1px solid var(--bexp-border);
+  text-align: left;
+  white-space: nowrap;
+}
+.bexp-history .bexp-history__table th {
+  color: var(--bexp-muted);
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-history .bexp-history__table th:not(:first-child),
+.bexp-history .bexp-history__table td:not(:first-child) {
+  text-align: right;
+}
+.bexp-history .bexp-history__table tbody tr:nth-child(2n) {
+  background: color-mix(in srgb, var(--bexp-text-strong) 4%, var(--bexp-surface));
+}
+/* Current price (newest row) in bold. */
+.bexp-history .bexp-history__table tr.is-current td {
+  font-weight: 600;
+}
+
+
+@media (max-width: 600px) {
+  
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  
+}
+
+/* Unit window: moving to another unit (apartment ↔ garage) – the old content dimmed until the new one loads. */
+.bexp-viewer__modal-body.is-busy {
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* 360° tour / video of the estate or building: button in the top right corner of the plan + a dark window with the frame (viewer.js – renderTour). */
+.bexp-viewer .bexp-viewer__tour {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.6em;
+  padding: 0.55em 1em;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-panel);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--bexp-shadow);
+  color: var(--bexp-text-strong);
+  font: inherit;
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__tour:hover,
+.bexp-viewer .bexp-viewer__tour:focus-visible {
+  background: var(--bexp-accent);
+  color: #fff;
+}
+.bexp-viewer .bexp-viewer__tour svg {
+  flex: 0 0 auto;
+}
+.bexp-viewer .bexp-viewer__tour[hidden] {
+  display: none;
+}
+.bexp-viewer .bexp-viewer__tour-modal {
+  width: calc(100% - 48px);
+  max-width: 1280px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bexp-radius);
+  background: #111;
+  color: #fff;
+  box-shadow: var(--bexp-shadow-lg);
+  overflow: hidden;
+}
+.bexp-viewer .bexp-viewer__tour-modal::backdrop {
+  background: rgba(20, 20, 18, 0.75);
+}
+.bexp-viewer .bexp-viewer__tour-modal[open] {
+  animation: bexp-modal-in 0.38s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__tour-modal[open]::backdrop {
+  animation: bexp-fade-in 0.3s ease-out;
+}
+.bexp-viewer .bexp-viewer__tour-modal.is-closing {
+  animation: bexp-modal-out 0.22s ease-in forwards;
+}
+.bexp-viewer .bexp-viewer__tour-modal.is-closing::backdrop {
+  animation: bexp-fade-out 0.22s ease-in forwards;
+}
+.bexp-viewer .bexp-viewer__tour-head {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.6em 0.6em 0.6em 1.1em;
+}
+.bexp-viewer .bexp-viewer__tour-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bexp-viewer .bexp-viewer__tour-link {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85em;
+  text-decoration: none;
+}
+.bexp-viewer .bexp-viewer__tour-link:hover,
+.bexp-viewer .bexp-viewer__tour-link:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+.bexp-viewer .bexp-viewer__tour-head .bexp-viewer__close {
+  position: static;
+  float: none;
+  flex: 0 0 auto;
+  margin: 0;
+  background: transparent;
+  color: #fff;
+}
+.bexp-viewer .bexp-viewer__tour-head .bexp-viewer__close:hover,
+.bexp-viewer .bexp-viewer__tour-head .bexp-viewer__close:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+}
+.bexp-viewer .bexp-viewer__tour-frame {
+  position: relative;
+  width: 100%;
+  height: min(calc((100vw - 48px) * 9 / 16), 720px, calc(100vh - 48px - 3.5em));
+  height: min(calc((100vw - 48px) * 9 / 16), 720px, calc(100dvh - 48px - 3.5em));
+  background: #000;
+}
+.bexp-viewer .bexp-viewer__tour-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .bexp-viewer .bexp-viewer__tour {
+    order: 2;
+    align-self: flex-end;
+    margin-bottom: 8px;
+    box-shadow: none;
+    border: 1px solid var(--bexp-border);
+  }
+  .bexp-viewer .bexp-viewer__tour-modal {
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+  }
+  .bexp-viewer .bexp-viewer__tour-frame {
+    height: min(75dvh, 125vw);
+  }
+  .bexp-viewer .bexp-viewer__tour-link {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bexp-viewer .bexp-viewer__tour-modal[open],
+  .bexp-viewer .bexp-viewer__tour-modal[open]::backdrop {
+    animation: none;
+  }
+}
+
+
+/* Opt-in: plugin icon with a link in the bottom-right corner of the plan (Plugin::show_credit()). The
+   name slides out on hover / focus. All properties set here, so theme link styles do not leak in. */
+.bexp-viewer .bexp-viewer__credit {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 30px;
+  margin: 0;
+  padding: 0 7px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 15px;
+  background: var(--bexp-panel);
+  box-shadow: var(--bexp-shadow);
+  color: var(--bexp-text-strong);
+  font: 600 11px/1 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: none;
+  opacity: 0.8;
+  transition: opacity 0.2s var(--bexp-ease), gap 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__credit:hover,
+.bexp-viewer .bexp-viewer__credit:focus-visible {
+  gap: 6px;
+  color: var(--bexp-text-strong);
+  text-decoration: none;
+  opacity: 1;
+}
+.bexp-viewer .bexp-viewer__credit svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 15px;
+}
+.bexp-viewer .bexp-viewer__credit-text {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.25s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__credit:hover .bexp-viewer__credit-text,
+.bexp-viewer .bexp-viewer__credit:focus-visible .bexp-viewer__credit-text {
+  max-width: 240px;
+}
+@media (max-width: 600px) {
+  .bexp-viewer .bexp-viewer__credit {
+    order: 5;
+    align-self: flex-end;
+    margin-top: 8px;
+  }
+}
+/* "Unit" column off (Settings › Units list): the cell stays for screen readers and keyboards (its link opens the unit),
+   out of the table layout; the row shows the focus of that link. */
+.bexp-units .bexp-units__table .bexp-units__sr-cell {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.bexp-units .bexp-units__row:has(.bexp-units__sr-cell a:focus-visible) {
+  outline: 2px solid var(--bexp-accent);
+  outline-offset: -2px;
+}
+/* ==========================================================================
+   Plan navigation look (Settings › Plan; part of the templates – classes on .bexp-viewer from Viewer::look_classes()):
+   top navigation is-nav-panel | bar | pill | above, is-nav-align-left | center; floor navigation is-floors-buttons | dots |
+   elevator | tabs | select, is-floors-side-right | left; is-shape-square | rounded | pill; is-size-small | medium | large; is-floors-size-small | medium | large; is-floors-pos-top | middle | bottom;
+   legend is-legend-left | center | right. Colors: --bexp-nav-bg, --bexp-nav-text, --bexp-nav-muted, --bexp-nav-active,
+   --bexp-nav-active-text (set only when changed – otherwise the panel / text / accent colors).
+   ========================================================================== */
+.bexp-viewer { --bexp-nav-radius: var(--bexp-radius); }
+.bexp-viewer.is-shape-rounded { --bexp-nav-radius: 10px; }
+.bexp-viewer.is-shape-pill { --bexp-nav-radius: 999px; }
+
+/* Shape: panels (several lines) at most a soft curve, buttons fully round. */
+.bexp-viewer .bexp-viewer__nav,
+.bexp-viewer .bexp-viewer__legend,
+.bexp-viewer .bexp-viewer__dots ol,
+.bexp-viewer .bexp-viewer__floors ol,
+.bexp-viewer .bexp-viewer__floors.is-select {
+  border-radius: min(var(--bexp-nav-radius), 1.6em);
+}
+.bexp-viewer .bexp-viewer__back,
+.bexp-viewer .bexp-viewer__floor-btn,
+.bexp-viewer .bexp-viewer__dot-link,
+.bexp-viewer .bexp-viewer__floors-item,
+.bexp-viewer .bexp-viewer__floors-select {
+  border-radius: var(--bexp-nav-radius);
+}
+
+/* Size of the top navigation and the legend. */
+.bexp-viewer.is-size-small .bexp-viewer__nav,
+.bexp-viewer.is-size-small .bexp-viewer__legend {
+  font-size: 0.875em;
+}
+.bexp-viewer.is-size-large .bexp-viewer__nav,
+.bexp-viewer.is-size-large .bexp-viewer__legend {
+  font-size: 1.15em;
+}
+/* Size of the floor navigation (own setting); the dots are drawn in px – their own sizes. */
+.bexp-viewer.is-floors-size-small .bexp-viewer__floornav,
+.bexp-viewer.is-floors-size-small .bexp-viewer__dots {
+  font-size: 0.875em;
+}
+.bexp-viewer.is-floors-size-large .bexp-viewer__floornav,
+.bexp-viewer.is-floors-size-large .bexp-viewer__dots {
+  font-size: 1.15em;
+}
+.bexp-viewer.is-floors-size-small .bexp-viewer__dot-link {
+  width: 20px;
+  height: 20px;
+}
+.bexp-viewer.is-floors-size-small .bexp-viewer__dot-link::before {
+  width: 7px;
+  height: 7px;
+}
+.bexp-viewer.is-floors-size-large .bexp-viewer__dot-link {
+  width: 30px;
+  height: 30px;
+}
+.bexp-viewer.is-floors-size-large .bexp-viewer__dot-link::before {
+  width: 12px;
+  height: 12px;
+}
+
+/* Colors of the navigation. */
+.bexp-viewer .bexp-viewer__nav,
+.bexp-viewer .bexp-viewer__floor-btn,
+.bexp-viewer .bexp-viewer__legend,
+.bexp-viewer .bexp-viewer__dots ol,
+.bexp-viewer .bexp-viewer__floors ol,
+.bexp-viewer .bexp-viewer__floors.is-select {
+  background: var(--bexp-nav-bg, var(--bexp-panel));
+}
+.bexp-viewer .bexp-viewer__title,
+.bexp-viewer .bexp-viewer__floor-btn,
+.bexp-viewer .bexp-viewer__legend,
+.bexp-viewer .bexp-viewer__floors-item {
+  color: var(--bexp-nav-text, var(--bexp-text-strong));
+}
+.bexp-viewer .bexp-viewer__crumbs a,
+.bexp-viewer .bexp-viewer__floors-label {
+  color: var(--bexp-nav-muted, var(--bexp-muted));
+}
+.bexp-viewer a.bexp-viewer__floor-btn:hover,
+.bexp-viewer a.bexp-viewer__floor-btn:focus-visible,
+.bexp-viewer .bexp-viewer__floors-item.is-active {
+  background: var(--bexp-nav-active, var(--bexp-accent));
+  color: var(--bexp-nav-active-text, #fff);
+}
+
+/* Parent name next to the back arrow – only in the compact navigation. */
+.bexp-viewer .bexp-viewer__back-label {
+  display: none;
+}
+
+/* --- Top navigation: full-width bar (one line: back, breadcrumbs / name). --- */
+.bexp-viewer.is-nav-bar .bexp-viewer__nav {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  padding: 6px 16px 6px 6px;
+}
+.bexp-viewer.is-nav-bar .bexp-viewer__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5em;
+}
+.bexp-viewer.is-nav-bar .bexp-viewer__crumbs ol {
+  margin: 0;
+}
+.bexp-viewer.is-nav-bar .bexp-viewer__title {
+  font-size: 1em;
+}
+.bexp-viewer.is-nav-bar .bexp-viewer__back {
+  width: 2.1em;
+  height: 2.1em;
+}
+/* The bar takes the whole top row – the floor navigation goes below it. */
+.bexp-viewer.is-nav-bar .bexp-viewer__floornav {
+  grid-row: 2;
+  align-self: start;
+}
+
+/* --- Top navigation: compact pill ("‹ Building A" + the current name). --- */
+.bexp-viewer.is-nav-pill .bexp-viewer__nav {
+  gap: 10px;
+  padding: 4px 16px 4px 4px;
+}
+.bexp-viewer.is-nav-pill .bexp-viewer__crumbs {
+  display: none;
+}
+.bexp-viewer.is-nav-pill .bexp-viewer__back {
+  gap: 0.45em;
+  width: auto;
+  height: 2.2em;
+  padding: 0 0.95em 0 0.7em;
+}
+.bexp-viewer.is-nav-pill .bexp-viewer__back-label {
+  display: inline;
+  font-size: var(--bexp-label-size);
+  font-weight: 500;
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bexp-viewer.is-nav-pill .bexp-viewer__title {
+  font-size: 1em;
+}
+
+/* --- Top navigation: above the image (viewer.js moves it out of the layer over the plan). --- */
+.bexp-viewer.is-nav-above > .bexp-viewer__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 2.75em;
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--bexp-line, var(--bexp-border));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.bexp-viewer.is-nav-above > .bexp-viewer__nav[hidden] {
+  display: none;
+}
+.bexp-viewer.is-nav-above > .bexp-viewer__nav .bexp-viewer__heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.bexp-viewer.is-nav-above > .bexp-viewer__nav .bexp-viewer__title {
+  font-size: 1.35em;
+  line-height: 1.2;
+}
+
+/* Alignment of the top navigation. */
+.bexp-viewer.is-nav-align-center .bexp-viewer__nav {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.bexp-viewer.is-nav-align-center.is-nav-bar .bexp-viewer__nav,
+.bexp-viewer.is-nav-align-center.is-nav-above > .bexp-viewer__nav {
+  justify-content: center;
+  text-align: center;
+}
+.bexp-viewer.is-nav-align-center.is-nav-above > .bexp-viewer__nav .bexp-viewer__heading {
+  align-items: center;
+}
+.bexp-viewer.is-nav-align-center .bexp-viewer__crumbs ol {
+  justify-content: center;
+}
+
+.bexp-viewer.is-nav-align-full .bexp-viewer__nav {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  box-sizing: border-box;
+}
+
+/* --- Floor navigation on the left. --- */
+.bexp-viewer.is-floors-side-left .bexp-viewer__floornav {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  align-self: start;
+}
+.bexp-viewer.is-floors-side-left .bexp-viewer__dots {
+  right: auto;
+  left: 14px;
+}
+.bexp-viewer.is-floors-side-left .bexp-viewer__dot-label {
+  right: auto;
+  left: calc(100% + 12px);
+  transform: translate(-4px, -50%);
+}
+.bexp-viewer.is-floors-side-left .bexp-viewer__dot-link:hover .bexp-viewer__dot-label,
+.bexp-viewer.is-floors-side-left .bexp-viewer__dot-link:focus-visible .bexp-viewer__dot-label {
+  transform: translate(0, -50%);
+}
+
+/* --- Height of the floor navigation: top (default) / middle / bottom of the plan (bottom = above the legend row). --- */
+/* Middle = centred on the whole plan (all rows; nothing else sits mid-height at the side). */
+.bexp-viewer.is-floors-pos-middle .bexp-viewer__floornav {
+  grid-row: 1 / -1;
+  align-self: center;
+}
+.bexp-viewer.is-floors-pos-bottom .bexp-viewer__floornav {
+  grid-row: 2;
+  align-self: end;
+}
+.bexp-viewer.is-floors-pos-top .bexp-viewer__dots {
+  top: 14px;
+  transform: none;
+}
+/* The full-width bar takes the top edge – the dots go below it. */
+.bexp-viewer.is-nav-bar.is-floors-pos-top .bexp-viewer__dots {
+  top: calc(12px + 3.4em);
+}
+.bexp-viewer.is-floors-pos-bottom .bexp-viewer__dots {
+  top: auto;
+  bottom: calc(12px + 3em);
+  transform: none;
+}
+
+/* --- Floors at once: elevator (column of numbers) and tabs (row of names). --- */
+.bexp-viewer .bexp-viewer__floors ol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 60vh;
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--bexp-shadow);
+  list-style: none;
+}
+.bexp-viewer .bexp-viewer__floors li {
+  margin: 0;
+}
+.bexp-viewer .bexp-viewer__floors-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 0.7em;
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--bexp-ease), color 0.2s var(--bexp-ease);
+}
+.bexp-viewer .bexp-viewer__floors-item:not(.is-active):hover,
+.bexp-viewer .bexp-viewer__floors-item:not(.is-active):focus-visible {
+  background: rgba(0, 0, 0, 0.06);
+}
+.bexp-viewer .bexp-viewer__floors-item:focus-visible {
+  outline: 2px solid var(--bexp-nav-active, var(--bexp-accent));
+  outline-offset: 1px;
+}
+.bexp-viewer .bexp-viewer__floors.is-tabs ol {
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-width: 100%;
+  max-height: none;
+}
+.bexp-viewer .bexp-viewer__floors.is-tabs .bexp-viewer__floors-item {
+  padding: 0 1em;
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-viewer .bexp-viewer__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Floors as a drop-down. --- */
+.bexp-viewer .bexp-viewer__floors.is-select {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--bexp-shadow);
+}
+.bexp-viewer .bexp-viewer__floors-label {
+  font-size: var(--bexp-label-size);
+  letter-spacing: var(--bexp-label-spacing);
+  text-transform: uppercase;
+}
+.bexp-viewer .bexp-viewer__floors-select {
+  min-width: 9em;
+  margin: 0;
+  padding: 0.45em 0.7em;
+  border: 1px solid var(--bexp-border);
+  background-color: var(--bexp-surface);
+  color: var(--bexp-nav-text, var(--bexp-text-strong));
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+/* --- Legend: bottom left (default) / center / right. --- */
+.bexp-viewer.is-legend-center .bexp-viewer__legend {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.bexp-viewer.is-legend-right .bexp-viewer__legend {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+/* Next to the plugin icon / "Edit" in the bottom right corner – room for them. */
+.bexp-viewer.is-legend-right .bexp-viewer__overlay:has(> .bexp-viewer__credit, > .bexp-viewer__edit:not([hidden])) .bexp-viewer__legend {
+  margin-right: 6.5em;
+}
+
+/* --- Legend styles: panel (default) / badges / column / below the plan. --- */
+/* Badges: no common panel – every status its own badge. */
+.bexp-viewer.is-legend-style-chips .bexp-viewer__legend {
+  gap: 0.4em;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.bexp-viewer.is-legend-style-chips .bexp-viewer__legend li {
+  padding: 0.55em 0.9em;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--bexp-nav-radius, var(--bexp-radius));
+  background: var(--bexp-nav-bg, var(--bexp-panel));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--bexp-shadow);
+}
+/* Column: statuses one under another. */
+.bexp-viewer.is-legend-style-column .bexp-viewer__legend {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55em;
+}
+/* Below the plan: viewer.js moves the legend under the image; plain text on the page. */
+.bexp-viewer.is-legend-style-below > .bexp-viewer__legend {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.bexp-viewer.is-legend-style-below.is-legend-center > .bexp-viewer__legend {
+  margin-inline: auto;
+}
+.bexp-viewer.is-legend-style-below.is-legend-right > .bexp-viewer__legend {
+  margin-left: auto;
+}
+.bexp-viewer.is-legend-style-below > .bexp-viewer__legend[hidden] {
+  display: none;
+}
+
+/* Narrow screens: the navigation above / below the plan (see the block above), floors in a row. */
+@media (max-width: 600px) {
+  .bexp-viewer .bexp-viewer__legend {
+    background: none;
+  }
+  .bexp-viewer .bexp-viewer__floors ol {
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+  }
+  .bexp-viewer.is-nav-above > .bexp-viewer__nav {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+  .bexp-viewer.is-nav-above > .bexp-viewer__nav .bexp-viewer__title {
+    font-size: 1.15em;
+  }
+  .bexp-viewer.is-legend-center .bexp-viewer__legend {
+    align-self: center;
+  }
+  .bexp-viewer.is-legend-right .bexp-viewer__legend {
+    align-self: flex-end;
+  }
+}
+
+
+/* Salespeople (contact cards) in the unit window / page. */
+.bexp-unit .bexp-unit__sellers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.bexp-unit .bexp-unit__seller { display: flex; align-items: flex-start; gap: 1.1rem; padding: 1.25rem; border: 1px solid var(--bexp-border); background: var(--bexp-tint, #f7f6f3); }
+.bexp-unit .bexp-unit__seller-photo { flex: 0 0 5.5rem; width: 5.5rem; height: 5.5rem; margin: 0; overflow: hidden; border-radius: 50%; background: var(--bexp-surface, #fff); color: var(--bexp-muted); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px var(--bexp-surface, #fff); }
+.bexp-unit .bexp-unit__seller-photo img { width: 100%; height: 100%; object-fit: cover; }
+.bexp-unit .bexp-unit__seller-body { flex: 1 1 auto; min-width: 0; }
+.bexp-unit .bexp-unit__seller-name { margin: 0; font-size: 1.1em; font-weight: 600; line-height: 1.25; color: var(--bexp-text-strong); }
+.bexp-unit .bexp-unit__seller-position { margin: 0.15em 0 0.8em; color: var(--bexp-muted); font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; }
+.bexp-unit .bexp-unit__seller-contact { display: flex; flex-direction: column; gap: 0.35em; margin: 0; padding: 0; list-style: none; font-size: 0.95em; }
+.bexp-unit .bexp-unit__seller-contact li { margin: 0; min-width: 0; }
+.bexp-unit .bexp-unit__seller-contact a { display: inline-flex; align-items: center; gap: 0.6em; max-width: 100%; color: var(--bexp-text-strong); text-decoration: none; }
+.bexp-unit .bexp-unit__seller-contact a svg { flex: 0 0 auto; color: var(--bexp-muted); }
+.bexp-unit .bexp-unit__seller-contact a span { overflow-wrap: anywhere; border-bottom: 1px solid transparent; }
+.bexp-unit .bexp-unit__seller-contact a:hover span { border-bottom-color: currentColor; }
+.bexp-unit .bexp-unit__seller-meta { margin: 0.9em 0 0; padding-top: 0.7em; border-top: 1px solid var(--bexp-border); color: var(--bexp-muted); font-size: 0.82em; }
+@media (max-width: 480px) { .bexp-unit .bexp-unit__seller { flex-direction: column; align-items: center; text-align: center; } .bexp-unit .bexp-unit__seller-contact a { justify-content: center; } }
+/* The salespeople sit under the enquiry button (a narrow column): one card per row, a little space above. */
+.bexp-unit .bexp-unit__sellers { margin-top: 1.5rem; }
+.bexp-unit .bexp-unit__sellers .bexp-unit__sellers-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+/* The salespeople are a full-width section at the end of the details (before the footer): cards side by side. */
+.bexp-unit .bexp-unit__sellers { margin-top: 0; }
+.bexp-unit .bexp-unit__sellers .bexp-unit__sellers-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
+/* Salespeople – a lighter look: no tinted box, a thin line, a smaller photo; space under the heading. */
+.bexp-unit .bexp-unit__sellers .bexp-unit__section-title { margin: 0 0 1rem; }
+.bexp-unit .bexp-unit__sellers .bexp-unit__seller { gap: 1rem; padding: 0.9rem 1rem; border: 1px solid var(--bexp-border); background: transparent; }
+.bexp-unit .bexp-unit__sellers .bexp-unit__seller-photo { flex-basis: 3.75rem; width: 3.75rem; height: 3.75rem; box-shadow: none; background: var(--bexp-tint, #f3f3f1); }
+.bexp-unit .bexp-unit__sellers .bexp-unit__seller-name { font-size: 1em; }
+.bexp-unit .bexp-unit__sellers .bexp-unit__seller-position { margin-bottom: 0.6em; font-size: 0.72em; }
+.bexp-unit .bexp-unit__sellers .bexp-unit__seller-contact { font-size: 0.9em; }
+.bexp-unit .bexp-unit__sellers .bexp-unit__seller-meta { margin-top: 0.7em; padding-top: 0.55em; font-size: 0.78em; }
+
+/* Dots: the click area (focus ring) is round too, like the dot itself. */
+.bexp-viewer .bexp-viewer__dots .bexp-viewer__dot-link { border-radius: 50%; }
+
+/* Dots: square variant (setting "Shape of the dots"; the default is round). */
+.bexp-viewer.is-dots-square .bexp-viewer__dots .bexp-viewer__dot-link,
+.bexp-viewer.is-dots-square .bexp-viewer__dots .bexp-viewer__dot-link::before {
+  border-radius: 0;
+}
+
+/* Unit type as a badge: in the unit window / page (above the name) and in the unit tooltip on the plan (not for apartments) */
+.bexp-unit .bexp-unit__type,
+.bexp-viewer .bexp-viewer__tip-type {
+  display: inline-block;
+  padding: 0.25em 0.6em;
+  border-radius: var(--bexp-radius);
+  background: var(--bexp-tint, #f1efea);
+  color: var(--bexp-text-strong);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.bexp-viewer .bexp-viewer__tip-type {
+  justify-self: start;
+  margin-top: 0.3em;
+  font-size: 0.85em;
+}
+/* The type badge is taller than the location text next to it – align the row on the text baseline, so the texts line up. */
+.bexp-unit .bexp-unit__eyebrow {
+  align-items: baseline;
+}
+
+/* ==========================================================================
+   Narrow plan box – class is-narrow from viewer.js (the plan itself is under 640 px: a phone, but also a narrow
+   column or a sidebar layout on a wide screen). The same layout as the phone rules above (@media max-width 600px):
+   navigation above the image, floors and legend below – nothing over the units (at 500 px the top navigation
+   covered 4 of 8 units, on a phone the floor dots covered one).
+   ========================================================================== */
+.bexp-viewer.is-narrow .bexp-viewer__canvas {
+  display: flex;
+  flex-direction: column;
+  background: none;
+}
+.bexp-viewer.is-narrow .bexp-viewer__overlay {
+  display: contents;
+}
+.bexp-viewer.is-narrow .bexp-viewer__edit {
+  order: 9;
+  align-self: flex-end;
+  margin-top: 8px;
+}
+.bexp-viewer.is-narrow .bexp-viewer__nav {
+  order: 1;
+  margin-bottom: 8px;
+  box-shadow: none;
+  border: 1px solid var(--bexp-border);
+}
+.bexp-viewer.is-narrow .bexp-viewer__floornav {
+  order: 2;
+  flex-direction: row;
+  margin-bottom: 8px;
+}
+.bexp-viewer.is-narrow .bexp-viewer__floor-btn {
+  flex: 1;
+  justify-content: center;
+  box-shadow: none;
+  border: 1px solid var(--bexp-border);
+}
+.bexp-viewer.is-narrow .bexp-viewer__stage {
+  order: 3;
+}
+.bexp-viewer.is-narrow .bexp-viewer__legend {
+  order: 4;
+  margin-top: 8px;
+  padding-left: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bexp-viewer.is-narrow .bexp-viewer__tour {
+  order: 2;
+  align-self: flex-end;
+  margin-bottom: 8px;
+  box-shadow: none;
+  border: 1px solid var(--bexp-border);
+}
+.bexp-viewer.is-narrow .bexp-viewer__credit {
+  order: 5;
+  align-self: flex-end;
+  margin-top: 8px;
+}
+.bexp-viewer.is-narrow .bexp-viewer__floors ol {
+  flex-direction: row;
+  max-height: none;
+  overflow-x: auto;
+}
+.bexp-viewer.is-narrow.is-nav-above > .bexp-viewer__nav {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+}
+.bexp-viewer.is-narrow.is-nav-above > .bexp-viewer__nav .bexp-viewer__title {
+  font-size: 1.15em;
+}
+.bexp-viewer.is-narrow.is-legend-center .bexp-viewer__legend {
+  align-self: center;
+}
+.bexp-viewer.is-narrow.is-legend-right .bexp-viewer__legend {
+  align-self: flex-end;
+}
+/* Floor dots: under the image as a row of named buttons (on a small plan a dot without a name was a guess, and the
+   bar over the image covered units). Doubled class – stronger than the size / side / position variants above. */
+.bexp-viewer.is-narrow.is-narrow .bexp-viewer__dots {
+  position: static;
+  top: auto;
+  right: auto;
+  left: auto;
+  bottom: auto;
+  margin-top: 8px;
+  transform: none;
+}
+.bexp-viewer.is-narrow.is-narrow .bexp-viewer__dots ol {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 0;
+  overflow-x: auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.bexp-viewer.is-narrow.is-narrow .bexp-viewer__dot-link {
+  gap: 0.55em;
+  width: auto;
+  height: auto;
+  min-height: 2.2em;
+  padding: 0 0.8em;
+  border: 1px solid var(--bexp-border);
+  background: var(--bexp-nav-bg, var(--bexp-panel));
+  white-space: nowrap;
+}
+.bexp-viewer.is-narrow.is-narrow .bexp-viewer__dot-link::before {
+  flex: 0 0 auto;
+}
+.bexp-viewer.is-narrow.is-narrow .bexp-viewer__dot-label {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.bexp-viewer.is-narrow.is-narrow .bexp-viewer__dot-link.is-active {
+  border-color: var(--bexp-dot, var(--bexp-accent));
+}
+
+/* Narrow list (a narrow column on a wide screen – the phone rule above looks only at the window): select lists two
+   per row like on a phone. Four in a 645 px column cut the texts ("Wszys…", "POWIERZCHNI…"). */
+@container (max-width: 720px) {
+  .bexp-units .bexp-units__selects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25em 1em;
+  }
+  .bexp-units .bexp-units__selects > .bexp-units__field:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])) {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 400px) {
+  .bexp-units .bexp-units__selects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Key figures of a unit: boxes filling the row while they fit, otherwise the next box goes to a second row (until 2026-12-08 a
+   grid of min-content columns – the boxes stuck out of the window and "Ground floor" was hyphenated). A box is never
+   narrower than its label and value; words are not split. */
+.bexp-unit .bexp-unit__facts {
+  display: flex;
+  flex-wrap: wrap;
+}
+.bexp-unit .bexp-unit__fact {
+  flex: 1 1 max-content; /* starts from its content, the rest of the row shared out; min-width auto = never narrower than a word */
+}
+.bexp-unit .bexp-unit__fact.is-text dd {
+  hyphens: manual;
+}
+
+/* Consent note in place of a tour / video frame (viewer.js › bexpConsent): a consent plugin on the site, no consent yet. */
+.bexp-viewer .bexp-consent,
+.bexp-unit .bexp-consent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 1.5em;
+  color: #fff;
+  text-align: center;
+}
+.bexp-viewer .bexp-consent__text,
+.bexp-unit .bexp-consent__text {
+  max-width: 32em;
+  margin: 0;
+  line-height: 1.5;
+}
+.bexp-viewer .bexp-consent__actions,
+.bexp-unit .bexp-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em 1.25em;
+}
+.bexp-viewer .bexp-consent__ok,
+.bexp-unit .bexp-consent__ok {
+  padding: 0.75em 1.25em;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--bexp-radius, 0);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.bexp-viewer .bexp-consent__ok:hover,
+.bexp-viewer .bexp-consent__ok:focus-visible,
+.bexp-unit .bexp-consent__ok:hover,
+.bexp-unit .bexp-consent__ok:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+}
+.bexp-viewer .bexp-consent__link,
+.bexp-unit .bexp-consent__link {
+  color: #fff;
+}
+
+/* Salespeople: at most two cards per row (50/50) – e-mails fit; one column when narrow (walkthrough 2026-12-11) */
+.bexp-unit .bexp-unit__sellers .bexp-unit__sellers-grid { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 260px), calc((100% - 1rem) / 2)), 1fr)); }
